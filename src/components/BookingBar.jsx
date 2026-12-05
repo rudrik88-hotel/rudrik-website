@@ -10,6 +10,11 @@ import {
   CheckCircle2,
   BadgePercent,
   Clock,
+  Building2,
+  BedDouble,
+  Users,
+  User,
+  Sparkles,
 } from 'lucide-react';
 import { PROPERTIES } from '../data/properties';
 
@@ -52,6 +57,7 @@ export default function BookingBar({
 
   const currentProperty = PROPERTIES[selectedPropertyId] || PROPERTIES.tarapith;
   const availableRooms = currentProperty.rooms;
+  const isTarapith = selectedPropertyId === 'tarapith';
 
   const nightCount = useMemo(() => {
     if (!checkIn || !checkOut) return 0;
@@ -134,85 +140,112 @@ export default function BookingBar({
   return (
     <section
       id="booking-bar"
-      className="relative z-20 mt-2 lg:-mt-14 px-4 sm:px-6 lg:px-8 scroll-mt-20"
+      className="relative z-20 mt-4 lg:-mt-16 px-4 sm:px-6 lg:px-8 scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto">
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-2xl border-2 border-[#E8D9CE] shadow-2xl overflow-hidden flex flex-col lg:flex-row items-stretch"
+          className="bg-white rounded-3xl border border-[#E8D9CE] shadow-2xl overflow-hidden"
         >
-          {/* Left Maroon Cap */}
-          <div className="bg-gradient-to-br from-[#7A121D] to-[#5E0B14] text-white px-5 py-4 lg:py-5 flex items-center justify-between lg:flex-col lg:items-start lg:justify-center gap-3 lg:w-52 shrink-0">
+          {/* Top Rich Gradient Header Bar */}
+          <div className="bg-gradient-to-r from-[#5E0B14] via-[#7A121D] to-[#4E0810] text-white px-5 py-3.5 sm:px-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
                 <CalendarCheck className="w-5 h-5 text-[#FDE68A]" />
               </div>
               <div>
-                <p className="font-serif-display font-bold text-sm sm:text-base leading-tight">
-                  Plan Your Stay
+                <h2 className="font-serif-display font-bold text-base sm:text-lg leading-tight">
+                  Direct Property Reservation
+                </h2>
+                <p className="text-[11px] text-white/80">
+                  Zero middlemen &bull; Direct desk confirmation on WhatsApp
                 </p>
-                <p className="text-[11px] text-white/85 mt-0.5">Book Directly</p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 text-[10px] font-semibold text-[#FDE68A]">
-              <BadgePercent className="w-3 h-3" />
-              0% OTA Fee
-            </span>
+
+            {/* Visual Destination Switcher Pills */}
+            <div className="inline-flex p-1 rounded-full bg-black/25 border border-white/15 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => handlePropertyChange('tarapith')}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                  isTarapith
+                    ? 'bg-white text-[#7A121D] shadow-sm'
+                    : 'text-white/85 hover:text-white'
+                }`}
+              >
+                Hotel Rudrik (Tarapith)
+              </button>
+              <button
+                type="button"
+                onClick={() => handlePropertyChange('purulia')}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                  !isTarapith
+                    ? 'bg-[#15803D] text-white shadow-sm'
+                    : 'text-white/85 hover:text-white'
+                }`}
+              >
+                Nature Camp (Purulia)
+              </button>
+            </div>
           </div>
 
-          {/* Middle Form Fields */}
-          <div className="flex-1 p-4 sm:p-5 flex flex-col justify-center">
-            {/* Quick 1-Tap Date Presets */}
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          {/* Form Body */}
+          <div className="p-4 sm:p-6 space-y-4">
+            {/* Quick Date Presets + Live Night Summary */}
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E8D9CE]/70">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-semibold text-[#5C4B45] mr-1 flex items-center gap-1">
-                  <Clock className="w-3 h-3 text-[#7A121D]" />
+                <span className="text-[11px] font-bold text-[#5C4B45] mr-1 flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-[#7A121D]" />
                   Quick dates:
                 </span>
                 <button
                   type="button"
                   onClick={() => applyQuickPreset(0, 1)}
-                  className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FDF8F3] hover:bg-[#F7EAE0] border border-[#E8D9CE] text-[#291D18] transition-colors cursor-pointer"
+                  className="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#FDF8F3] hover:bg-[#F7EAE0] border border-[#E8D9CE] text-[#291D18] transition-colors cursor-pointer"
                 >
                   Tonight (1N)
                 </button>
                 <button
                   type="button"
                   onClick={() => applyQuickPreset(1, 1)}
-                  className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FDF8F3] hover:bg-[#F7EAE0] border border-[#E8D9CE] text-[#291D18] transition-colors cursor-pointer"
+                  className="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#FDF8F3] hover:bg-[#F7EAE0] border border-[#E8D9CE] text-[#291D18] transition-colors cursor-pointer"
                 >
                   Tomorrow (1N)
                 </button>
                 <button
                   type="button"
                   onClick={() => applyQuickPreset(2, 2)}
-                  className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FDF8F3] hover:bg-[#F7EAE0] border border-[#E8D9CE] text-[#291D18] transition-colors cursor-pointer"
+                  className="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#FDF8F3] hover:bg-[#F7EAE0] border border-[#E8D9CE] text-[#291D18] transition-colors cursor-pointer"
                 >
-                  2-Night Getaway
+                  Weekend (2N)
                 </button>
               </div>
 
-              <span className="text-xs font-bold text-[#7A121D]">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7EAE0] text-xs font-bold text-[#7A121D]">
+                <Sparkles className="w-3.5 h-3.5" />
                 {nightCount > 0
-                  ? `${nightCount} ${nightCount === 1 ? 'Night' : 'Nights'} Selected`
+                  ? `${nightCount} ${nightCount === 1 ? 'Night' : 'Nights'} Stay`
                   : 'Select valid dates'}
-              </span>
+              </div>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-6 gap-2.5 sm:gap-3 items-end">
+            {/* Clean Input Grid */}
+            <div className="grid grid-cols-2 lg:grid-cols-6 gap-3 items-end">
               {/* Property */}
               <div className="col-span-2 lg:col-span-1">
                 <label
                   htmlFor="booking-property"
-                  className="block text-[11px] font-semibold text-[#5C4B45] mb-1"
+                  className="flex items-center gap-1 text-[11px] font-bold text-[#5C4B45] mb-1.5"
                 >
+                  <Building2 className="w-3.5 h-3.5 text-[#7A121D]" />
                   Property
                 </label>
                 <select
                   id="booking-property"
                   value={selectedPropertyId}
                   onChange={(e) => handlePropertyChange(e.target.value)}
-                  className="w-full min-h-[42px] rounded-lg border border-[#E8D9CE] bg-[#FDF8F3] px-2.5 py-2 text-xs sm:text-[13px] font-medium text-[#291D18] focus:outline-none focus:ring-2 focus:ring-[#7A121D]"
+                  className="w-full min-h-[44px] rounded-xl border border-[#E8D9CE] bg-[#FDF8F3] px-3 py-2 text-xs sm:text-[13px] font-semibold text-[#291D18] focus:outline-none focus:ring-2 focus:ring-[#7A121D]"
                 >
                   <option value="tarapith">Hotel Rudrik (Tarapith)</option>
                   <option value="purulia">Rudrik Nature Camp (Purulia)</option>
@@ -223,15 +256,16 @@ export default function BookingBar({
               <div className="col-span-2 lg:col-span-1">
                 <label
                   htmlFor="booking-room"
-                  className="block text-[11px] font-semibold text-[#5C4B45] mb-1"
+                  className="flex items-center gap-1 text-[11px] font-bold text-[#5C4B45] mb-1.5"
                 >
+                  <BedDouble className="w-3.5 h-3.5 text-[#7A121D]" />
                   Room / Cottage
                 </label>
                 <select
                   id="booking-room"
                   value={selectedRoomName}
                   onChange={(e) => setSelectedRoomName(e.target.value)}
-                  className="w-full min-h-[42px] rounded-lg border border-[#E8D9CE] bg-[#FDF8F3] px-2.5 py-2 text-xs sm:text-[13px] font-medium text-[#291D18] focus:outline-none focus:ring-2 focus:ring-[#7A121D]"
+                  className="w-full min-h-[44px] rounded-xl border border-[#E8D9CE] bg-[#FDF8F3] px-3 py-2 text-xs sm:text-[13px] font-semibold text-[#291D18] focus:outline-none focus:ring-2 focus:ring-[#7A121D]"
                 >
                   {availableRooms.map((room) => (
                     <option key={room.id} value={room.name}>
@@ -245,8 +279,9 @@ export default function BookingBar({
               <div>
                 <label
                   htmlFor="booking-checkin"
-                  className="block text-[11px] font-semibold text-[#5C4B45] mb-1"
+                  className="flex items-center gap-1 text-[11px] font-bold text-[#5C4B45] mb-1.5"
                 >
+                  <Calendar className="w-3.5 h-3.5 text-[#7A121D]" />
                   Check-in
                 </label>
                 <input
@@ -258,7 +293,7 @@ export default function BookingBar({
                     setCheckIn(e.target.value);
                     setErrorMsg('');
                   }}
-                  className="w-full min-w-0 max-w-full min-h-[42px] rounded-lg border border-[#E8D9CE] bg-[#FDF8F3] px-2.5 py-2 text-xs sm:text-[13px] font-medium text-[#291D18] focus:outline-none focus:ring-2 focus:ring-[#7A121D]"
+                  className="w-full min-w-0 max-w-full min-h-[44px] rounded-xl border border-[#E8D9CE] bg-[#FDF8F3] px-2.5 py-2 text-xs sm:text-[13px] font-semibold text-[#291D18] focus:outline-none focus:ring-2 focus:ring-[#7A121D]"
                   required
                 />
               </div>
@@ -267,8 +302,9 @@ export default function BookingBar({
               <div>
                 <label
                   htmlFor="booking-checkout"
-                  className="block text-[11px] font-semibold text-[#5C4B45] mb-1"
+                  className="flex items-center gap-1 text-[11px] font-bold text-[#5C4B45] mb-1.5"
                 >
+                  <Calendar className="w-3.5 h-3.5 text-[#7A121D]" />
                   Check-out
                 </label>
                 <input
@@ -280,7 +316,7 @@ export default function BookingBar({
                     setCheckOut(e.target.value);
                     setErrorMsg('');
                   }}
-                  className="w-full min-w-0 max-w-full min-h-[42px] rounded-lg border border-[#E8D9CE] bg-[#FDF8F3] px-2.5 py-2 text-xs sm:text-[13px] font-medium text-[#291D18] focus:outline-none focus:ring-2 focus:ring-[#7A121D]"
+                  className="w-full min-w-0 max-w-full min-h-[44px] rounded-xl border border-[#E8D9CE] bg-[#FDF8F3] px-2.5 py-2 text-xs sm:text-[13px] font-semibold text-[#291D18] focus:outline-none focus:ring-2 focus:ring-[#7A121D]"
                   required
                 />
               </div>
@@ -289,15 +325,16 @@ export default function BookingBar({
               <div>
                 <label
                   htmlFor="booking-guests"
-                  className="block text-[11px] font-semibold text-[#5C4B45] mb-1"
+                  className="flex items-center gap-1 text-[11px] font-bold text-[#5C4B45] mb-1.5"
                 >
+                  <Users className="w-3.5 h-3.5 text-[#7A121D]" />
                   Guests
                 </label>
                 <select
                   id="booking-guests"
                   value={guests}
                   onChange={(e) => setGuests(e.target.value)}
-                  className="w-full min-h-[42px] rounded-lg border border-[#E8D9CE] bg-[#FDF8F3] px-2.5 py-2 text-xs sm:text-[13px] font-medium text-[#291D18] focus:outline-none focus:ring-2 focus:ring-[#7A121D]"
+                  className="w-full min-h-[44px] rounded-xl border border-[#E8D9CE] bg-[#FDF8F3] px-2.5 py-2 text-xs sm:text-[13px] font-semibold text-[#291D18] focus:outline-none focus:ring-2 focus:ring-[#7A121D]"
                 >
                   <option value="1 Guest">1 Guest</option>
                   <option value="2 Guests">2 Guests</option>
@@ -311,9 +348,10 @@ export default function BookingBar({
               <div>
                 <label
                   htmlFor="booking-name"
-                  className="block text-[11px] font-semibold text-[#5C4B45] mb-1"
+                  className="flex items-center gap-1 text-[11px] font-bold text-[#5C4B45] mb-1.5"
                 >
-                  Guest Name
+                  <User className="w-3.5 h-3.5 text-[#7A121D]" />
+                  Your Name
                 </label>
                 <input
                   id="booking-name"
@@ -321,7 +359,7 @@ export default function BookingBar({
                   placeholder="Optional"
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
-                  className="w-full min-h-[42px] rounded-lg border border-[#E8D9CE] bg-[#FDF8F3] px-2.5 py-2 text-xs sm:text-[13px] font-medium text-[#291D18] placeholder:text-[#5C4B45]/60 focus:outline-none focus:ring-2 focus:ring-[#7A121D]"
+                  className="w-full min-h-[44px] rounded-xl border border-[#E8D9CE] bg-[#FDF8F3] px-3 py-2 text-xs sm:text-[13px] font-semibold text-[#291D18] placeholder:text-[#5C4B45]/60 focus:outline-none focus:ring-2 focus:ring-[#7A121D]"
                 />
               </div>
             </div>
@@ -329,42 +367,36 @@ export default function BookingBar({
             {errorMsg && (
               <div
                 role="alert"
-                className="mt-3 flex items-center gap-2 text-xs sm:text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"
+                className="flex items-center gap-2 text-xs sm:text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"
               >
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errorMsg}</span>
               </div>
             )}
-          </div>
 
-          {/* Right Submit CTA */}
-          <div className="px-4 pb-4 lg:p-4 lg:pl-0 flex items-center justify-center shrink-0">
-            <button
-              type="submit"
-              className="w-full lg:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#7A121D] hover:bg-[#5E0B14] text-white text-xs sm:text-sm font-bold transition-colors shadow-md cursor-pointer whitespace-nowrap"
-            >
-              <MessageCircle className="w-4 h-4" />
-              Check Availability
-            </button>
+            {/* Action Footer */}
+            <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#5C4B45]">
+                <span className="inline-flex items-center gap-1 font-semibold text-[#15803D]">
+                  <BadgePercent className="w-3.5 h-3.5" />
+                  0% OTA Commission
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#7A121D]" />
+                  Direct Desk: <strong className="text-[#291D18]">{currentProperty.phoneDisplay}</strong>
+                </span>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-gradient-to-r from-[#15803D] to-[#166534] hover:from-[#166534] hover:to-[#14532D] text-white text-sm font-bold transition-all shadow-md hover:shadow-lg cursor-pointer"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Preview &amp; Book on WhatsApp
+              </button>
+            </div>
           </div>
         </form>
-
-        {/* Bottom Micro-confirmation strip */}
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-medium text-[#5C4B45]">
-          <span className="inline-flex items-center gap-1.5 text-[#291D18]">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#7A121D]" />
-            Instant WhatsApp Confirmation
-          </span>
-          <span className="text-[#E8D9CE]">&bull;</span>
-          <span className="inline-flex items-center gap-1">
-            <Calendar className="w-3.5 h-3.5 text-[#7A121D]" />
-            Best Direct Tariff Guaranteed
-          </span>
-          <span className="text-[#E8D9CE] hidden sm:inline">&bull;</span>
-          <span className="hidden sm:inline">
-            Desk: <strong className="text-[#7A121D]">{currentProperty.phoneDisplay}</strong>
-          </span>
-        </div>
       </div>
 
       {/* Inquiry Preview Modal */}
@@ -386,7 +418,7 @@ export default function BookingBar({
             </button>
 
             <div className="mb-4 pr-8">
-              <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F7EAE0] text-[#7A121D] mb-2">
+              <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#15803D] mb-2">
                 Direct Desk Inquiry
               </span>
               <h3 id="modal-title" className="font-serif-display text-xl font-bold text-[#291D18]">
@@ -407,7 +439,7 @@ export default function BookingBar({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#7A121D] hover:bg-[#5E0B14] text-white text-sm font-semibold transition-colors shadow-sm"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-bold transition-colors shadow-sm"
               >
                 <MessageCircle className="w-4 h-4" />
                 Open WhatsApp
