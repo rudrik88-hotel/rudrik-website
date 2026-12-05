@@ -11,13 +11,16 @@ import {
 } from 'lucide-react';
 import { PROPERTIES } from '../data/properties';
 
-function HeroPropertyCard({ property, onSelectProperty }) {
+function HeroPropertyCard({ property, onSelectProperty, onOpenDestination }) {
   const isTarapith = property.id === 'tarapith';
 
   return (
     <article className="group bg-[#FDF9F5]/95 backdrop-blur-md rounded-2xl border border-white/95 shadow-xl p-3 sm:p-4 flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch hover:-translate-y-1 transition-all duration-300">
       {/* Left Thumbnail with Top-Center Pill */}
-      <div className="relative w-full sm:w-48 lg:w-52 h-40 sm:h-auto sm:aspect-auto rounded-xl overflow-hidden shrink-0 bg-stone-200">
+      <div
+        onClick={() => onOpenDestination && onOpenDestination(property.id)}
+        className="relative w-full sm:w-48 lg:w-52 h-40 sm:h-auto sm:aspect-auto rounded-xl overflow-hidden shrink-0 bg-stone-200 cursor-pointer"
+      >
         <img
           src={property.image}
           alt={property.fullName}
@@ -88,6 +91,14 @@ function HeroPropertyCard({ property, onSelectProperty }) {
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
 
+          <button
+            type="button"
+            onClick={() => onOpenDestination && onOpenDestination(property.id)}
+            className="inline-flex items-center justify-center px-3.5 py-2.5 rounded-full border border-[#E8D9CE] bg-white hover:bg-[#F6ECE2] text-[#291D18] text-xs font-semibold transition-colors cursor-pointer"
+          >
+            Rooms &amp; Photos
+          </button>
+
           <a
             href={property.telHref}
             title={`Call ${property.phoneDisplay}`}
@@ -113,7 +124,7 @@ function HeroPropertyCard({ property, onSelectProperty }) {
   );
 }
 
-export default function HeroSplit({ onSelectProperty }) {
+export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
   return (
     <section id="properties" className="relative pt-6 pb-8 sm:pt-12 sm:pb-12 lg:pb-24 overflow-hidden">
       {/* True 50/50 Split Scenic Background: Tarapith Maa Tara Temple + Purulia Ajodhya Hills */}
@@ -187,10 +198,12 @@ export default function HeroSplit({ onSelectProperty }) {
           <HeroPropertyCard
             property={PROPERTIES.tarapith}
             onSelectProperty={onSelectProperty}
+            onOpenDestination={onOpenDestination}
           />
           <HeroPropertyCard
             property={PROPERTIES.purulia}
             onSelectProperty={onSelectProperty}
+            onOpenDestination={onOpenDestination}
           />
         </div>
       </div>

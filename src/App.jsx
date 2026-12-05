@@ -79,7 +79,10 @@ export default function App() {
       <main className="flex-1">
         {activePage === 'home' ? (
           <>
-            <HeroSplit onSelectProperty={handleSelectProperty} />
+            <HeroSplit
+              onSelectProperty={handleSelectProperty}
+              onOpenDestination={handleNavigatePage}
+            />
             <BookingBar
               selectedPropertyId={selectedPropertyId}
               setSelectedPropertyId={setSelectedPropertyId}
@@ -103,8 +106,10 @@ export default function App() {
         ) : (
           <DestinationPage
             propertyId={activePage}
+            onSwitchDestination={handleNavigatePage}
             onBackHome={() => handleNavigatePage('home')}
-            onBookRoom={handleCheckAvailability}
+            selectedRoomName={selectedRoomName}
+            setSelectedRoomName={setSelectedRoomName}
           />
         )}
       </main>
