@@ -26,10 +26,9 @@ export default function LocationsSection() {
       <div className="max-w-7xl mx-auto">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7EAE0] border border-[#E8D9CE] text-[11px] font-bold uppercase tracking-wider text-[#7A121D] mb-2.5">
-              <Navigation className="w-3.5 h-3.5" />
-              Exact Locations &amp; Directions
-            </div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#B45309] mb-2">
+              Locations &amp; Directions
+            </p>
             <h2 className="font-serif-display text-2xl sm:text-4xl font-bold text-[#291D18]">
               Find Us on <span className="text-[#7A121D]">Google Maps</span>
             </h2>

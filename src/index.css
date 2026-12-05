@@ -45,11 +45,18 @@ html {
 body {
   overflow-x: hidden;
   background-color: #F2E6D8;
+  background-image: radial-gradient(rgba(122, 18, 29, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
   color: #291D18;
 }
 
 .font-serif-display {
   font-family: var(--font-serif);
+}
+
+.luxury-shadow {
+  box-shadow: 0 10px 30px -10px rgba(41, 29, 24, 0.09),
+    0 2px 8px -2px rgba(180, 83, 9, 0.05);
 }
 
 /* Scroll reveal animations with directional variants */

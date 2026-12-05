@@ -66,14 +66,13 @@ export default function RoomsGrid({ onCheckAvailability }) {
       className="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#EAD9C8]/75 border-y border-[#DFCBB9] scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto">
-        {/* OYO-Style Header & Filter Bar */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8 pb-5 border-b border-[#E8D9CE]">
+        {/* Editorial Header & Filter Bar */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8 pb-5 border-b border-[#C59B27]/30">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#7A121D]/10 text-[11px] font-bold uppercase tracking-wider text-[#7A121D] mb-2">
-              <Sparkles className="w-3.5 h-3.5" />
-              Verified Direct Rooms &amp; Cottages
-            </div>
-            <h2 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#291D18]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#B45309] mb-1.5">
+              Curated Accommodations
+            </p>
+            <h2 className="font-serif-display text-2xl sm:text-4xl font-bold text-[#291D18]">
               Browse Rooms &amp; Book Direct
             </h2>
             <p className="text-xs sm:text-sm text-[#5C4B45] mt-1">

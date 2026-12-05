@@ -108,13 +108,12 @@ export default function MomentsGallery({ onBookFromGallery }) {
     >
       <div className="max-w-7xl mx-auto">
         <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-4 border-b border-[#C59B27]/25">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7EAE0] border border-[#E8D9CE] text-[11px] font-bold uppercase tracking-wider text-[#7A121D] mb-2.5">
-                <Camera className="w-3.5 h-3.5" />
-                Complete Photo Gallery
-              </div>
-              <h2 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#291D18]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#B45309] mb-1.5">
+                Visual Archive
+              </p>
+              <h2 className="font-serif-display text-2xl sm:text-4xl font-bold text-[#291D18]">
                 Every Corner of <span className="text-[#7A121D]">Rudrik Stays</span>
               </h2>
               <p className="text-xs sm:text-sm text-[#5C4B45] mt-1">

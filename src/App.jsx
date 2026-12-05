@@ -6,6 +6,7 @@ import Header from './components/Header';
 import HeroSplit from './components/HeroSplit';
 import BookingBar from './components/BookingBar';
 import StatsStrip from './components/StatsStrip';
+import EditorialQuoteBand from './components/EditorialQuoteBand';
 import AboutAndStandard from './components/AboutAndStandard';
 import ExperienceJourney from './components/ExperienceJourney';
 import OrnamentalDivider from './components/OrnamentalDivider';
@@ -90,6 +91,7 @@ export default function App() {
               setSelectedRoomName={setSelectedRoomName}
             />
             <StatsStrip />
+            <EditorialQuoteBand />
             <AboutAndStandard onKnowMoreClick={() => scrollToSection('experiences')} />
             <OrnamentalDivider className="my-1" />
             <div id="experiences" className="scroll-mt-20">

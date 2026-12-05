@@ -96,8 +96,8 @@ export default function Header({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F2E6D8]/92 backdrop-blur-lg border-b border-[#DFCBB9] shadow-2xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 bg-[#F2E6D8]/95 backdrop-blur-lg border-b border-[#C59B27]/30 shadow-xs">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
         <button
           type="button"
           onClick={() => handleItemClick('page', 'home')}
