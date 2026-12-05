@@ -66,7 +66,7 @@ export default function ExperienceJourney({ onOpenDestination }) {
   const current = EXPERIENCES[activeMood];
 
   return (
-    <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#FDF8F3] relative overflow-hidden">
+    <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#FDF8F3] via-[#FEF3E6]/65 to-[#FDF8F3] relative overflow-hidden">
       {/* Subtle Heritage Mandala Watermark */}
       <svg
         viewBox="0 0 200 200"

@@ -117,7 +117,9 @@ export default function RoomsGrid({ onCheckAvailability }) {
             return (
               <article
                 key={room.id}
-                className="bg-white rounded-2xl border border-[#E8D9CE] overflow-hidden shadow-xs hover:shadow-lg transition-shadow flex flex-col md:flex-row"
+                className={`bg-white rounded-2xl border border-[#E8D9CE] border-l-4 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col md:flex-row ${
+                  isTarapith ? 'border-l-[#7A121D]' : 'border-l-[#15803D]'
+                }`}
               >
                 {/* Left Photo Column (compact h-36 on mobile, crisp 288px on md+) */}
                 <div
@@ -204,7 +206,13 @@ export default function RoomsGrid({ onCheckAvailability }) {
                 </div>
 
                 {/* Right Booking & Tariff Column */}
-                <div className="md:w-56 lg:w-64 p-4 sm:p-5 bg-[#FDF8F3]/70 border-t md:border-t-0 md:border-l border-[#E8D9CE] flex flex-col justify-between gap-3 shrink-0">
+                <div
+                  className={`md:w-56 lg:w-64 p-4 sm:p-5 border-t md:border-t-0 md:border-l border-[#E8D9CE] flex flex-col justify-between gap-3 shrink-0 ${
+                    isTarapith
+                      ? 'bg-gradient-to-b from-[#FFF6F5] to-[#F7EAE0]/70'
+                      : 'bg-gradient-to-b from-[#F2FBF5] to-[#E6F4EC]/70'
+                  }`}
+                >
                   <div>
                     <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#15803D]">
                       <ShieldCheck className="w-3.5 h-3.5" />

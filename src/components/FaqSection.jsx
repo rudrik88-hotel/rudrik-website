@@ -56,14 +56,24 @@ export default function FaqSection() {
             const isOpen = openIndex === idx;
             return (
               <Reveal key={faq.question} delay={idx * 50}>
-                <div className="bg-white rounded-xl border border-[#E8D9CE] overflow-hidden shadow-2xs">
+                <div
+                  className={`rounded-xl border overflow-hidden transition-colors ${
+                    isOpen
+                      ? 'bg-gradient-to-r from-[#FFF6F5] to-white border-[#7A121D]/35 shadow-sm'
+                      : 'bg-white border-[#E8D9CE] shadow-2xs'
+                  }`}
+                >
                   <button
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                     aria-expanded={isOpen}
-                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#FDF8F3] transition-colors cursor-pointer"
+                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#FDF8F3]/60 transition-colors cursor-pointer"
                   >
-                    <span className="font-serif-display text-sm sm:text-base font-bold text-[#291D18]">
+                    <span
+                      className={`font-serif-display text-sm sm:text-base font-bold ${
+                        isOpen ? 'text-[#7A121D]' : 'text-[#291D18]'
+                      }`}
+                    >
                       {faq.question}
                     </span>
                     <ChevronDown
