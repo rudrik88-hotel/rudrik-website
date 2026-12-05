@@ -1,5 +1,16 @@
 import { useState } from 'react';
-import { Menu, X, MessageCircle } from 'lucide-react';
+import {
+  Menu,
+  X,
+  MessageCircle,
+  MapPin,
+  Phone,
+  Sparkles,
+  BedDouble,
+  Compass,
+  Navigation,
+} from 'lucide-react';
+import { PROPERTIES } from '../data/properties';
 
 export function RudrikLogo({ light = false }) {
   return (
@@ -66,48 +77,53 @@ export default function Header({
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const navItems = [
+  const desktopNavItems = [
     { label: 'Home', type: 'page', target: 'home' },
     { label: 'Tarapith', type: 'page', target: 'tarapith' },
     { label: 'Purulia', type: 'page', target: 'purulia' },
-    { label: 'Rooms & Stays', type: 'section', target: 'rooms' },
+    { label: 'Rooms', type: 'section', target: 'rooms' },
     { label: 'Experiences', type: 'section', target: 'experiences' },
     { label: 'Locations', type: 'section', target: 'locations' },
   ];
 
-  const handleItemClick = (item) => {
+  const handleItemClick = (type, target) => {
     setMobileOpen(false);
-    if (item.type === 'page') {
-      onNavigatePage(item.target);
+    if (type === 'page') {
+      onNavigatePage(target);
     } else {
-      onNavigateSection(item.target);
+      onNavigateSection(target);
     }
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FDF8F3]/95 backdrop-blur-md border-b border-[#E8D9CE]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 bg-[#FDF8F3]/90 backdrop-blur-lg border-b border-[#E8D9CE]/90 shadow-2xs">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-4">
         <button
           type="button"
-          onClick={() => onNavigatePage('home')}
+          onClick={() => handleItemClick('page', 'home')}
           className="text-left focus:outline-none cursor-pointer"
         >
           <RudrikLogo />
         </button>
 
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
-          {navItems.map((item) => {
+        {/* Desktop Floating Pill Navigation Rail */}
+        <nav
+          className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-[#F7EAE0]/80 border border-[#E8D9CE] shadow-2xs"
+          aria-label="Primary Navigation"
+        >
+          {desktopNavItems.map((item) => {
             const isActive = item.type === 'page' && activePage === item.target;
             return (
               <button
                 key={item.label}
                 type="button"
-                onClick={() => handleItemClick(item)}
-                className={`px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                onClick={() => handleItemClick(item.type, item.target)}
+                className={`px-4 py-1.5 rounded-full text-[13px] font-semibold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#7A121D] text-white shadow-xs'
-                    : 'text-[#291D18] hover:text-[#7A121D] hover:bg-[#F6ECE2]'
+                    ? item.target === 'purulia'
+                      ? 'bg-[#1B3B2B] text-white shadow-sm'
+                      : 'bg-[#7A121D] text-white shadow-sm'
+                    : 'text-[#291D18] hover:text-[#7A121D] hover:bg-white/80'
                 }`}
               >
                 {item.label}
@@ -116,18 +132,35 @@ export default function Header({
           })}
         </nav>
 
-        {/* Right CTA & Mobile Menu */}
-        <div className="flex items-center gap-3">
+        {/* Right Actions */}
+        <div className="flex items-center gap-2.5">
+          <a
+            href={
+              activePage === 'purulia'
+                ? PROPERTIES.purulia.telHref
+                : PROPERTIES.tarapith.telHref
+            }
+            aria-label="Call Rudrik Stays Desk"
+            className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#E8D9CE] bg-white hover:bg-[#F7EAE0] text-xs font-semibold text-[#291D18] transition-colors"
+          >
+            <Phone className="w-3.5 h-3.5 text-[#7A121D]" />
+            <span>
+              {activePage === 'purulia'
+                ? PROPERTIES.purulia.phoneDisplay
+                : PROPERTIES.tarapith.phoneDisplay}
+            </span>
+          </a>
+
           <button
             type="button"
             onClick={() => {
               setMobileOpen(false);
               onBookDirectClick();
             }}
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#7A121D] hover:bg-[#5E0B14] text-white text-sm font-semibold transition-colors shadow-xs cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#7A121D] to-[#991B1B] hover:from-[#5E0B14] hover:to-[#7A121D] text-white text-xs sm:text-sm font-bold transition-all shadow-sm hover:shadow-md cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4" />
-            Book Direct
+            <MessageCircle className="w-4 h-4 text-[#FDE68A]" />
+            <span>Book Direct</span>
           </button>
 
           <button
@@ -135,43 +168,125 @@ export default function Header({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden p-2 rounded-lg border border-[#E8D9CE] bg-white text-[#291D18] hover:bg-[#F6ECE2] transition-colors cursor-pointer"
+            className="lg:hidden p-2.5 rounded-full border border-[#E8D9CE] bg-white text-[#7A121D] hover:bg-[#F7EAE0] transition-colors shadow-2xs cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Redesigned Boutique Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#E8D9CE] bg-[#FDF8F3] px-4 py-4 space-y-1.5 shadow-lg">
-          {navItems.map((item) => {
-            const isActive = item.type === 'page' && activePage === item.target;
-            return (
-              <button
-                key={item.label}
-                type="button"
-                onClick={() => handleItemClick(item)}
-                className={`w-full text-left block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-                  isActive
-                    ? 'bg-[#7A121D] text-white'
-                    : 'text-[#291D18] hover:bg-white border border-transparent hover:border-[#E8D9CE]'
+        <div className="lg:hidden border-t border-[#E8D9CE] bg-[#FDF8F3] px-4 py-5 space-y-4 shadow-2xl rounded-b-3xl">
+          {/* Destination Quick Cards */}
+          <div className="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={() => handleItemClick('page', 'tarapith')}
+              className={`text-left p-3 rounded-2xl border transition-all cursor-pointer ${
+                activePage === 'tarapith'
+                  ? 'bg-[#7A121D] text-white border-[#7A121D] shadow-md'
+                  : 'bg-gradient-to-br from-[#FFF6F5] to-[#F7EAE0] text-[#291D18] border-[#7A121D]/20'
+              }`}
+            >
+              <MapPin
+                className={`w-4 h-4 mb-1 ${
+                  activePage === 'tarapith' ? 'text-[#FDE68A]' : 'text-[#7A121D]'
+                }`}
+              />
+              <p className="font-serif-display text-sm font-bold leading-tight">
+                Tarapith
+              </p>
+              <p
+                className={`text-[10px] mt-0.5 ${
+                  activePage === 'tarapith' ? 'text-white/80' : 'text-[#5C4B45]'
                 }`}
               >
-                {item.label}
-              </button>
-            );
-          })}
+                Hotel Rudrik
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleItemClick('page', 'purulia')}
+              className={`text-left p-3 rounded-2xl border transition-all cursor-pointer ${
+                activePage === 'purulia'
+                  ? 'bg-[#1B3B2B] text-white border-[#1B3B2B] shadow-md'
+                  : 'bg-gradient-to-br from-[#F2FBF5] to-[#E6F4EC] text-[#291D18] border-[#1B3B2B]/20'
+              }`}
+            >
+              <MapPin
+                className={`w-4 h-4 mb-1 ${
+                  activePage === 'purulia' ? 'text-[#FDE68A]' : 'text-[#1B3B2B]'
+                }`}
+              />
+              <p className="font-serif-display text-sm font-bold leading-tight">
+                Purulia
+              </p>
+              <p
+                className={`text-[10px] mt-0.5 ${
+                  activePage === 'purulia' ? 'text-white/80' : 'text-[#5C4B45]'
+                }`}
+              >
+                Nature Camp
+              </p>
+            </button>
+          </div>
+
+          {/* Section Links Grid */}
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => handleItemClick('page', 'home')}
+              className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-semibold cursor-pointer ${
+                activePage === 'home'
+                  ? 'bg-[#7A121D] text-white border-[#7A121D]'
+                  : 'bg-white text-[#291D18] border-[#E8D9CE]'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span>Home</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleItemClick('section', 'rooms')}
+              className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-[#E8D9CE] bg-white text-xs font-semibold text-[#291D18] cursor-pointer"
+            >
+              <BedDouble className="w-3.5 h-3.5 text-[#7A121D] shrink-0" />
+              <span>Rooms &amp; Stays</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleItemClick('section', 'experiences')}
+              className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-[#E8D9CE] bg-white text-xs font-semibold text-[#291D18] cursor-pointer"
+            >
+              <Compass className="w-3.5 h-3.5 text-[#7A121D] shrink-0" />
+              <span>Experiences</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleItemClick('section', 'locations')}
+              className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-[#E8D9CE] bg-white text-xs font-semibold text-[#291D18] cursor-pointer"
+            >
+              <Navigation className="w-3.5 h-3.5 text-[#7A121D] shrink-0" />
+              <span>Locations</span>
+            </button>
+          </div>
+
+          {/* Direct Booking CTA */}
           <button
             type="button"
             onClick={() => {
               setMobileOpen(false);
               onBookDirectClick();
             }}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#7A121D] text-white text-sm font-semibold hover:bg-[#5E0B14] transition-colors mt-2 cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#7A121D] to-[#991B1B] text-white text-sm font-bold shadow-md cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4" />
-            Book Direct
+            <MessageCircle className="w-4 h-4 text-[#FDE68A]" />
+            <span>Book Direct on WhatsApp</span>
           </button>
         </div>
       )}

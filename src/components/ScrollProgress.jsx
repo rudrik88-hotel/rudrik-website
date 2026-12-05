@@ -26,7 +26,7 @@ export default function ScrollProgress() {
       aria-hidden="true"
     >
       <div
-        className="h-full bg-gradient-to-r from-[#7A121D] via-[#D97706] to-[#FDE68A] transition-[width] duration-150 ease-out"
+        className="h-full bg-gradient-to-r from-[#7A121D] via-[#D97706] to-[#FDE68A] shadow-[0_0_8px_rgba(217,119,6,0.5)] transition-[width] duration-150 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>
