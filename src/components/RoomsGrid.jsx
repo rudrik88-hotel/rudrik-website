@@ -150,11 +150,11 @@ export default function RoomsGrid({ onCheckAvailability }) {
                         : 'bg-white/70 border-[#E8D9CE] hover:bg-white hover:border-[#7A121D]/40'
                     }`}
                   >
-                    {/* Small 44px/48px Square Thumbnail */}
+                    {/* Small 40px/48px Square Thumbnail */}
                     <img
                       src={room.image}
                       alt={room.name}
-                      className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg object-cover shrink-0 bg-stone-200"
+                      className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg object-cover shrink-0 bg-stone-200"
                     />
                     <div className="min-w-0 flex-1">
                       <span
@@ -180,8 +180,8 @@ export default function RoomsGrid({ onCheckAvailability }) {
           {/* Right / Bottom: Active Room Spotlight Preview */}
           <div className="lg:col-span-7 p-4 sm:p-6 lg:p-7 flex flex-col justify-between gap-4 sm:gap-5">
             <div className="space-y-4">
-              {/* Single Clean Bounded Preview Image */}
-              <div className="relative h-40 sm:h-56 lg:h-64 w-full rounded-2xl overflow-hidden bg-stone-200">
+              {/* Single Clean Bounded Preview Image: compact 112px on mobile, 224-256px on sm+ */}
+              <div className="relative h-28 sm:h-56 lg:h-64 w-full rounded-xl sm:rounded-2xl overflow-hidden bg-stone-200">
                 <img
                   src={activeRoom.image}
                   alt={`${activeRoom.name} at ${activeRoom.propertyName}`}
