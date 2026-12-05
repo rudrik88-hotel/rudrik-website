@@ -7,6 +7,7 @@ import HeroSplit from './components/HeroSplit';
 import BookingBar from './components/BookingBar';
 import StatsStrip from './components/StatsStrip';
 import AboutAndStandard from './components/AboutAndStandard';
+import ExperienceJourney from './components/ExperienceJourney';
 import OrnamentalDivider from './components/OrnamentalDivider';
 import RoomsGrid from './components/RoomsGrid';
 import AmenitiesDining from './components/AmenitiesDining';
@@ -14,21 +15,41 @@ import MomentsGallery from './components/MomentsGallery';
 import SeasonalPackages from './components/SeasonalPackages';
 import GuidesAndReviews from './components/GuidesAndReviews';
 import FaqSection from './components/FaqSection';
+import DestinationPage from './components/DestinationPage';
 import Footer from './components/Footer';
 import MobileStickyBar from './components/MobileStickyBar';
 import { PROPERTIES } from './data/properties';
 
 export default function App() {
+  const [activePage, setActivePage] = useState('home'); // 'home' | 'tarapith' | 'purulia'
   const [selectedPropertyId, setSelectedPropertyId] = useState('tarapith');
   const [selectedRoomName, setSelectedRoomName] = useState(
     PROPERTIES.tarapith.rooms[0].name
   );
 
   const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const attemptScroll = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    if (activePage !== 'home') {
+      setActivePage('home');
+      setTimeout(attemptScroll, 80);
+    } else {
+      attemptScroll();
     }
+  };
+
+  const handleNavigatePage = (page) => {
+    setActivePage(page);
+    if (page === 'tarapith' || page === 'purulia') {
+      setSelectedPropertyId(page);
+      setSelectedRoomName(PROPERTIES[page].rooms[0].name);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectProperty = (propertyId) => {
@@ -47,25 +68,43 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#FDF8F3] text-[#291D18]">
       <ScrollProgress />
       <AnnouncementBanner />
-      <Header onBookDirectClick={() => scrollToSection('booking-bar')} />
+      <Header
+        activePage={activePage}
+        onNavigatePage={handleNavigatePage}
+        onNavigateSection={scrollToSection}
+        onBookDirectClick={() => scrollToSection('booking-bar')}
+      />
 
       <main className="flex-1">
-        <HeroSplit onSelectProperty={handleSelectProperty} />
-        <BookingBar
-          selectedPropertyId={selectedPropertyId}
-          setSelectedPropertyId={setSelectedPropertyId}
-          selectedRoomName={selectedRoomName}
-          setSelectedRoomName={setSelectedRoomName}
-        />
-        <StatsStrip />
-        <AboutAndStandard onKnowMoreClick={() => scrollToSection('rooms')} />
-        <OrnamentalDivider className="my-1" />
-        <RoomsGrid onCheckAvailability={handleCheckAvailability} />
-        <AmenitiesDining />
-        <MomentsGallery onBookFromGallery={handleCheckAvailability} />
-        <SeasonalPackages onInquirePackage={handleCheckAvailability} />
-        <GuidesAndReviews />
-        <FaqSection />
+        {activePage === 'home' ? (
+          <>
+            <HeroSplit onSelectProperty={handleSelectProperty} />
+            <BookingBar
+              selectedPropertyId={selectedPropertyId}
+              setSelectedPropertyId={setSelectedPropertyId}
+              selectedRoomName={selectedRoomName}
+              setSelectedRoomName={setSelectedRoomName}
+            />
+            <StatsStrip />
+            <AboutAndStandard onKnowMoreClick={() => scrollToSection('experiences')} />
+            <OrnamentalDivider className="my-1" />
+            <div id="experiences" className="scroll-mt-20">
+              <ExperienceJourney onOpenDestination={handleNavigatePage} />
+            </div>
+            <RoomsGrid onCheckAvailability={handleCheckAvailability} />
+            <AmenitiesDining />
+            <MomentsGallery onBookFromGallery={handleCheckAvailability} />
+            <SeasonalPackages onInquirePackage={handleCheckAvailability} />
+            <GuidesAndReviews />
+            <FaqSection />
+          </>
+        ) : (
+          <DestinationPage
+            propertyId={activePage}
+            onBackHome={() => handleNavigatePage('home')}
+            onBookRoom={handleCheckAvailability}
+          />
+        )}
       </main>
 
       <Footer onChatWhatsAppClick={() => scrollToSection('booking-bar')} />

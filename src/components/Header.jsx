@@ -1,20 +1,12 @@
 import { useState } from 'react';
-import { Menu, X, MessageCircle, ChevronDown } from 'lucide-react';
-
-const NAV_LINKS = [
-  { label: 'Home', href: '#', active: true },
-  { label: 'Properties', href: '#properties', hasChevron: true },
-  { label: 'Rooms & Cottages', href: '#rooms', hasChevron: true },
-  { label: 'Local Guides', href: '#guides', hasChevron: true },
-  { label: 'Guest Reviews', href: '#reviews' },
-];
+import { Menu, X, MessageCircle } from 'lucide-react';
 
 export function RudrikLogo({ light = false }) {
   return (
-    <div className="flex items-center gap-2.5 shrink-0">
+    <div className="flex items-center gap-2.5 shrink-0 min-w-0">
       <svg
         viewBox="0 0 48 36"
-        className={`w-10 h-8 shrink-0 ${light ? 'text-white' : 'text-[#7A121D]'}`}
+        className={`w-9 h-7 sm:w-10 sm:h-8 shrink-0 ${light ? 'text-white' : 'text-[#7A121D]'}`}
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
@@ -66,32 +58,62 @@ export function RudrikLogo({ light = false }) {
   );
 }
 
-export default function Header({ onBookDirectClick }) {
+export default function Header({
+  activePage = 'home',
+  onNavigatePage,
+  onNavigateSection,
+  onBookDirectClick,
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navItems = [
+    { label: 'Home', type: 'page', target: 'home' },
+    { label: 'Tarapith', type: 'page', target: 'tarapith' },
+    { label: 'Purulia', type: 'page', target: 'purulia' },
+    { label: 'Rooms & Stays', type: 'section', target: 'rooms' },
+    { label: 'Experiences', type: 'section', target: 'experiences' },
+    { label: 'Local Guides', type: 'section', target: 'guides' },
+  ];
+
+  const handleItemClick = (item) => {
+    setMobileOpen(false);
+    if (item.type === 'page') {
+      onNavigatePage(item.target);
+    } else {
+      onNavigateSection(item.target);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-[#FDF8F3]/95 backdrop-blur-md border-b border-[#E8D9CE]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <a href="#" className="focus:outline-none">
+        <button
+          type="button"
+          onClick={() => onNavigatePage('home')}
+          className="text-left focus:outline-none cursor-pointer"
+        >
           <RudrikLogo />
-        </a>
+        </button>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1.5" aria-label="Primary Navigation">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className={`inline-flex items-center gap-1 px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors ${
-                link.active
-                  ? 'bg-[#7A121D] text-white shadow-xs'
-                  : 'text-[#291D18] hover:text-[#7A121D] hover:bg-[#F6ECE2]'
-              }`}
-            >
-              <span>{link.label}</span>
-              {link.hasChevron && <ChevronDown className="w-3.5 h-3.5 opacity-60" />}
-            </a>
-          ))}
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+          {navItems.map((item) => {
+            const isActive = item.type === 'page' && activePage === item.target;
+            return (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => handleItemClick(item)}
+                className={`px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-[#7A121D] text-white shadow-xs'
+                    : 'text-[#291D18] hover:text-[#7A121D] hover:bg-[#F6ECE2]'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </nav>
 
         {/* Right CTA & Mobile Menu */}
@@ -123,20 +145,23 @@ export default function Header({ onBookDirectClick }) {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="lg:hidden border-t border-[#E8D9CE] bg-[#FDF8F3] px-4 py-4 space-y-1.5 shadow-lg">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className={`block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                link.active
-                  ? 'bg-[#7A121D] text-white'
-                  : 'text-[#291D18] hover:bg-white border border-transparent hover:border-[#E8D9CE]'
-              }`}
-            >
-              {link.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const isActive = item.type === 'page' && activePage === item.target;
+            return (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => handleItemClick(item)}
+                className={`w-full text-left block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-[#7A121D] text-white'
+                    : 'text-[#291D18] hover:bg-white border border-transparent hover:border-[#E8D9CE]'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
           <button
             type="button"
             onClick={() => {
