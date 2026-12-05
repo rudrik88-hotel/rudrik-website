@@ -72,7 +72,7 @@ export default function Header({
     { label: 'Purulia', type: 'page', target: 'purulia' },
     { label: 'Rooms & Stays', type: 'section', target: 'rooms' },
     { label: 'Experiences', type: 'section', target: 'experiences' },
-    { label: 'Local Guides', type: 'section', target: 'guides' },
+    { label: 'Locations', type: 'section', target: 'locations' },
   ];
 
   const handleItemClick = (item) => {

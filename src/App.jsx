@@ -14,6 +14,7 @@ import AmenitiesDining from './components/AmenitiesDining';
 import MomentsGallery from './components/MomentsGallery';
 import SeasonalPackages from './components/SeasonalPackages';
 import GuidesAndReviews from './components/GuidesAndReviews';
+import LocationsSection from './components/LocationsSection';
 import FaqSection from './components/FaqSection';
 import DestinationPage from './components/DestinationPage';
 import Footer from './components/Footer';
@@ -96,6 +97,7 @@ export default function App() {
             <MomentsGallery onBookFromGallery={handleCheckAvailability} />
             <SeasonalPackages onInquirePackage={handleCheckAvailability} />
             <GuidesAndReviews />
+            <LocationsSection />
             <FaqSection />
           </>
         ) : (
