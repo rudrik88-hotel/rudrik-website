@@ -30,28 +30,28 @@ body {
   font-family: var(--font-serif);
 }
 
-/* Scroll reveal animations with directional variants */
+/* Scroll reveal animations with slower luxury editorial easing */
 .reveal-base {
   opacity: 0;
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
 .reveal-up {
-  transform: translateY(26px);
+  transform: translateY(34px);
 }
 
 .reveal-left {
-  transform: translateX(-28px);
+  transform: translateX(-34px);
 }
 
 .reveal-right {
-  transform: translateX(28px);
+  transform: translateX(34px);
 }
 
 .reveal-scale {
-  transform: scale(0.95);
+  transform: scale(0.94);
 }
 
 .reveal-visible {

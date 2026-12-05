@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { MessageCircle } from 'lucide-react';
 import ScrollProgress from './components/ScrollProgress';
 import AnnouncementBanner from './components/AnnouncementBanner';
@@ -8,7 +8,7 @@ import BookingBar from './components/BookingBar';
 import StatsStrip from './components/StatsStrip';
 import AboutAndStandard from './components/AboutAndStandard';
 import ExperienceJourney from './components/ExperienceJourney';
-import OrnamentalDivider from './components/OrnamentalDivider';
+import SectionTransition from './components/SectionTransition';
 import RoomsGrid from './components/RoomsGrid';
 import AmenitiesDining from './components/AmenitiesDining';
 import MomentsGallery from './components/MomentsGallery';
@@ -19,7 +19,9 @@ import FaqSection from './components/FaqSection';
 import DestinationPage from './components/DestinationPage';
 import Footer from './components/Footer';
 import MobileStickyBar from './components/MobileStickyBar';
+import Reveal from './components/Reveal';
 import { PROPERTIES } from './data/properties';
+import { smoothScrollToId } from './utils/smoothScroll';
 
 export default function App() {
   const [activePage, setActivePage] = useState('home'); // 'home' | 'tarapith' | 'purulia'
@@ -28,19 +30,54 @@ export default function App() {
     PROPERTIES.tarapith.rooms[0].name
   );
 
-  const scrollToSection = (id) => {
-    const attemptScroll = () => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Gentle damped wheel-scroll on desktop mice for a calmer, luxury reading pace
+  useEffect(() => {
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isFinePointer || prefersReduced) return;
+
+    let targetScroll = window.scrollY;
+    let currentScroll = window.scrollY;
+    let rafId = null;
+
+    const update = () => {
+      currentScroll += (targetScroll - currentScroll) * 0.085;
+      window.scrollTo(0, currentScroll);
+      if (Math.abs(targetScroll - currentScroll) > 0.6) {
+        rafId = window.requestAnimationFrame(update);
+      } else {
+        rafId = null;
       }
     };
 
+    const onWheel = (e) => {
+      if (e.target.closest('[role="dialog"]')) return;
+      e.preventDefault();
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (rafId === null) {
+        currentScroll = window.scrollY;
+        targetScroll = window.scrollY;
+      }
+      targetScroll = Math.max(0, Math.min(maxScroll, targetScroll + e.deltaY * 0.72));
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener('wheel', onWheel, { passive: false });
+    return () => {
+      window.removeEventListener('wheel', onWheel);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const scrollToSection = (id) => {
     if (activePage !== 'home') {
       setActivePage('home');
-      setTimeout(attemptScroll, 80);
+      setTimeout(() => smoothScrollToId(id, 1050), 90);
     } else {
-      attemptScroll();
+      smoothScrollToId(id, 1050);
     }
   };
 
@@ -88,15 +125,29 @@ export default function App() {
             />
             <StatsStrip />
             <AboutAndStandard onKnowMoreClick={() => scrollToSection('experiences')} />
-            <OrnamentalDivider className="my-1" />
+            <SectionTransition variant="crimson" />
             <div id="experiences" className="scroll-mt-20">
               <ExperienceJourney onOpenDestination={handleNavigatePage} />
             </div>
-            <RoomsGrid onCheckAvailability={handleCheckAvailability} />
-            <AmenitiesDining />
-            <MomentsGallery onBookFromGallery={handleCheckAvailability} />
-            <SeasonalPackages onInquirePackage={handleCheckAvailability} />
-            <GuidesAndReviews />
+            <SectionTransition variant="emerald" />
+            <Reveal variant="up">
+              <RoomsGrid onCheckAvailability={handleCheckAvailability} />
+            </Reveal>
+            <Reveal variant="scale">
+              <AmenitiesDining />
+            </Reveal>
+            <SectionTransition variant="crimson" />
+            <Reveal variant="up">
+              <MomentsGallery onBookFromGallery={handleCheckAvailability} />
+            </Reveal>
+            <Reveal variant="scale">
+              <SeasonalPackages onInquirePackage={handleCheckAvailability} />
+            </Reveal>
+            <SectionTransition variant="emerald" />
+            <Reveal variant="up">
+              <GuidesAndReviews />
+            </Reveal>
+            <SectionTransition variant="crimson" />
             <LocationsSection />
             <FaqSection />
           </>
