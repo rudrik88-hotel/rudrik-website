@@ -155,7 +155,7 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
               'radial-gradient(ellipse 78% 60% at 50% 24%, rgba(253,248,243,0.95) 0%, rgba(253,248,243,0.78) 55%, rgba(41,29,24,0.20) 100%)',
           }}
         />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FDF8F3] via-[#FDF8F3]/80 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F2E6D8] via-[#F2E6D8]/80 to-transparent pointer-events-none" />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

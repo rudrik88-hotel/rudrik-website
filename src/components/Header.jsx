@@ -96,7 +96,7 @@ export default function Header({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FDF8F3]/90 backdrop-blur-lg border-b border-[#E8D9CE]/90 shadow-2xs">
+    <header className="sticky top-0 z-40 bg-[#F2E6D8]/92 backdrop-blur-lg border-b border-[#DFCBB9] shadow-2xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-4">
         <button
           type="button"
@@ -177,7 +177,7 @@ export default function Header({
 
       {/* Redesigned Boutique Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#E8D9CE] bg-[#FDF8F3] px-4 py-5 space-y-4 shadow-2xl rounded-b-3xl">
+        <div className="lg:hidden border-t border-[#DFCBB9] bg-[#F2E6D8] px-4 py-5 space-y-4 shadow-2xl rounded-b-3xl">
           {/* Destination Quick Cards */}
           <div className="grid grid-cols-2 gap-2.5">
             <button

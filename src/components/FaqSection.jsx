@@ -34,7 +34,7 @@ export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#F9F1E8]/60 border-t border-[#E8D9CE]/70">
+    <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#EAD9C8]/70 border-t border-[#DFCBB9]">
       <div className="max-w-4xl mx-auto">
         <Reveal>
           <div className="text-center mb-8">

@@ -145,7 +145,7 @@ export default function BookingBar({
       <div className="max-w-6xl mx-auto">
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-3xl border border-[#E8D9CE] shadow-2xl overflow-hidden"
+          className="bg-[#FCF7F1] rounded-3xl border border-[#DFCBB9] shadow-2xl overflow-hidden"
         >
           {/* Top Rich Gradient Header Bar */}
           <div className="bg-gradient-to-r from-[#5E0B14] via-[#7A121D] to-[#4E0810] text-white px-5 py-3.5 sm:px-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3">

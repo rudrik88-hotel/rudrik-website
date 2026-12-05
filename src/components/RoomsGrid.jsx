@@ -63,7 +63,7 @@ export default function RoomsGrid({ onCheckAvailability }) {
   return (
     <section
       id="rooms"
-      className="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#F8F7F4] border-y border-[#E8D9CE] scroll-mt-20"
+      className="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#EAD9C8]/75 border-y border-[#DFCBB9] scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto">
         {/* OYO-Style Header & Filter Bar */}
@@ -117,7 +117,7 @@ export default function RoomsGrid({ onCheckAvailability }) {
             return (
               <article
                 key={room.id}
-                className={`bg-white rounded-2xl border border-[#E8D9CE] border-l-4 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col md:flex-row ${
+                className={`bg-[#FCF7F1] rounded-2xl border border-[#DFCBB9] border-l-4 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col md:flex-row ${
                   isTarapith ? 'border-l-[#7A121D]' : 'border-l-[#15803D]'
                 }`}
               >

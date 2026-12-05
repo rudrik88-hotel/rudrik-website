@@ -66,7 +66,7 @@ export default function ExperienceJourney({ onOpenDestination }) {
   const current = EXPERIENCES[activeMood];
 
   return (
-    <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#FDF8F3] via-[#FEF3E6]/65 to-[#FDF8F3] relative overflow-hidden">
+    <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#F2E6D8] via-[#EAD9C8]/75 to-[#F2E6D8] relative overflow-hidden">
       {/* Subtle Heritage Mandala Watermark */}
       <svg
         viewBox="0 0 200 200"
@@ -156,7 +156,7 @@ export default function ExperienceJourney({ onOpenDestination }) {
 
           {/* Right: Curated Day Timeline */}
           <Reveal variant="right" delay={80} className="lg:col-span-7">
-            <div className="bg-white rounded-3xl border border-[#E8D9CE] p-5 sm:p-8 shadow-sm">
+            <div className="bg-[#FCF7F1] rounded-3xl border border-[#DFCBB9] p-5 sm:p-8 shadow-sm">
               <p
                 className={`text-xs font-bold uppercase tracking-wider mb-1 ${
                   activeMood === 'tarapith' ? 'text-[#7A121D]' : 'text-[#1B3B2B]'

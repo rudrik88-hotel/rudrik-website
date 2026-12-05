@@ -21,7 +21,7 @@ export default function LocationsSection() {
   return (
     <section
       id="locations"
-      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#FDF8F3] border-t border-[#E8D9CE] scroll-mt-20"
+      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#F2E6D8] border-t border-[#DFCBB9] scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto">
         <Reveal>
@@ -44,7 +44,7 @@ export default function LocationsSection() {
             const isTarapith = property.id === 'tarapith';
             return (
               <Reveal key={property.id} delay={idx * 90}>
-                <article className="bg-white rounded-2xl border border-[#E8D9CE] overflow-hidden shadow-sm hover:shadow-lg transition-shadow flex flex-col h-full">
+                <article className="bg-[#FCF7F1] rounded-2xl border border-[#DFCBB9] overflow-hidden shadow-sm hover:shadow-lg transition-shadow flex flex-col h-full">
                   {/* Embedded Google Map */}
                   <div className="relative h-56 sm:h-64 w-full bg-stone-200 border-b border-[#E8D9CE]">
                     <iframe

@@ -104,7 +104,7 @@ export default function MomentsGallery({ onBookFromGallery }) {
   return (
     <section
       id="gallery"
-      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#FDF8F3] scroll-mt-20"
+      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#F2E6D8] scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto">
         <Reveal>

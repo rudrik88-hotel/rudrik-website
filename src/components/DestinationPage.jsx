@@ -84,9 +84,9 @@ export default function DestinationPage({
   };
 
   return (
-    <div className="bg-[#FDF8F3] min-h-screen">
+    <div className="bg-[#F2E6D8] min-h-screen">
       {/* Top Destination Switcher Bar */}
-      <div className="bg-white border-b border-[#E8D9CE] py-3 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#FCF7F1] border-b border-[#DFCBB9] py-3 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
@@ -161,7 +161,7 @@ export default function DestinationPage({
       </section>
 
       {/* Quick Action Strip */}
-      <div className="bg-white border-b border-[#E8D9CE] py-4 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#FCF7F1] border-b border-[#DFCBB9] py-4 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
           <p className="text-xs sm:text-sm font-medium text-[#5C4B45]">
             <strong className="text-[#291D18]">Verified Amenities:</strong>{' '}
@@ -218,7 +218,7 @@ export default function DestinationPage({
           {property.rooms.map((room) => (
             <article
               key={room.id}
-              className={`bg-white rounded-2xl border border-[#E8D9CE] border-t-4 overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col ${
+              className={`bg-[#FCF7F1] rounded-2xl border border-[#DFCBB9] border-t-4 overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col ${
                 isTarapith ? 'border-t-[#7A121D]' : 'border-t-[#15803D]'
               }`}
             >
@@ -280,7 +280,7 @@ export default function DestinationPage({
       </section>
 
       {/* 2. Complete Photo Gallery for this Destination */}
-      <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-[#F7EAE0]/55 border-y border-[#E8D9CE]">
+      <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-[#EAD9C8]/75 border-y border-[#DFCBB9]">
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#7A121D] mb-1.5">
             <Camera className="w-4 h-4" />
@@ -323,7 +323,7 @@ export default function DestinationPage({
       </div>
 
       {/* 4. Local Landmarks & Embedded Google Map */}
-      <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-white border-t border-[#E8D9CE]">
+      <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-[#EAD9C8]/50 border-t border-[#DFCBB9]">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#7A121D] mb-2">
@@ -400,7 +400,7 @@ export default function DestinationPage({
       </section>
 
       {/* 5. Verified Guest Reviews for this Destination */}
-      <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-[#FDF8F3] border-t border-[#E8D9CE]">
+      <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-[#F2E6D8] border-t border-[#DFCBB9]">
         <div className="max-w-6xl mx-auto">
           <h2 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#291D18] mb-6">
             Guest Reviews for {property.name}
