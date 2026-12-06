@@ -1,175 +1,309 @@
 import { useState } from 'react';
-import { Star, ArrowRight, ChevronLeft, ChevronRight, X, ExternalLink } from 'lucide-react';
-import { GUEST_REVIEWS, PROPERTIES } from '../data/properties';
+import {
+  MapPin,
+  Star,
+  Quote,
+  ExternalLink,
+  CheckCircle2,
+  Clock,
+  Compass,
+  Train,
+} from 'lucide-react';
+import { LOCAL_GUIDES, GUEST_REVIEWS, PROPERTIES } from '../data/properties';
+import Reveal from './Reveal';
+
+const REVIEW_FILTERS = [
+  { id: 'tarapith', label: 'Hotel Rudrik, Tarapith (4.4★)' },
+  { id: 'all', label: 'All Reviews' },
+  { id: 'purulia', label: 'Rudrik Nature Camp (4.6★)' },
+];
 
 export default function GuidesAndReviews() {
-  const [startIdx, setStartIdx] = useState(0);
-  const [allReviewsOpen, setAllReviewsOpen] = useState(false);
+  const [activeGuideTab, setActiveGuideTab] = useState('tarapith');
+  const [reviewFilter, setReviewFilter] = useState('tarapith');
 
-  const visibleCards = [
-    GUEST_REVIEWS[startIdx % GUEST_REVIEWS.length],
-    GUEST_REVIEWS[(startIdx + 1) % GUEST_REVIEWS.length],
-    GUEST_REVIEWS[(startIdx + 2) % GUEST_REVIEWS.length],
-  ];
-
-  const prev = () => {
-    setStartIdx((p) => (p === 0 ? GUEST_REVIEWS.length - 1 : p - 1));
-  };
-
-  const next = () => {
-    setStartIdx((p) => (p + 1) % GUEST_REVIEWS.length);
-  };
+  const activeGuide = LOCAL_GUIDES[activeGuideTab];
+  const visibleReviews =
+    reviewFilter === 'all'
+      ? GUEST_REVIEWS
+      : GUEST_REVIEWS.filter((r) => r.propertyId === reviewFilter);
 
   return (
     <section
-      id="reviews"
-      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#F9F2EA] border-t border-[#E5D6C7] scroll-mt-24"
+      id="guides"
+      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 scroll-mt-20"
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        {/* Left Intro */}
-        <div className="lg:col-span-4 space-y-3">
-          <div className="flex items-center gap-3">
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#560B14]">
-              What Our Guests Say
-            </span>
-            <span className="h-px w-10 bg-[#C89B4B]/60" />
-          </div>
+      <div className="max-w-7xl mx-auto space-y-14">
+        {/* Local Travel Guides */}
+        <Reveal>
+        <div>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <h2 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#7A121D]">
+                Local Travel Guides
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5C4B45] mt-0.5">
+                {activeGuide.subtitle}
+              </p>
+            </div>
 
-          <h2 className="font-serif-display text-3xl sm:text-[34px] font-bold text-[#2B1618] leading-tight">
-            Real People. Real Experiences.
-          </h2>
-
-          <p className="text-xs sm:text-sm text-[#644A4D] leading-relaxed">
-            Hear from our guests who found comfort, peace and joy at Rudrik Stays.
-          </p>
-
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => setAllReviewsOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#560B14] hover:bg-[#3D080E] text-white text-xs sm:text-sm font-bold transition-colors shadow-sm cursor-pointer"
+            <div
+              className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex p-1 rounded-xl bg-[#FCF7F1] border border-[#DFCBB9]"
+              role="tablist"
+              aria-label="Local travel guides"
             >
-              <span>Read More Reviews</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+              {Object.values(LOCAL_GUIDES).map((guide) => {
+                const isActive = activeGuideTab === guide.id;
+                return (
+                  <button
+                    key={guide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveGuideTab(guide.id)}
+                    className={`px-4 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer text-center ${
+                      isActive
+                        ? 'bg-[#7A121D] text-white shadow-2xs'
+                        : 'text-[#5C4B45] hover:text-[#291D18]'
+                    }`}
+                  >
+                    {guide.tabLabel}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
 
-        {/* Right 3 Pearl Testimonial Cards with Prev/Next Arrows */}
-        <div className="lg:col-span-8 flex items-center gap-3">
-          <button
-            type="button"
-            onClick={prev}
-            aria-label="Previous reviews"
-            className="hidden sm:flex w-9 h-9 rounded-full border border-[#E5D6C7] bg-[#FDF9F5] hover:bg-[#E5BD76]/30 text-[#560B14] items-center justify-center shrink-0 shadow-xs cursor-pointer"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-
-          <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {visibleCards.map((rev) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
+            {activeGuide.landmarks.map((landmark) => (
               <article
-                key={rev.id}
-                className="bg-[#FDF9F5] rounded-2xl border border-[#E5D6C7] p-5 shadow-xs flex flex-col justify-between gap-4"
+                key={landmark.name}
+                className="bg-[#FCF7F1] rounded-2xl border border-[#DFCBB9] overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-row md:flex-col"
               >
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#560B14] text-[#E5BD76] font-serif-display font-bold text-xs flex items-center justify-center shrink-0">
-                    {rev.guestName
-                      .split(' ')
-                      .map((n) => n[0])
-                      .join('')
-                      .slice(0, 2)}
-                  </div>
-                  <p className="text-xs text-[#2B1618] leading-relaxed italic">
-                    &ldquo;{rev.quote}&rdquo;
-                  </p>
+                <div className="relative w-28 sm:w-36 md:w-full min-h-[120px] md:min-h-0 md:h-44 bg-stone-200 overflow-hidden shrink-0">
+                  <img
+                    src={landmark.image}
+                    alt={landmark.name}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <span className="absolute top-2 left-2 md:top-3 md:left-3 px-2 py-0.5 md:px-2.5 md:py-1 rounded-full bg-[#7A121D] text-white text-[9px] md:text-[10px] font-bold shadow-sm">
+                    {landmark.distance}
+                    <span className="hidden md:inline"> &bull; {landmark.travelTime}</span>
+                  </span>
+                  <h3 className="hidden md:block absolute bottom-3 left-3.5 right-3.5 font-serif-display text-lg font-bold text-white leading-snug">
+                    {landmark.name}
+                  </h3>
                 </div>
 
-                <div className="text-center pt-2 border-t border-[#E5D6C7]/70">
-                  <p className="text-xs font-bold text-[#2B1618]">{rev.guestName}</p>
-                  <div className="flex items-center justify-center gap-0.5 mt-1">
-                    {[...Array(5)].map((_, idx) => (
-                      <Star
-                        key={idx}
-                        className="w-3.5 h-3.5 fill-[#D4A359] text-[#D4A359]"
-                      />
-                    ))}
+                <div className="p-3 md:p-4 flex-1 flex flex-col justify-between gap-2 md:gap-3 min-w-0">
+                  <div className="space-y-1 md:space-y-2">
+                    <h3 className="md:hidden font-serif-display text-sm font-bold text-[#291D18] leading-snug">
+                      {landmark.name}
+                    </h3>
+                    <div className="flex items-start gap-1.5 text-[11px] md:text-xs font-semibold text-[#1B3B2B]">
+                      <Compass className="w-3.5 h-3.5 text-[#7A121D] shrink-0 mt-0.5" />
+                      <span className="line-clamp-2 md:line-clamp-none">{landmark.activity}</span>
+                    </div>
+                    <p className="hidden sm:block text-xs text-[#5C4B45] leading-relaxed">
+                      {landmark.tip}
+                    </p>
+                  </div>
+
+                  <div className="pt-1.5 md:pt-2.5 border-t border-[#DFCBB9]/70 flex items-center gap-1.5 text-[10px] md:text-[11px] font-semibold text-[#B45309]">
+                    <Clock className="w-3 h-3 md:w-3.5 md:h-3.5 shrink-0" />
+                    <span className="truncate">{landmark.travelTime} &bull; {landmark.bestTime}</span>
                   </div>
                 </div>
               </article>
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={next}
-            aria-label="Next reviews"
-            className="hidden sm:flex w-9 h-9 rounded-full border border-[#E5D6C7] bg-[#FDF9F5] hover:bg-[#E5BD76]/30 text-[#560B14] items-center justify-center shrink-0 shadow-xs cursor-pointer"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-
-      {/* All Reviews Modal with Google Maps Links */}
-      {allReviewsOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="bg-[#F9F2EA] rounded-2xl border border-[#E5D6C7] max-w-2xl w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
-            <button
-              type="button"
-              onClick={() => setAllReviewsOpen(false)}
-              aria-label="Close reviews"
-              className="absolute right-4 top-4 p-1.5 rounded-full text-[#644A4D] hover:bg-[#E5D6C7]/50 cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <h3 className="font-serif-display text-2xl font-bold text-[#2B1618] mb-2">
-              Verified Guest Reviews
-            </h3>
-            <div className="flex flex-wrap gap-2 mb-4">
-              <a
-                href={PROPERTIES.tarapith.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#560B14] text-white text-xs font-bold"
-              >
-                <span>Tarapith Google Reviews (4.4★)</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-              <a
-                href={PROPERTIES.purulia.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#1B3B2B] text-white text-xs font-bold"
-              >
-                <span>Purulia Google Reviews (4.6★)</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
+          {activeGuide.railNote && (
+            <div className="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FCF7F1] border border-[#DFCBB9] text-xs sm:text-sm font-medium text-[#291D18]">
+              <Train className="w-4 h-4 text-[#1B3B2B] shrink-0" />
+              <span>{activeGuide.railNote}</span>
             </div>
-            <div className="space-y-3">
-              {GUEST_REVIEWS.map((rev) => (
-                <div
-                  key={rev.id}
-                  className="bg-[#FDF9F5] rounded-xl border border-[#E5D6C7] p-4 space-y-1.5"
+          )}
+        </div>
+        </Reveal>
+
+        {/* Dedicated Google Reviews & Ratings Section (Tarapith Primary + Purulia) */}
+        <Reveal delay={80}>
+        <div id="reviews" className="scroll-mt-20 pt-10 border-t border-[#DFCBB9]">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#B45309] mb-1.5">
+                Verified Google &amp; Justdial Ratings
+              </p>
+              <h2 className="font-serif-display text-2xl sm:text-4xl font-bold text-[#291D18]">
+                Guest Reviews &amp; Feedback
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5C4B45] mt-1">
+                Highlighting Hotel Rudrik (Tarapith) &mdash; 64+ Google reviews &amp; 61 Justdial ratings &mdash; plus early Purulia camp feedback
+              </p>
+            </div>
+
+            <div
+              className="inline-flex flex-wrap p-1 rounded-full bg-[#FCF7F1] border border-[#DFCBB9] self-start lg:self-auto"
+              role="tablist"
+              aria-label="Filter guest reviews"
+            >
+              {REVIEW_FILTERS.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={reviewFilter === f.id}
+                  onClick={() => setReviewFilter(f.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                    reviewFilter === f.id
+                      ? 'bg-[#7A121D] text-white shadow-xs'
+                      : 'text-[#5C4B45] hover:text-[#291D18]'
+                  }`}
                 >
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-[#560B14]">{rev.propertyLabel}</span>
-                    <span className="font-semibold text-[#644A4D]">
-                      {rev.rating} ★ &bull; {rev.source}
-                    </span>
-                  </div>
-                  <p className="text-sm text-[#2B1618] italic">&ldquo;{rev.quote}&rdquo;</p>
-                  <p className="text-xs font-bold text-[#2B1618]">&mdash; {rev.guestName}</p>
-                </div>
+                  {f.label}
+                </button>
               ))}
             </div>
           </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left Scoreboard Card: Live Google Maps & Justdial Links */}
+            <div className="lg:col-span-4 space-y-4">
+              {/* Tarapith Google Score Card */}
+              <div className="bg-gradient-to-br from-[#5E0B14] to-[#3B060B] text-white rounded-2xl p-6 shadow-lg border border-[#E5BD76]/25">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#FDE68A]">
+                    Primary Property
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#15803D] text-white text-xs font-bold">
+                    {PROPERTIES.tarapith.googleRating} ★ Google
+                  </span>
+                </div>
+
+                <h3 className="font-serif-display text-xl font-bold">
+                  Hotel Rudrik &mdash; Tarapith
+                </h3>
+                <p className="text-xs text-white/80 mt-1">
+                  {PROPERTIES.tarapith.googleReviewsCount} Google Reviews &bull;{' '}
+                  {PROPERTIES.tarapith.justdialRating}★ on Justdial (
+                  {PROPERTIES.tarapith.justdialReviewsCount} ratings)
+                </p>
+
+                <div className="mt-4 pt-4 border-t border-white/15 flex flex-col gap-2">
+                  <a
+                    href={PROPERTIES.tarapith.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FDE68A] hover:bg-[#fcd34d] text-[#2B0509] text-xs font-bold transition-colors"
+                  >
+                    <span>Read All Reviews on Google Maps</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={PROPERTIES.tarapith.justdialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition-colors"
+                  >
+                    <span>View Justdial Listing</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Purulia Early Rating Card */}
+              <div className="bg-gradient-to-br from-[#1B3B2B] to-[#11261B] text-white rounded-2xl p-5 shadow-md border border-emerald-200/20">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
+                    Emerging Hilltop Retreat
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 text-white text-xs font-bold">
+                    {PROPERTIES.purulia.googleRating} ★ Google
+                  </span>
+                </div>
+                <h4 className="font-serif-display text-lg font-bold">
+                  Rudrik Nature Camp &mdash; Purulia
+                </h4>
+                <p className="text-xs text-emerald-100/80 mt-1">
+                  {PROPERTIES.purulia.googleReviewsCount} Google Reviews &bull;{' '}
+                  {PROPERTIES.purulia.justdialRating}★ Justdial
+                </p>
+                <a
+                  href={PROPERTIES.purulia.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#FDE68A] hover:underline"
+                >
+                  <span>See Purulia Google Maps Page</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+
+            {/* Right Review Highlights Grid (symmetrical with zero empty holes) */}
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {visibleReviews.map((review, rIdx) => {
+                const isTarapith = review.propertyId === 'tarapith';
+                const shouldSpanTwo =
+                  (visibleReviews.length === 1) ||
+                  (visibleReviews.length === 3 && rIdx === 0);
+                const cardTheme = isTarapith
+                  ? 'bg-gradient-to-br from-[#FFF6F5] via-[#FCF7F1] to-[#F7EAE0] border-[#7A121D]/20'
+                  : 'bg-gradient-to-br from-[#F2FBF5] via-[#FCF7F1] to-[#E6F4EC] border-[#1B3B2B]/20';
+                const badgeTheme = isTarapith
+                  ? 'bg-[#7A121D] text-white'
+                  : 'bg-[#1B3B2B] text-white';
+
+                return (
+                  <article
+                    key={review.id}
+                    className={`rounded-2xl border p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4 ${cardTheme} ${
+                      shouldSpanTwo ? 'sm:col-span-2' : ''
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <span
+                          className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${badgeTheme}`}
+                        >
+                          {review.propertyLabel}
+                        </span>
+
+                        <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-[#E8D9CE] text-xs font-bold text-[#291D18]">
+                          <Star className="w-3 h-3 fill-[#F59E0B] text-[#F59E0B]" />
+                          <span>{review.rating}</span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-start gap-2.5">
+                        <Quote
+                          className={`w-5 h-5 shrink-0 mt-0.5 ${
+                            isTarapith ? 'text-[#7A121D]/40' : 'text-[#1B3B2B]/40'
+                          }`}
+                        />
+                        <p className="text-xs sm:text-sm text-[#291D18] leading-relaxed italic">
+                          &ldquo;{review.quote}&rdquo;
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="pt-3 border-t border-black/10 flex items-center justify-between gap-2 text-xs">
+                      <span className="font-bold text-[#291D18] inline-flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D]" />
+                        {review.guestName}
+                      </span>
+                      <span className="text-[11px] text-[#5C4B45]">{review.source}</span>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
         </div>
-      )}
+        </Reveal>
+      </div>
     </section>
   );
 }

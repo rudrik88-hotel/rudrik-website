@@ -8,7 +8,6 @@ const DESTINATION_CARDS = [
     shortLocation: 'Near Maa Tara Temple, Tarapith',
     reviewsText: '4.4/5 (65+ reviews)',
     ctaLabel: 'Explore Tarapith',
-    imgClass: 'object-[50%_62%]',
   },
   {
     property: PROPERTIES.purulia,
@@ -16,28 +15,16 @@ const DESTINATION_CARDS = [
     shortLocation: 'Ajodhya Hills, Purulia',
     reviewsText: '4.6/5 (5+ reviews)',
     ctaLabel: 'Explore Purulia',
-    imgClass: 'object-center',
   },
 ];
 
 export default function DestinationsSection({ onOpenDestination }) {
   return (
     <section className="relative py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F9F2EA] overflow-hidden">
-      {/* Subtle Mountain Valley Silhouette behind section */}
-      <svg
-        viewBox="0 0 1440 240"
-        preserveAspectRatio="none"
-        className="absolute inset-x-0 top-12 w-full h-56 text-[#E5D6C7]/35 pointer-events-none"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path d="M0,180L140,120L280,160L460,80L640,150L820,65L1020,140L1220,75L1440,130L1440,240L0,240Z" />
-      </svg>
-
       {/* Subtle Botanical Leaf Line-Art Accents on Left & Right */}
       <svg
         viewBox="0 0 120 180"
-        className="hidden md:block absolute left-0 top-10 w-28 h-44 text-[#C89B4B]/30 pointer-events-none"
+        className="hidden md:block absolute left-0 top-10 w-28 h-44 text-[#C89B4B]/25 pointer-events-none"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.2"
@@ -51,7 +38,7 @@ export default function DestinationsSection({ onOpenDestination }) {
 
       <svg
         viewBox="0 0 120 180"
-        className="hidden md:block absolute right-0 top-10 w-28 h-44 text-[#C89B4B]/30 pointer-events-none scale-x-[-1]"
+        className="hidden md:block absolute right-0 top-10 w-28 h-44 text-[#C89B4B]/25 pointer-events-none scale-x-[-1]"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.2"
@@ -82,7 +69,7 @@ export default function DestinationsSection({ onOpenDestination }) {
 
         {/* Two Full-Bleed Image Destination Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {DESTINATION_CARDS.map(({ property, badge, shortLocation, reviewsText, ctaLabel, imgClass }) => (
+          {DESTINATION_CARDS.map(({ property, badge, shortLocation, reviewsText, ctaLabel }) => (
             <article
               key={property.id}
               onClick={() => onOpenDestination(property.id)}
@@ -91,7 +78,7 @@ export default function DestinationsSection({ onOpenDestination }) {
               <img
                 src={property.image}
                 alt={property.fullName}
-                className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ${imgClass}`}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/15" />
 

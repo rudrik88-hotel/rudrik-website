@@ -86,7 +86,7 @@ export default function DestinationPage({
   return (
     <div className="bg-[#F2E6D8] min-h-screen">
       {/* Top Destination Switcher Bar */}
-      <div className="bg-[#FCF7F1] border-b border-[#E5D6C7] pt-20 pb-3 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#FCF7F1] border-b border-[#DFCBB9] py-3 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"

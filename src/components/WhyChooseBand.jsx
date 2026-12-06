@@ -10,10 +10,7 @@ const HIGHLIGHTS = [
 
 export default function WhyChooseBand() {
   return (
-    <section
-      id="why-choose"
-      className="relative bg-[#4E0912] text-white overflow-hidden scroll-mt-20"
-    >
+    <section className="relative bg-[#4E0912] text-white overflow-hidden">
       {/* Top Curved Cream Wave Divider */}
       <div className="w-full overflow-hidden leading-none bg-[#F9F2EA]">
         <svg
