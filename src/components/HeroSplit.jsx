@@ -92,10 +92,10 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
         aria-hidden="true"
       />
 
-      {/* Subtle Heritage Mandala / Sunburst Graphic */}
+      {/* Dual Counter-Rotating Heritage Mandala / Sunburst Graphics */}
       <svg
         viewBox="0 0 200 200"
-        className="pointer-events-none absolute right-[-60px] top-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[460px] sm:h-[460px] text-[#B45309]/[0.07] animate-spin-slow"
+        className="pointer-events-none absolute right-[-40px] lg:right-4 top-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] lg:w-[560px] lg:h-[560px] text-[#B45309]/[0.13] animate-spin-slow"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.2"
@@ -116,6 +116,35 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
         ))}
       </svg>
 
+      <svg
+        viewBox="0 0 200 200"
+        className="hidden lg:block pointer-events-none absolute left-[-90px] top-10 w-[340px] h-[340px] text-[#7A121D]/[0.09] animate-spin-reverse"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        aria-hidden="true"
+      >
+        <circle cx="100" cy="100" r="88" strokeDasharray="4 8" />
+        <circle cx="100" cy="100" r="62" strokeDasharray="2 6" />
+        {Array.from({ length: 8 }).map((_, i) => (
+          <path
+            key={i}
+            d="M100 16 C108 34 108 46 100 58 C92 46 92 34 100 16 Z"
+            transform={`rotate(${i * 45} 100 100)`}
+          />
+        ))}
+      </svg>
+
+      {/* Subtle Pulsing Sparkle Accents */}
+      <Sparkles
+        className="hidden lg:block pointer-events-none absolute top-10 left-[44%] w-6 h-6 text-[#D97706]/45 animate-pulse z-10"
+        aria-hidden="true"
+      />
+      <Sparkles
+        className="hidden lg:block pointer-events-none absolute bottom-12 left-[47%] w-5 h-5 text-[#15803D]/40 animate-pulse z-10"
+        aria-hidden="true"
+      />
+
       {/* Decorative Floating Botanical Leaves */}
       <svg
         viewBox="0 0 120 140"
@@ -130,12 +159,12 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
         <path d="M32 58C56 50 70 34 76 16C56 20 40 38 32 58Z" />
       </svg>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-7 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-center">
           {/* LEFT COLUMN: Headline, Interactive Dual-Property Switcher & Trust Strip */}
           <div className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left">
             {/* Live Direct Booking Pill */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-[#7A121D] to-[#B45309] text-white shadow-md text-[10px] sm:text-xs font-bold mb-2.5 sm:mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 lg:px-4 lg:py-1.5 rounded-full bg-gradient-to-r from-[#7A121D] to-[#B45309] text-white shadow-md text-[10px] sm:text-xs lg:text-[13px] font-bold mb-2.5 sm:mb-3.5">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FDE68A] opacity-85" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FDE68A]" />
@@ -145,7 +174,7 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
             </div>
 
             {/* Animated Gradient Headline */}
-            <h1 className="font-serif-display text-[26px] sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#291D18] leading-[1.12]">
+            <h1 className="font-serif-display text-[26px] sm:text-4xl lg:text-[50px] xl:text-[54px] font-bold tracking-tight text-[#291D18] leading-[1.09]">
               Sacred Comfort in{' '}
               <span className="animate-shimmer-text bg-gradient-to-r from-[#7A121D] via-[#D97706] to-[#7A121D] bg-clip-text text-transparent">
                 Tarapith.
@@ -157,14 +186,14 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
               </span>
             </h1>
 
-            <p className="mt-2 text-xs sm:text-sm text-[#5C4B45] max-w-xl leading-relaxed">
+            <p className="mt-2 sm:mt-3 text-xs sm:text-sm lg:text-base text-[#5C4B45] max-w-xl leading-relaxed">
               Two signature Bengal retreats —{' '}
               <strong className="text-[#291D18]">400m from Maa Tara Temple</strong> &amp;{' '}
               <strong className="text-[#291D18]">atop scenic Ajodhya Hills</strong>. Choose your stay below:
             </p>
 
             {/* Dual Interactive Destination Switcher (Side-by-Side on BOTH Mobile & Desktop) */}
-            <div className="mt-3 sm:mt-4 w-full grid grid-cols-2 gap-2.5 sm:gap-3">
+            <div className="mt-3 sm:mt-5 w-full grid grid-cols-2 gap-2.5 sm:gap-3.5">
               {PROPERTY_ORDER.map((id) => {
                 const prop = PROPERTIES[id];
                 const active = activeId === id;
@@ -240,10 +269,16 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
 
           {/* RIGHT COLUMN: Animated Spotlight Property Stage */}
           <div
-            className="lg:col-span-7 w-full"
+            className="lg:col-span-7 w-full relative"
             onMouseEnter={() => setIsCardHovered(true)}
             onMouseLeave={() => setIsCardHovered(false)}
           >
+            {/* Pop-Out Floating Ribbon Graphic (Desktop) */}
+            <div className="hidden lg:flex animate-float-slow absolute -top-4 right-5 z-30 items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-white text-xs font-extrabold shadow-xl ring-2 ring-white">
+              <Sparkles className="w-3.5 h-3.5 text-[#FEF3C7]" />
+              <span>Direct Best Rate &bull; 0% Fee</span>
+            </div>
+
             <div
               key={activeProperty.id}
               className={`animate-hero-fade relative rounded-3xl bg-white/95 backdrop-blur-md border-2 overflow-hidden flex flex-row items-stretch ${
@@ -255,7 +290,7 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
               {/* Spotlight Image Stage — Portrait-friendly so full hotel building is visible */}
               <div
                 onClick={() => onOpenDestination && onOpenDestination(activeProperty.id)}
-                className={`relative w-[132px] sm:w-[225px] lg:w-[260px] min-h-[215px] sm:min-h-[305px] lg:min-h-[365px] shrink-0 overflow-hidden cursor-pointer ${
+                className={`relative w-[132px] sm:w-[225px] lg:w-[295px] xl:w-[325px] min-h-[215px] sm:min-h-[305px] lg:min-h-[415px] xl:min-h-[440px] shrink-0 overflow-hidden cursor-pointer ${
                   isTarapith ? 'bg-[#EFE9E1]' : 'bg-stone-900'
                 }`}
               >
@@ -302,18 +337,18 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
               </div>
 
               {/* Right Details & Actions */}
-              <div className="flex-1 min-w-0 p-3 sm:p-5 bg-gradient-to-br from-[#FFFDFB] to-[#FFF7EE] flex flex-col justify-between">
+              <div className="flex-1 min-w-0 p-3 sm:p-5 lg:p-7 bg-gradient-to-br from-[#FFFDFB] to-[#FFF7EE] flex flex-col justify-between">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
                     <p
-                      className={`text-[9px] sm:text-[11px] font-extrabold uppercase tracking-wider truncate ${
+                      className={`text-[9px] sm:text-[11px] lg:text-xs font-extrabold uppercase tracking-wider truncate ${
                         isTarapith ? 'text-[#7A121D]' : 'text-[#15803D]'
                       }`}
                     >
                       {activeProperty.category}
                     </p>
                     <span
-                      className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                      className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 lg:px-3 lg:py-1 rounded-full text-[10px] lg:text-xs font-bold ${
                         isTarapith
                           ? 'bg-[#FEF3C7] text-[#B45309]'
                           : 'bg-[#D1FAE5] text-[#15803D]'
@@ -333,13 +368,13 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
                     </span>
                   </div>
 
-                  <h2 className="font-serif-display text-base sm:text-2xl font-bold text-[#291D18] leading-tight">
+                  <h2 className="font-serif-display text-base sm:text-2xl lg:text-[28px] font-bold text-[#291D18] leading-tight">
                     {activeProperty.fullName}
                   </h2>
 
-                  <div className="border-t border-[#E8D9CE] my-2 sm:my-3" />
+                  <div className="border-t border-[#E8D9CE] my-2 sm:my-3 lg:my-4" />
 
-                  <ul className="space-y-1.5 sm:space-y-2 text-[11px] sm:text-[13px] text-[#291D18]">
+                  <ul className="space-y-1.5 sm:space-y-2 lg:space-y-3 text-[11px] sm:text-[13px] lg:text-[15px] text-[#291D18]">
                     {activeProperty.heroBullets.map((bullet, idx) => (
                       <li key={bullet} className="flex items-center gap-1.5 sm:gap-2">
                         {idx === 0 ? (
@@ -358,11 +393,11 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
                 </div>
 
                 {/* Action Row */}
-                <div className="mt-3 sm:mt-4 space-y-2">
+                <div className="mt-3 sm:mt-4 lg:mt-6 space-y-2 lg:space-y-2.5">
                   <button
                     type="button"
                     onClick={() => onSelectProperty(activeProperty.id)}
-                    className={`btn-sheen w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:px-5 sm:py-3 rounded-full text-white text-xs sm:text-sm font-bold shadow-lg transition-all cursor-pointer whitespace-nowrap ${
+                    className={`btn-sheen w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:px-5 sm:py-3 lg:py-3.5 rounded-full text-white text-xs sm:text-sm lg:text-base font-bold shadow-lg transition-all cursor-pointer whitespace-nowrap ${
                       isTarapith
                         ? 'bg-gradient-to-r from-[#7A121D] to-[#B45309] hover:from-[#5E0B14] hover:to-[#92400E]'
                         : 'bg-gradient-to-r from-[#1B3B2B] to-[#15803D] hover:from-[#132a1e] hover:to-[#166534]'
@@ -376,7 +411,7 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
                     <button
                       type="button"
                       onClick={() => onOpenDestination && onOpenDestination(activeProperty.id)}
-                      className="flex-1 inline-flex items-center justify-center px-2.5 py-2 sm:px-4 sm:py-2.5 rounded-full border border-[#DFCBB9] bg-white hover:bg-[#F6ECE2] text-[#291D18] text-[11px] sm:text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                      className="flex-1 inline-flex items-center justify-center px-2.5 py-2 sm:px-4 sm:py-2.5 lg:py-3 rounded-full border border-[#DFCBB9] bg-white hover:bg-[#F6ECE2] text-[#291D18] text-[11px] sm:text-xs lg:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <span className="sm:hidden">Rooms &amp; Photos</span>
                       <span className="hidden sm:inline">View Rooms &amp; Photos</span>

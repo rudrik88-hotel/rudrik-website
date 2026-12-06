@@ -173,6 +173,19 @@ body {
   animation: spinSlow 42s linear infinite;
 }
 
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-reverse {
+  animation: spinReverse 56s linear infinite;
+}
+
 @keyframes shimmerText {
   0%, 100% {
     background-position: 0% 50%;
@@ -245,6 +258,7 @@ body {
   .animate-float-slow,
   .animate-float-reverse,
   .animate-spin-slow,
+  .animate-spin-reverse,
   .animate-shimmer-text,
   .animate-progress-fill,
   .animate-hero-fade,
