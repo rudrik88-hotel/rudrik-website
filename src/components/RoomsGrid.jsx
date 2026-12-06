@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  Star,
   MapPin,
   Check,
   MessageCircle,
@@ -14,24 +13,27 @@ import {
 import { ALL_ROOMS, PROPERTIES } from '../data/properties';
 import Reveal from './Reveal';
 
-const FILTERS = [
-  { id: 'all', label: 'All Stays (12)' },
-  { id: 'tarapith', label: 'Tarapith (9)' },
-  { id: 'purulia', label: 'Purulia (3)' },
+const PROPERTY_TABS = [
+  { id: 'tarapith', label: 'Hotel Rudrik, Tarapith (9)' },
+  { id: 'purulia', label: 'Rudrik Nature Camp, Purulia (3)' },
 ];
 
-const TARAPITH_TIERS = ['All Tiers', 'Standard', 'Deluxe', 'Super Deluxe', 'Suite'];
+const TARAPITH_TIERS = [
+  { id: 'Standard', label: 'Standard (3)' },
+  { id: 'Deluxe', label: 'Deluxe (2)' },
+  { id: 'Super Deluxe', label: 'Super Deluxe (3)' },
+  { id: 'Suite', label: 'Suite (1)' },
+  { id: 'All', label: 'View All (9)' },
+];
 
 export default function RoomsGrid({ onCheckAvailability }) {
-  const [activeFilter, setActiveFilter] = useState('all');
-  const [tierFilter, setTierFilter] = useState('All Tiers');
+  const [activeProperty, setActiveProperty] = useState('tarapith');
+  const [tierFilter, setTierFilter] = useState('Standard');
   const [detailRoom, setDetailRoom] = useState(null);
 
-  const filteredRooms = ALL_ROOMS.filter((room) => {
-    const propMatch =
-      activeFilter === 'all' || room.propertyId === activeFilter;
-    if (!propMatch) return false;
-    if (activeFilter === 'tarapith' && tierFilter !== 'All Tiers') {
+  const visibleRooms = ALL_ROOMS.filter((room) => {
+    if (room.propertyId !== activeProperty) return false;
+    if (activeProperty === 'tarapith' && tierFilter !== 'All') {
       return room.tier === tierFilter;
     }
     return true;
@@ -55,112 +57,118 @@ export default function RoomsGrid({ onCheckAvailability }) {
   return (
     <section
       id="rooms"
-      className="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#EAD9C8]/75 border-y border-[#DFCBB9] scroll-mt-20"
+      className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-[#EAD9C8]/75 border-y border-[#DFCBB9] scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto">
-        {/* Editorial Header & Property Filter */}
+        {/* Header & Property Switcher */}
         <Reveal>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 pb-4 border-b border-[#C59B27]/30">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#B45309] mb-1.5">
-              Complete Room Inventory
-            </p>
-            <h2 className="font-serif-display text-2xl sm:text-4xl font-bold text-[#291D18]">
-              Rooms &amp; Cottages
-            </h2>
-            <p className="text-xs sm:text-sm text-[#5C4B45] mt-1">
-              9 room categories in Tarapith &bull; 3 hilltop cottages &amp; 12 building rooms in Purulia (with complimentary breakfast)
-            </p>
-          </div>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5 pb-4 border-b border-[#C59B27]/30">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#B45309] mb-1.5">
+                Room &amp; Cottage Categories
+              </p>
+              <h2 className="font-serif-display text-2xl sm:text-4xl font-bold text-[#291D18]">
+                Choose Your Stay
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5C4B45] mt-1">
+                Select a property and room tier below &mdash; zero clutter, instant WhatsApp booking
+              </p>
+            </div>
 
-          <div
-            className="inline-flex flex-wrap p-1 rounded-xl bg-[#FCF7F1] border border-[#DFCBB9] shadow-2xs self-start md:self-auto"
-            role="tablist"
-            aria-label="Filter rooms by property"
-          >
-            {FILTERS.map((filter) => {
-              const isActive = activeFilter === filter.id;
-              return (
-                <button
-                  key={filter.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => {
-                    setActiveFilter(filter.id);
-                    setTierFilter('All Tiers');
-                  }}
-                  className={`px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                    isActive
-                      ? 'bg-[#7A121D] text-white shadow-xs'
-                      : 'text-[#5C4B45] hover:text-[#291D18]'
-                  }`}
-                >
-                  {filter.label}
-                </button>
-              );
-            })}
+            <div
+              className="grid grid-cols-1 sm:inline-flex p-1 rounded-xl bg-[#FCF7F1] border border-[#DFCBB9] shadow-2xs self-start lg:self-auto w-full sm:w-auto gap-1 sm:gap-0"
+              role="tablist"
+              aria-label="Select property rooms"
+            >
+              {PROPERTY_TABS.map((tab) => {
+                const isActive = activeProperty === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveProperty(tab.id)}
+                    className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                      isActive
+                        ? tab.id === 'tarapith'
+                          ? 'bg-[#7A121D] text-white shadow-xs'
+                          : 'bg-[#1B3B2B] text-white shadow-xs'
+                        : 'text-[#5C4B45] hover:text-[#291D18]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
         </Reveal>
 
-        {/* Tarapith Check-in / Check-out & Tier Sub-Filter */}
-        {activeFilter === 'tarapith' && (
+        {/* Tarapith Timing Banner + Tier Sub-Tabs (keeps max 1-3 cards visible at a time) */}
+        {activeProperty === 'tarapith' ? (
           <div className="space-y-3 mb-5">
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-[#5E0B14] to-[#7A121D] text-white flex flex-wrap items-center justify-between gap-3 shadow-sm">
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#FDE68A]">
-                  <Clock className="w-4 h-4" />
-                  Check-in: <strong>{PROPERTIES.tarapith.checkInTime}</strong> &bull; Check-out:{' '}
-                  <strong>{PROPERTIES.tarapith.checkOutTime}</strong>
-                </span>
-              </div>
-              <span className="text-xs text-white/85">
-                9 Room Categories &bull; Lift Access &bull; ~550 m to Maa Tara Temple
+            <div className="p-3 sm:p-3.5 rounded-xl bg-gradient-to-r from-[#5E0B14] to-[#7A121D] text-white flex flex-wrap items-center justify-between gap-2 shadow-sm text-xs">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#FDE68A]">
+                <Clock className="w-3.5 h-3.5" />
+                Check-in: <strong>{PROPERTIES.tarapith.checkInTime}</strong> &bull; Check-out:{' '}
+                <strong>{PROPERTIES.tarapith.checkOutTime}</strong>
+              </span>
+              <span className="text-white/85">
+                Lift Access &bull; Room Service &bull; ~550 m to Maa Tara Temple
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              {TARAPITH_TIERS.map((tier) => (
-                <button
-                  key={tier}
-                  type="button"
-                  onClick={() => setTierFilter(tier)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                    tierFilter === tier
-                      ? 'bg-[#291D18] text-white border-[#291D18]'
-                      : 'bg-[#FCF7F1] text-[#5C4B45] border-[#DFCBB9] hover:text-[#291D18]'
-                  }`}
-                >
-                  {tier}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              {TARAPITH_TIERS.map((tier) => {
+                const active = tierFilter === tier.id;
+                return (
+                  <button
+                    key={tier.id}
+                    type="button"
+                    onClick={() => setTierFilter(tier.id)}
+                    className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                      active
+                        ? 'bg-[#291D18] text-[#FDE68A] border-[#291D18] shadow-xs'
+                        : 'bg-[#FCF7F1] text-[#5C4B45] border-[#DFCBB9] hover:border-[#7A121D]/40 hover:text-[#291D18]'
+                    }`}
+                  >
+                    {tier.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
-        )}
-
-        {/* Purulia Check-in & Complimentary Breakfast Info Strip */}
-        {activeFilter === 'purulia' && (
-          <div className="mb-5 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-[#1B3B2B] to-[#132a1e] text-white flex flex-wrap items-center justify-between gap-3 shadow-sm">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+        ) : (
+          <div className="mb-5 p-3 sm:p-3.5 rounded-xl bg-gradient-to-r from-[#1B3B2B] to-[#132a1e] text-white flex flex-wrap items-center justify-between gap-2 shadow-sm text-xs">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span className="inline-flex items-center gap-1.5 font-semibold text-[#FDE68A]">
-                <Coffee className="w-4 h-4" />
+                <Coffee className="w-3.5 h-3.5" />
                 Complimentary Breakfast Included
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-emerald-300" />
-                Check-in: <strong>10:00 AM</strong> &bull; Check-out: <strong>9:00 AM</strong>
+                <Clock className="w-3.5 h-3.5 text-emerald-300" />
+                Check-in: <strong>{PROPERTIES.purulia.checkInTime}</strong> &bull; Check-out:{' '}
+                <strong>{PROPERTIES.purulia.checkOutTime}</strong>
               </span>
             </div>
-            <span className="text-xs text-emerald-100">
-              3 Cottages (2 rooms each, 500 sq. ft./room) &bull; 12 Building Rooms (4/floor)
+            <span className="text-emerald-100">
+              3 Cottages (500 sq. ft./room) &bull; 12 Building Rooms (4/floor)
             </span>
           </div>
         )}
 
-        {/* Responsive Room Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {filteredRooms.map((room) => {
+        {/* Compact 1-Row (Desktop) / Compact List (Mobile) */}
+        <div
+          className={`grid grid-cols-1 gap-4 sm:gap-5 ${
+            visibleRooms.length === 1
+              ? 'max-w-xl mx-auto'
+              : visibleRooms.length === 2
+              ? 'md:grid-cols-2 max-w-4xl mx-auto'
+              : 'md:grid-cols-3'
+          }`}
+        >
+          {visibleRooms.map((room) => {
             const prop = PROPERTIES[room.propertyId];
             const isTarapith = room.propertyId === 'tarapith';
 
@@ -171,10 +179,10 @@ export default function RoomsGrid({ onCheckAvailability }) {
                   isTarapith ? 'border-l-[#7A121D]' : 'border-l-[#15803D]'
                 }`}
               >
-                {/* Compact Thumbnail on Mobile, 176px Banner on md+ */}
+                {/* Compact Thumbnail on Mobile, 168px Banner on md+ */}
                 <div
                   onClick={() => setDetailRoom(room)}
-                  className="relative w-28 sm:w-36 md:w-full min-h-[140px] md:min-h-0 md:h-44 shrink-0 bg-stone-200 overflow-hidden cursor-pointer group"
+                  className="relative w-28 sm:w-36 md:w-full min-h-[128px] md:min-h-0 md:h-44 shrink-0 bg-stone-200 overflow-hidden cursor-pointer group"
                 >
                   <img
                     src={room.image}
@@ -183,15 +191,7 @@ export default function RoomsGrid({ onCheckAvailability }) {
                   />
                   <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15" />
 
-                  <span
-                    className={`absolute top-2 left-2 px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-bold text-white shadow-sm ${
-                      isTarapith ? 'bg-[#7A121D]' : 'bg-[#1B3B2B]'
-                    }`}
-                  >
-                    {isTarapith ? 'Tarapith' : 'Purulia'}
-                  </span>
-
-                  <span className="hidden md:inline-flex items-center gap-1 absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-white/95 text-[#291D18] shadow-sm">
+                  <span className="hidden md:inline-flex items-center gap-1 absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-white/95 text-[#291D18] shadow-sm">
                     <BedDouble className="w-3 h-3 text-[#7A121D]" />
                     {room.capacityLabel}
                   </span>
@@ -203,7 +203,7 @@ export default function RoomsGrid({ onCheckAvailability }) {
                 </div>
 
                 {/* Card Body */}
-                <div className="flex-1 p-3 sm:p-4 flex flex-col justify-between gap-2.5 min-w-0">
+                <div className="flex-1 p-3 sm:p-4 flex flex-col justify-between gap-2 min-w-0">
                   <div>
                     <div className="flex items-center justify-between gap-1.5 mb-1">
                       <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#15803D] text-white text-[10px] font-bold">
