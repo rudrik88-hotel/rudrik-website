@@ -1,22 +1,37 @@
-import { useEffect, useState } from 'react';
-import { ChevronUp, ChevronDown } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUp, ArrowDown } from 'lucide-react';
 
 export default function ScrollProgress() {
   const [progress, setProgress] = useState(0);
-  const [showControls, setShowControls] = useState(false);
+  const [showButton, setShowButton] = useState(false);
+  const [scrollDir, setScrollDir] = useState('down');
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
+
       if (docHeight <= 0) {
         setProgress(0);
-        setShowControls(false);
+        setShowButton(false);
         return;
       }
-      setProgress(Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)));
-      setShowControls(scrollTop > 100);
+
+      const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+      setProgress(pct);
+      setShowButton(scrollTop > 120);
+
+      if (pct >= 92) {
+        setScrollDir('up');
+      } else if (scrollTop > lastScrollY.current + 4) {
+        setScrollDir('down');
+      } else if (scrollTop < lastScrollY.current - 4) {
+        setScrollDir('up');
+      }
+
+      lastScrollY.current = scrollTop;
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -24,16 +39,18 @@ export default function ScrollProgress() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleClick = () => {
+    if (scrollDir === 'up') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      window.scrollTo({
+        top: document.documentElement.scrollHeight,
+        behavior: 'smooth',
+      });
+    }
   };
 
-  const scrollToBottom = () => {
-    window.scrollTo({
-      top: document.documentElement.scrollHeight,
-      behavior: 'smooth',
-    });
-  };
+  const isUp = scrollDir === 'up';
 
   return (
     <>
@@ -48,46 +65,33 @@ export default function ScrollProgress() {
         />
       </div>
 
-      {/* Right-Side Vertical Scroll Bar + Top / Bottom Buttons */}
-      <div
-        className={`fixed right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center gap-1.5 p-1.5 rounded-full bg-[#FCF7F1]/95 backdrop-blur-md border border-[#DFCBB9] shadow-xl transition-all duration-300 ${
-          showControls
-            ? 'opacity-100 translate-x-0'
-            : 'opacity-0 translate-x-4 pointer-events-none'
+      {/* Clear Labeled Scroll Up / Scroll Down Floating Pill on Right Side */}
+      <button
+        type="button"
+        onClick={handleClick}
+        aria-label={isUp ? 'Scroll Up' : 'Scroll Down'}
+        className={`btn-sheen fixed right-4 sm:right-6 bottom-20 sm:bottom-22 z-40 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-white text-xs font-bold shadow-xl ring-1 ring-[#FDE68A]/45 transition-all duration-300 cursor-pointer ${
+          isUp
+            ? 'bg-gradient-to-r from-[#7A121D] to-[#B45309] hover:from-[#5E0B14] hover:to-[#92400E]'
+            : 'bg-gradient-to-r from-[#1B3B2B] to-[#15803D] hover:from-[#132a1e] hover:to-[#166534]'
+        } ${
+          showButton
+            ? 'opacity-100 translate-y-0'
+            : 'opacity-0 translate-y-3 pointer-events-none'
         }`}
-        aria-label="Page scroll bar"
       >
-        <button
-          type="button"
-          onClick={scrollToTop}
-          title="Scroll to Top"
-          aria-label="Scroll to top"
-          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-[#DFCBB9] flex items-center justify-center text-[#7A121D] hover:bg-[#7A121D] hover:text-white hover:border-[#7A121D] transition-colors shadow-2xs cursor-pointer"
-        >
-          <ChevronUp className="w-4 h-4" />
-        </button>
-
-        {/* Vertical Track & Thumb */}
-        <div
-          className="relative w-1.5 h-20 sm:h-24 rounded-full bg-[#EAD9C8] overflow-hidden"
-          aria-hidden="true"
-        >
-          <div
-            className="w-full rounded-full bg-gradient-to-b from-[#7A121D] via-[#D97706] to-[#15803D] transition-[height] duration-150 ease-out"
-            style={{ height: `${Math.max(12, progress)}%` }}
-          />
-        </div>
-
-        <button
-          type="button"
-          onClick={scrollToBottom}
-          title="Scroll to Bottom"
-          aria-label="Scroll to bottom"
-          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-[#DFCBB9] flex items-center justify-center text-[#1B3B2B] hover:bg-[#1B3B2B] hover:text-white hover:border-[#1B3B2B] transition-colors shadow-2xs cursor-pointer"
-        >
-          <ChevronDown className="w-4 h-4" />
-        </button>
-      </div>
+        {isUp ? (
+          <>
+            <ArrowUp className="w-3.5 h-3.5 text-[#FDE68A]" />
+            <span>Scroll Up</span>
+          </>
+        ) : (
+          <>
+            <ArrowDown className="w-3.5 h-3.5 text-[#BBF7D0]" />
+            <span>Scroll Down</span>
+          </>
+        )}
+      </button>
     </>
   );
 }
