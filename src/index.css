@@ -3,15 +3,17 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
-  --color-cream: #F2E6D8;
-  --color-cream-dark: #EAD9C8;
-  --color-blush: #E8D5C4;
-  --color-crimson: #7A121D;
-  --color-crimson-dark: #5E0B14;
-  --color-crimson-deep: #42070D;
-  --color-espresso: #291D18;
-  --color-mocha: #5C4B45;
-  --color-border-warm: #DFCBB9;
+  --font-script: "Dancing Script", cursive;
+  --color-cream: #F9F2EA;
+  --color-cream-dark: #F1E5D8;
+  --color-burgundy: #560B14;
+  --color-burgundy-dark: #3D080E;
+  --color-burgundy-deep: #2B0509;
+  --color-champagne: #E5BD76;
+  --color-champagne-dark: #C89B4B;
+  --color-espresso: #2B1618;
+  --color-mocha: #644A4D;
+  --color-border-warm: #E5D6C7;
 }
 
 html {
@@ -19,48 +21,45 @@ html {
   scroll-behavior: smooth;
   overflow-x: clip;
   scrollbar-width: thin;
-  scrollbar-color: #7A121D #EAD9C8;
+  scrollbar-color: #560B14 #F1E5D8;
 }
 
-/* Custom matching Crimson & Gold Scrollbar */
+/* Custom matching Burgundy & Champagne Gold Scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #EAD9C8;
-  border-left: 1px solid #DFCBB9;
+  background: #F1E5D8;
+  border-left: 1px solid #E5D6C7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #7A121D 0%, #B45309 100%);
+  background: linear-gradient(180deg, #560B14 0%, #C89B4B 100%);
   border-radius: 9999px;
-  border: 2px solid #EAD9C8;
+  border: 2px solid #F1E5D8;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #5E0B14 0%, #D97706 100%);
+  background: linear-gradient(180deg, #3D080E 0%, #E5BD76 100%);
 }
 
 body {
   overflow-x: clip;
   max-width: 100%;
-  background-color: #F2E6D8;
-  background-image: radial-gradient(rgba(122, 18, 29, 0.04) 1px, transparent 1px);
-  background-size: 24px 24px;
-  color: #291D18;
+  background-color: #F9F2EA;
+  color: #2B1618;
 }
 
 .font-serif-display {
   font-family: var(--font-serif);
 }
 
-.luxury-shadow {
-  box-shadow: 0 10px 30px -10px rgba(41, 29, 24, 0.09),
-    0 2px 8px -2px rgba(180, 83, 9, 0.05);
+.font-script-accent {
+  font-family: var(--font-script);
 }
 
-/* Scroll reveal animations with directional variants */
+/* Scroll reveal animations */
 .reveal-base {
   opacity: 0;
   transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
@@ -69,15 +68,15 @@ body {
 }
 
 .reveal-up {
-  transform: translateY(26px);
+  transform: translateY(24px);
 }
 
 .reveal-left {
-  transform: translateX(-28px);
+  transform: translateX(-24px);
 }
 
 .reveal-right {
-  transform: translateX(28px);
+  transform: translateX(24px);
 }
 
 .reveal-scale {
@@ -89,7 +88,6 @@ body {
   transform: translate(0, 0) scale(1);
 }
 
-/* Ambient Ken Burns slow zoom for Hero background */
 @keyframes slowZoom {
   0% {
     transform: scale(1);
@@ -106,28 +104,13 @@ body {
   animation: slowZoom 24s ease-in-out infinite;
 }
 
-/* Gentle floating motion for decorative graphics */
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.animate-float-slow {
-  animation: floatSlow 5.5s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .reveal-base {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  .animate-slow-zoom,
-  .animate-float-slow {
+  .animate-slow-zoom {
     animation: none;
   }
 }
