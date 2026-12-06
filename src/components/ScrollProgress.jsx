@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ChevronUp, ChevronDown } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 
 export default function ScrollProgress() {
   const [progress, setProgress] = useState(0);
-  const [showRail, setShowRail] = useState(false);
+  const [showTopBtn, setShowTopBtn] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,12 +13,12 @@ export default function ScrollProgress() {
 
       if (docHeight <= 0) {
         setProgress(0);
-        setShowRail(false);
+        setShowTopBtn(false);
         return;
       }
 
       setProgress(Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)));
-      setShowRail(scrollTop > 80);
+      setShowTopBtn(scrollTop > 180);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -30,23 +30,10 @@ export default function ScrollProgress() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const scrollToBottom = () => {
-    window.scrollTo({
-      top: document.documentElement.scrollHeight,
-      behavior: 'smooth',
-    });
-  };
-
-  const handleTrackClick = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const clickRatio = Math.min(
-      1,
-      Math.max(0, (e.clientY - rect.top) / rect.height)
-    );
-    const docHeight =
-      document.documentElement.scrollHeight - window.innerHeight;
-    window.scrollTo({ top: docHeight * clickRatio, behavior: 'smooth' });
-  };
+  // SVG circular progress ring geometry
+  const radius = 19;
+  const circumference = 2 * Math.PI * radius;
+  const dashOffset = circumference - (progress / 100) * circumference;
 
   return (
     <>
@@ -61,52 +48,54 @@ export default function ScrollProgress() {
         />
       </div>
 
-      {/* Right-Side Interactive Luxury Scrollbar Rail */}
-      <div
-        className={`fixed right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center gap-1.5 p-1.5 rounded-full bg-gradient-to-b from-[#FFFDFB]/95 to-[#F7EAE0]/95 backdrop-blur-md border border-[#C59B27]/45 shadow-[0_12px_32px_-8px_rgba(122,18,29,0.25)] transition-all duration-300 ${
-          showRail
-            ? 'opacity-100 translate-x-0'
-            : 'opacity-0 translate-x-4 pointer-events-none'
+      {/* Single Clean Circular Arrow-Up Button with Animated Progress Ring */}
+      <button
+        type="button"
+        onClick={scrollToTop}
+        aria-label="Back to top"
+        title="Back to top"
+        className={`group fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FFFDFB]/95 backdrop-blur-md shadow-xl flex items-center justify-center transition-all duration-300 cursor-pointer hover:-translate-y-0.5 ${
+          showTopBtn
+            ? 'opacity-100 scale-100'
+            : 'opacity-0 scale-90 pointer-events-none'
         }`}
-        aria-label="Page scrollbar"
       >
-        <button
-          type="button"
-          onClick={scrollToTop}
-          title="Scroll to Top"
-          aria-label="Scroll to top"
-          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-[#DFCBB9] flex items-center justify-center text-[#7A121D] hover:bg-gradient-to-br hover:from-[#7A121D] hover:to-[#B45309] hover:text-white hover:border-transparent transition-all shadow-2xs cursor-pointer"
+        <svg
+          className="absolute inset-0 w-full h-full -rotate-90"
+          viewBox="0 0 44 44"
+          aria-hidden="true"
         >
-          <ChevronUp className="w-4 h-4" />
-        </button>
-
-        {/* Clickable Vertical Track with Glowing Fill */}
-        <div
-          onClick={handleTrackClick}
-          role="slider"
-          aria-label="Scroll position"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(progress)}
-          title="Click anywhere to jump"
-          className="relative w-2 h-24 sm:h-32 rounded-full bg-[#EAD9C8] border border-[#DFCBB9]/80 overflow-hidden cursor-pointer"
-        >
-          <div
-            className="w-full rounded-full bg-gradient-to-b from-[#7A121D] via-[#D97706] to-[#15803D] shadow-[0_0_8px_rgba(217,119,6,0.45)] transition-[height] duration-150 ease-out"
-            style={{ height: `${Math.max(10, progress)}%` }}
+          <circle
+            cx="22"
+            cy="22"
+            r={radius}
+            fill="none"
+            stroke="#EAD9C8"
+            strokeWidth="2.5"
           />
-        </div>
+          <circle
+            cx="22"
+            cy="22"
+            r={radius}
+            fill="none"
+            stroke="url(#rudrikScrollGrad)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeDasharray={circumference}
+            strokeDashoffset={dashOffset}
+            className="transition-[stroke-dashoffset] duration-150 ease-out"
+          />
+          <defs>
+            <linearGradient id="rudrikScrollGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#7A121D" />
+              <stop offset="50%" stopColor="#D97706" />
+              <stop offset="100%" stopColor="#15803D" />
+            </linearGradient>
+          </defs>
+        </svg>
 
-        <button
-          type="button"
-          onClick={scrollToBottom}
-          title="Scroll to Bottom"
-          aria-label="Scroll to bottom"
-          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-[#DFCBB9] flex items-center justify-center text-[#1B3B2B] hover:bg-gradient-to-br hover:from-[#1B3B2B] hover:to-[#15803D] hover:text-white hover:border-transparent transition-all shadow-2xs cursor-pointer"
-        >
-          <ChevronDown className="w-4 h-4" />
-        </button>
-      </div>
+        <ArrowUp className="relative z-10 w-4 h-4 sm:w-5 sm:h-5 text-[#7A121D] group-hover:-translate-y-0.5 transition-transform" />
+      </button>
     </>
   );
 }
