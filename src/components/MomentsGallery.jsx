@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   X,
@@ -18,7 +18,7 @@ const GALLERY_ITEMS = [
     propertyId: 'tarapith',
     categoryLabel: 'Exterior & Reception',
     roomName: 'Deluxe Room',
-    objectPos: 'object-[50%_62%]',
+    isPortrait: true,
   },
   {
     src: '/images/tarapith-deluxe.jpg',
@@ -114,6 +114,8 @@ export default function MomentsGallery({ onBookFromGallery }) {
   const [propertyFilter, setPropertyFilter] = useState('all');
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const thumbStripRef = useRef(null);
 
   const visibleItems = GALLERY_ITEMS.filter(
     (item) => propertyFilter === 'all' || item.propertyId === propertyFilter
@@ -122,6 +124,26 @@ export default function MomentsGallery({ onBookFromGallery }) {
   const safeIndex = Math.min(activeIndex, visibleItems.length - 1);
   const currentItem = visibleItems[safeIndex] || visibleItems[0];
   const isTarapith = currentItem.propertyId === 'tarapith';
+
+  // Auto-advance every 2 seconds (pauses when lightbox is open or hovered)
+  useEffect(() => {
+    if (lightboxOpen || isHovered || visibleItems.length <= 1) return undefined;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev >= visibleItems.length - 1 ? 0 : prev + 1));
+    }, 2000);
+    return () => clearInterval(timer);
+  }, [lightboxOpen, isHovered, visibleItems.length]);
+
+  // Keep active thumbnail centered inside the horizontal strip without scrolling the page
+  useEffect(() => {
+    const strip = thumbStripRef.current;
+    if (!strip) return;
+    const activeBtn = strip.children[safeIndex];
+    if (!activeBtn) return;
+    const targetLeft =
+      activeBtn.offsetLeft - strip.clientWidth / 2 + activeBtn.clientWidth / 2;
+    strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  }, [safeIndex, propertyFilter]);
 
   const handleFilterChange = (filterId) => {
     setPropertyFilter(filterId);
@@ -193,23 +215,35 @@ export default function MomentsGallery({ onBookFromGallery }) {
         {/* Clean Uncluttered Featured Photo Stage (Fits 1 Mobile Screen!) */}
         <div
           key={`${currentItem.propertyId}-${currentItem.title}`}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
           className={`animate-hero-fade relative rounded-3xl overflow-hidden border-2 shadow-2xl bg-[#291D18] ${
             isTarapith ? 'border-[#7A121D]/35' : 'border-[#15803D]/35'
           }`}
         >
-          <div className="relative h-[230px] sm:h-[360px] lg:h-[420px] w-full overflow-hidden">
+          <div className="relative h-[290px] sm:h-[400px] lg:h-[460px] w-full overflow-hidden">
+            {currentItem.isPortrait && (
+              <img
+                src={currentItem.src}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-45"
+              />
+            )}
             <img
               src={currentItem.src}
               alt={currentItem.title}
               onClick={() => setLightboxOpen(true)}
-              className={`w-full h-full object-cover cursor-pointer transition-transform duration-700 hover:scale-[1.03] ${
-                currentItem.objectPos || 'object-center'
+              className={`relative z-10 w-full h-full cursor-pointer transition-transform duration-700 hover:scale-[1.03] ${
+                currentItem.isPortrait
+                  ? 'object-contain py-1'
+                  : `object-cover ${currentItem.objectPos || 'object-center'}`
               }`}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/25 pointer-events-none" />
+            <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/85 via-black/10 to-black/25 pointer-events-none" />
 
             {/* Top Badges */}
-            <div className="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2">
+            <div className="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 z-30 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span
                   className={`px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold text-white shadow-md ${
@@ -238,7 +272,7 @@ export default function MomentsGallery({ onBookFromGallery }) {
               type="button"
               onClick={prevSlide}
               aria-label="Previous space"
-              className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-[#291D18] flex items-center justify-center shadow-lg transition-transform hover:scale-105 cursor-pointer"
+              className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-[#291D18] flex items-center justify-center shadow-lg transition-transform hover:scale-105 cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -246,13 +280,13 @@ export default function MomentsGallery({ onBookFromGallery }) {
               type="button"
               onClick={nextSlide}
               aria-label="Next space"
-              className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-[#291D18] flex items-center justify-center shadow-lg transition-transform hover:scale-105 cursor-pointer"
+              className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-[#291D18] flex items-center justify-center shadow-lg transition-transform hover:scale-105 cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
 
             {/* Bottom Caption + Book CTA */}
-            <div className="absolute bottom-3 inset-x-3 sm:bottom-5 sm:inset-x-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+            <div className="absolute bottom-3 inset-x-3 sm:bottom-5 sm:inset-x-5 z-30 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
               <div className="min-w-0">
                 <p className="text-[10px] sm:text-xs font-bold text-[#FDE68A]">
                   Photo {safeIndex + 1} of {visibleItems.length}
@@ -283,7 +317,10 @@ export default function MomentsGallery({ onBookFromGallery }) {
         </div>
 
         {/* Clean Horizontal Swipe Thumbnail Strip (Zero Mobile Grid Clutter) */}
-        <div className="mt-3.5 flex items-center gap-2.5 overflow-x-auto pb-2">
+        <div
+          ref={thumbStripRef}
+          className="mt-3.5 flex items-center gap-2.5 overflow-x-auto pb-2"
+        >
           {visibleItems.map((item, idx) => {
             const active = idx === safeIndex;
             const itemTarapith = item.propertyId === 'tarapith';
