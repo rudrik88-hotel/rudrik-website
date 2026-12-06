@@ -12,6 +12,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { ALL_ROOMS, PROPERTIES } from '../data/properties';
+import Reveal from './Reveal';
 
 const FILTERS = [
   { id: 'all', label: 'All Stays (12)' },
@@ -58,6 +59,7 @@ export default function RoomsGrid({ onCheckAvailability }) {
     >
       <div className="max-w-7xl mx-auto">
         {/* Editorial Header & Property Filter */}
+        <Reveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 pb-4 border-b border-[#C59B27]/30">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#B45309] mb-1.5">
@@ -100,6 +102,7 @@ export default function RoomsGrid({ onCheckAvailability }) {
             })}
           </div>
         </div>
+        </Reveal>
 
         {/* Tarapith Check-in / Check-out & Tier Sub-Filter */}
         {activeFilter === 'tarapith' && (
@@ -164,7 +167,7 @@ export default function RoomsGrid({ onCheckAvailability }) {
             return (
               <article
                 key={room.id}
-                className={`bg-[#FCF7F1] rounded-2xl border border-[#DFCBB9] border-l-4 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-row md:flex-col ${
+                className={`bg-[#FCF7F1] rounded-2xl border border-[#DFCBB9] ring-1 ring-[#C59B27]/15 border-l-4 overflow-hidden luxury-shadow hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-row md:flex-col ${
                   isTarapith ? 'border-l-[#7A121D]' : 'border-l-[#15803D]'
                 }`}
               >

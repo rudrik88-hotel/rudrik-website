@@ -470,7 +470,7 @@ export default function BookingBar({
             <div className="pt-1 flex flex-col sm:flex-row gap-3">
               <button
                 type="submit"
-                className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#15803D] to-[#25D366] hover:from-[#166534] hover:to-[#1EBE5D] text-white text-sm font-bold transition-all shadow-lg cursor-pointer"
+                className="btn-sheen flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#15803D] to-[#25D366] hover:from-[#166534] hover:to-[#1EBE5D] text-white text-sm font-bold transition-all shadow-lg cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Preview &amp; Book on WhatsApp</span>

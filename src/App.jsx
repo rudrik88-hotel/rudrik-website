@@ -7,6 +7,7 @@ import StatsStrip from './components/StatsStrip';
 import RoomsGrid from './components/RoomsGrid';
 import MomentsGallery from './components/MomentsGallery';
 import ExperienceJourney from './components/ExperienceJourney';
+import OrnamentalDivider from './components/OrnamentalDivider';
 import BookingBar from './components/BookingBar';
 import AboutAndStandard from './components/AboutAndStandard';
 import AmenitiesDining from './components/AmenitiesDining';
@@ -16,6 +17,7 @@ import FaqSection from './components/FaqSection';
 import DestinationPage from './components/DestinationPage';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import Reveal from './components/Reveal';
 import { PROPERTIES } from './data/properties';
 
 export default function App() {
@@ -85,18 +87,22 @@ export default function App() {
 
             {/* 2. Explore Rooms, Spaces & Experiences First */}
             <RoomsGrid onCheckAvailability={handleCheckAvailability} />
+            <OrnamentalDivider className="my-2" />
             <MomentsGallery onBookFromGallery={handleCheckAvailability} />
+            <OrnamentalDivider className="my-2" />
             <div id="experiences" className="scroll-mt-20">
               <ExperienceJourney onOpenDestination={handleNavigatePage} />
             </div>
 
             {/* 3. Direct WhatsApp Booking Form */}
-            <BookingBar
-              selectedPropertyId={selectedPropertyId}
-              setSelectedPropertyId={setSelectedPropertyId}
-              selectedRoomName={selectedRoomName}
-              setSelectedRoomName={setSelectedRoomName}
-            />
+            <Reveal variant="scale">
+              <BookingBar
+                selectedPropertyId={selectedPropertyId}
+                setSelectedPropertyId={setSelectedPropertyId}
+                selectedRoomName={selectedRoomName}
+                setSelectedRoomName={setSelectedRoomName}
+              />
+            </Reveal>
 
             {/* 4. Standards, Amenities, Guides, Reviews & Locations */}
             <AboutAndStandard onKnowMoreClick={() => scrollToSection('rooms')} />

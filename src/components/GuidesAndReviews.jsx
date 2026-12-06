@@ -10,6 +10,7 @@ import {
   Train,
 } from 'lucide-react';
 import { LOCAL_GUIDES, GUEST_REVIEWS, PROPERTIES } from '../data/properties';
+import Reveal from './Reveal';
 
 const REVIEW_FILTERS = [
   { id: 'tarapith', label: 'Hotel Rudrik, Tarapith (4.4★)' },
@@ -34,6 +35,7 @@ export default function GuidesAndReviews() {
     >
       <div className="max-w-7xl mx-auto space-y-14">
         {/* Local Travel Guides */}
+        <Reveal>
         <div>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
@@ -124,8 +126,10 @@ export default function GuidesAndReviews() {
             </div>
           )}
         </div>
+        </Reveal>
 
         {/* Dedicated Google Reviews & Ratings Section (Tarapith Primary + Purulia) */}
+        <Reveal delay={80}>
         <div id="reviews" className="scroll-mt-20 pt-10 border-t border-[#DFCBB9]">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
             <div>
@@ -298,6 +302,7 @@ export default function GuidesAndReviews() {
             </div>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );
