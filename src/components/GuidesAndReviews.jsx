@@ -5,6 +5,9 @@ import {
   Quote,
   ExternalLink,
   CheckCircle2,
+  Clock,
+  Compass,
+  Train,
 } from 'lucide-react';
 import { LOCAL_GUIDES, GUEST_REVIEWS, PROPERTIES } from '../data/properties';
 
@@ -69,36 +72,53 @@ export default function GuidesAndReviews() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {activeGuide.landmarks.map((landmark) => (
               <article
                 key={landmark.name}
-                className="bg-[#FCF7F1] rounded-2xl border border-[#DFCBB9] overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-row sm:flex-col items-stretch"
+                className="bg-[#FCF7F1] rounded-2xl border border-[#DFCBB9] overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col"
               >
-                <div className="w-28 sm:w-full h-28 sm:h-44 bg-stone-200 overflow-hidden shrink-0">
+                <div className="relative h-44 bg-stone-200 overflow-hidden shrink-0">
                   <img
                     src={landmark.image}
                     alt={landmark.name}
                     className="w-full h-full object-cover"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#7A121D] text-white text-[10px] font-bold shadow-sm">
+                    {landmark.distance} &bull; {landmark.travelTime}
+                  </span>
+                  <h3 className="absolute bottom-3 left-3.5 right-3.5 font-serif-display text-lg font-bold text-white leading-snug">
+                    {landmark.name}
+                  </h3>
                 </div>
-                <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-center sm:justify-between">
-                  <div>
-                    <h3 className="font-serif-display text-sm sm:text-base font-bold text-[#291D18] flex items-start gap-1.5 leading-snug">
-                      <MapPin className="w-3.5 h-3.5 text-[#7A121D] shrink-0 mt-0.5" />
-                      <span>{landmark.name}</span>
-                    </h3>
-                    <p className="text-[11px] font-bold text-[#B45309] mt-1 pl-5">
-                      {landmark.distance}
-                    </p>
-                    <p className="hidden sm:block text-xs text-[#5C4B45] mt-1.5 leading-relaxed">
+
+                <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                  <div className="space-y-2">
+                    <div className="flex items-start gap-1.5 text-xs font-semibold text-[#1B3B2B]">
+                      <Compass className="w-3.5 h-3.5 text-[#7A121D] shrink-0 mt-0.5" />
+                      <span>{landmark.activity}</span>
+                    </div>
+                    <p className="text-xs text-[#5C4B45] leading-relaxed">
                       {landmark.tip}
                     </p>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-[#DFCBB9]/70 flex items-center gap-1.5 text-[11px] font-semibold text-[#B45309]">
+                    <Clock className="w-3.5 h-3.5 shrink-0" />
+                    <span>Best time: {landmark.bestTime}</span>
                   </div>
                 </div>
               </article>
             ))}
           </div>
+
+          {activeGuide.railNote && (
+            <div className="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FCF7F1] border border-[#DFCBB9] text-xs sm:text-sm font-medium text-[#291D18]">
+              <Train className="w-4 h-4 text-[#1B3B2B] shrink-0" />
+              <span>{activeGuide.railNote}</span>
+            </div>
+          )}
         </div>
 
         {/* Dedicated Google Reviews & Ratings Section (Tarapith Primary + Purulia) */}
