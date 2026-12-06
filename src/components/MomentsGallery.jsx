@@ -51,7 +51,7 @@ const GALLERY_ITEMS = [
     roomName: 'Family Suite',
   },
   {
-    src: null,
+    src: '/images/tarapith-washroom.jpg',
     title: 'Attached Modern Washrooms & Geyser',
     subtitle: 'Pre-check-in sanitized washrooms with hot & cold water',
     location: 'Tarapith',
@@ -90,7 +90,7 @@ const GALLERY_ITEMS = [
     roomName: 'Decorated Nature Cottage',
   },
   {
-    src: null,
+    src: '/images/purulia-washroom.jpg',
     title: 'Private Cottage Washrooms',
     subtitle: 'Clean attached western-style restrooms inside every cottage',
     location: 'Purulia',

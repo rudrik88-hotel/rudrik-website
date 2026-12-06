@@ -13,10 +13,17 @@ import {
   Coffee,
   MessageCircle,
   CheckCircle2,
+  Users,
 } from 'lucide-react';
 import { PROPERTIES } from '../data/properties';
 
 const PROPERTY_ORDER = ['tarapith', 'purulia'];
+
+const GUEST_MODES = [
+  { id: 'Couple (2 Guests)', label: 'Couple (2)' },
+  { id: 'Family (3–5 Guests)', label: 'Family (3–5)' },
+  { id: 'Group (6+ Guests)', label: 'Group (6+)' },
+];
 
 const TRUST_CHIPS = [
   { icon: BadgePercent, text: '0% OTA Fees', color: 'text-[#7A121D]' },
@@ -27,6 +34,7 @@ const TRUST_CHIPS = [
 
 export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
   const [activeId, setActiveId] = useState('tarapith');
+  const [guestMode, setGuestMode] = useState(GUEST_MODES[0].id);
   const [isCardHovered, setIsCardHovered] = useState(false);
 
   // Auto-cycle between Tarapith & Purulia every 3.5s (pauses only while hovering the Spotlight Card)
@@ -248,6 +256,47 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
                   </button>
                 );
               })}
+            </div>
+
+            {/* Interactive Quick Guest-Size & Instant WhatsApp Quote Bar */}
+            <div className="mt-3 sm:mt-4 w-full rounded-2xl bg-white/90 backdrop-blur-md border border-[#DFCBB9] p-2.5 sm:p-3 shadow-md">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-[#5C4B45] mr-0.5">
+                    <Users className="w-3.5 h-3.5 text-[#7A121D]" />
+                    Travelling:
+                  </span>
+                  {GUEST_MODES.map((mode) => {
+                    const selected = guestMode === mode.id;
+                    return (
+                      <button
+                        key={mode.id}
+                        type="button"
+                        onClick={() => setGuestMode(mode.id)}
+                        className={`px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-bold transition-all cursor-pointer ${
+                          selected
+                            ? 'bg-[#7A121D] text-white shadow-xs'
+                            : 'bg-[#F2E6D8]/80 text-[#291D18] hover:bg-[#EAD9C8]'
+                        }`}
+                      >
+                        {mode.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <a
+                  href={`https://wa.me/${activeProperty.whatsappNumber}?text=${encodeURIComponent(
+                    `Namaste Rudrik Stays! I want to check availability & best direct rate for ${activeProperty.fullName} (${guestMode}).`,
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#15803D] to-[#16A34A] hover:from-[#166534] hover:to-[#15803D] text-white text-[10px] sm:text-xs font-bold shadow-sm transition-all whitespace-nowrap"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>Instant Quote</span>
+                </a>
+              </div>
             </div>
 
             {/* Trust & Conversion Chips */}
