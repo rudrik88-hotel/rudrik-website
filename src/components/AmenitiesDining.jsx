@@ -14,12 +14,10 @@ import {
   Zap,
   ShieldCheck,
   Gem,
-  ArrowRight,
   DoorOpen,
   ScanLine,
 } from 'lucide-react';
 import Reveal from './Reveal';
-import { PROPERTIES } from '../data/properties';
 
 const PROCESS_STEPS = [
   {
@@ -63,18 +61,6 @@ const BOTTOM_BADGES = [
 ];
 
 export default function AmenitiesDining() {
-  const openWhatsAppService = (serviceType) => {
-    const msg =
-      serviceType === 'dining'
-        ? 'Namaste Rudrik Stays Desk, I would like to view the In-Room QR Food Menu / order dining.'
-        : 'Namaste Rudrik Stays Desk, I would like to request In-Room Housekeeping / Room Care.';
-    window.open(
-      `https://wa.me/${PROPERTIES.tarapith.phoneRaw}?text=${encodeURIComponent(msg)}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
-  };
-
   return (
     <section className="relative overflow-hidden py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#4D0711] via-[#3A050C] to-[#1A0306] text-white">
       {/* Subtle Ambient Gold Glow & Lotus Watermarks */}
@@ -210,18 +196,9 @@ export default function AmenitiesDining() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-1">
-                    <span className="text-[10px] font-semibold text-[#FDE68A]/85">
-                      Fresh &bull; In-Room
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => openWhatsAppService('dining')}
-                      className="btn-sheen inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#FDE68A] to-[#F59E0B] hover:from-[#FEF3C7] hover:to-[#D97706] text-[#3D070D] text-xs font-extrabold shadow-md cursor-pointer whitespace-nowrap"
-                    >
-                      <span>Order Now</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                  <div className="pt-2 border-t border-[#FDE68A]/20 flex items-center justify-between text-[10px] sm:text-[11px] font-semibold text-[#FDE68A]/90">
+                    <span>Fresh &bull; In-Room Dining</span>
+                    <span>Tarapith &amp; Purulia</span>
                   </div>
                 </div>
 
@@ -262,18 +239,9 @@ export default function AmenitiesDining() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-1">
-                    <span className="text-[10px] font-semibold text-[#86EFAC]/85">
-                      24&times;7 Room Care
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => openWhatsAppService('housekeeping')}
-                      className="btn-sheen inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#86EFAC] to-[#34D399] hover:from-[#BBF7D0] hover:to-[#10B981] text-[#052E16] text-xs font-extrabold shadow-md cursor-pointer whitespace-nowrap"
-                    >
-                      <span>Request Now</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                  <div className="pt-2 border-t border-[#86EFAC]/20 flex items-center justify-between text-[10px] sm:text-[11px] font-semibold text-[#86EFAC]/90">
+                    <span>Clean &bull; Prompt Care</span>
+                    <span>24&times;7 Desk</span>
                   </div>
                 </div>
               </div>
