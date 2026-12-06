@@ -67,7 +67,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F2E6D8] text-[#291D18]">
+    <div className="min-h-screen flex flex-col bg-[#F2E6D8] text-[#291D18] overflow-x-hidden">
       <ScrollProgress />
       <AnnouncementBanner />
       <Header

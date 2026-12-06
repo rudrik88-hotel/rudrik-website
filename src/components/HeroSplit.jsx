@@ -77,11 +77,11 @@ function HeroPropertyCard({ property, onSelectProperty, onOpenDestination }) {
         </div>
 
         {/* Action Row */}
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+        <div className="mt-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
           <button
             type="button"
             onClick={() => onSelectProperty(property.id)}
-            className={`flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-white text-xs sm:text-sm font-semibold transition-all shadow-sm cursor-pointer whitespace-nowrap ${
+            className={`w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-white text-xs sm:text-sm font-semibold transition-all shadow-sm cursor-pointer whitespace-nowrap ${
               isTarapith
                 ? 'bg-[#7A121D] hover:bg-[#5E0B14]'
                 : 'bg-[#1B3B2B] hover:bg-[#132a1e]'
@@ -91,33 +91,35 @@ function HeroPropertyCard({ property, onSelectProperty, onOpenDestination }) {
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
 
-          <button
-            type="button"
-            onClick={() => onOpenDestination && onOpenDestination(property.id)}
-            className="inline-flex items-center justify-center px-3.5 py-2.5 rounded-full border border-[#E8D9CE] bg-white hover:bg-[#F6ECE2] text-[#291D18] text-xs font-semibold transition-colors cursor-pointer"
-          >
-            Rooms &amp; Photos
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onOpenDestination && onOpenDestination(property.id)}
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center px-3.5 py-2.5 rounded-full border border-[#E8D9CE] bg-white hover:bg-[#F6ECE2] text-[#291D18] text-xs font-semibold transition-colors cursor-pointer"
+            >
+              Rooms &amp; Photos
+            </button>
 
-          <a
-            href={property.telHref}
-            title={`Call ${property.phoneDisplay}`}
-            className="inline-flex items-center justify-center p-2.5 rounded-full border border-[#E8D9CE] bg-white hover:bg-[#F6ECE2] text-[#7A121D] transition-colors"
-            aria-label={`Call ${property.fullName}`}
-          >
-            <Phone className="w-4 h-4" />
-          </a>
+            <a
+              href={property.telHref}
+              title={`Call ${property.phoneDisplay}`}
+              className="inline-flex items-center justify-center p-2.5 rounded-full border border-[#E8D9CE] bg-white hover:bg-[#F6ECE2] text-[#7A121D] transition-colors shrink-0"
+              aria-label={`Call ${property.fullName}`}
+            >
+              <Phone className="w-4 h-4" />
+            </a>
 
-          <a
-            href={property.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="View on Google Maps"
-            className="inline-flex items-center justify-center p-2.5 rounded-full border border-[#E8D9CE] bg-white hover:bg-[#F6ECE2] text-[#7A121D] transition-colors"
-            aria-label={`Open ${property.fullName} on Google Maps`}
-          >
-            <ExternalLink className="w-4 h-4" />
-          </a>
+            <a
+              href={property.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="View on Google Maps"
+              className="inline-flex items-center justify-center p-2.5 rounded-full border border-[#E8D9CE] bg-white hover:bg-[#F6ECE2] text-[#7A121D] transition-colors shrink-0"
+              aria-label={`Open ${property.fullName} on Google Maps`}
+            >
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </div>
     </article>
