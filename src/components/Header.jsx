@@ -96,19 +96,19 @@ export default function Header({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FFFDFB]/95 backdrop-blur-xl border-b border-[#DFCBB9] shadow-[0_6px_24px_-10px_rgba(41,29,24,0.12)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 bg-gradient-to-r from-[#3D070D] via-[#5E0B14] to-[#291D18] backdrop-blur-xl border-b border-[#FDE68A]/35 shadow-[0_10px_30px_-10px_rgba(41,29,24,0.45)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-4">
         <button
           type="button"
           onClick={() => handleItemClick('page', 'home')}
           className="text-left focus:outline-none cursor-pointer group"
         >
-          <RudrikLogo />
+          <RudrikLogo light />
         </button>
 
-        {/* Warm Ivory & Gold Pill Navigation Rail */}
+        {/* Luxury Gold-Trimmed Glass Pill Navigation Rail */}
         <nav
-          className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-[#F7EAE0]/90 border border-[#DFCBB9] shadow-2xs"
+          className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-white/10 backdrop-blur-md border border-[#FDE68A]/25 shadow-inner"
           aria-label="Primary Navigation"
         >
           {desktopNavItems.map((item) => {
@@ -124,15 +124,15 @@ export default function Header({
                 className={`px-4 py-1.5 rounded-full text-[13px] font-bold tracking-wide transition-all duration-200 inline-flex items-center gap-1.5 cursor-pointer ${
                   isActive
                     ? isPurulia
-                      ? 'bg-gradient-to-r from-[#1B3B2B] to-[#15803D] text-white shadow-sm'
-                      : 'bg-gradient-to-r from-[#7A121D] to-[#B45309] text-white shadow-sm'
-                    : 'text-[#291D18] hover:text-[#7A121D] hover:bg-white/80'
+                      ? 'bg-gradient-to-r from-[#86EFAC] to-[#10B981] text-[#052E16] shadow-md'
+                      : 'bg-gradient-to-r from-[#FDE68A] to-[#F59E0B] text-[#3D070D] shadow-md'
+                    : 'text-white/90 hover:text-[#FDE68A] hover:bg-white/10'
                 }`}
               >
                 {(isTarapith || isPurulia) && !isActive && (
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      isTarapith ? 'bg-[#7A121D]' : 'bg-[#15803D]'
+                      isTarapith ? 'bg-[#FDE68A]' : 'bg-[#86EFAC]'
                     }`}
                   />
                 )}
@@ -151,9 +151,9 @@ export default function Header({
                 : PROPERTIES.tarapith.telHref
             }
             aria-label="Call Rudrik Stays Desk"
-            className="hidden xl:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#DFCBB9] bg-[#FCF7F1] hover:bg-[#F2E6D8] text-xs font-bold text-[#291D18] transition-all"
+            className="hidden xl:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#FDE68A]/35 bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-all"
           >
-            <Phone className="w-3.5 h-3.5 text-[#7A121D]" />
+            <Phone className="w-3.5 h-3.5 text-[#FDE68A]" />
             <span>
               {activePage === 'purulia'
                 ? PROPERTIES.purulia.phoneDisplay
@@ -167,9 +167,9 @@ export default function Header({
               setMobileOpen(false);
               onBookDirectClick();
             }}
-            className="btn-sheen hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#7A121D] to-[#B45309] hover:from-[#5E0B14] hover:to-[#92400E] text-white text-xs sm:text-sm font-bold transition-all shadow-md hover:shadow-lg cursor-pointer"
+            className="btn-sheen hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#FDE68A] via-[#FBBF24] to-[#F59E0B] hover:from-[#FEF3C7] hover:to-[#D97706] text-[#3D070D] text-xs sm:text-sm font-extrabold transition-all shadow-[0_6px_20px_-4px_rgba(251,191,36,0.45)] hover:shadow-lg cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4 text-[#FDE68A]" />
+            <MessageCircle className="w-4 h-4 text-[#7A121D]" />
             <span>Book Direct</span>
           </button>
 
@@ -178,14 +178,14 @@ export default function Header({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden p-2.5 rounded-full border border-[#DFCBB9] bg-[#FCF7F1] text-[#7A121D] hover:bg-[#F2E6D8] transition-colors shadow-2xs cursor-pointer"
+            className="lg:hidden p-2.5 rounded-full border border-[#FDE68A]/40 bg-white/10 text-[#FDE68A] hover:bg-white/20 transition-colors shadow-sm cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
-      {/* Subtle Crimson-Gold-Forest Accent Line */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-[#7A121D] via-[#D97706] to-[#15803D] opacity-80" />
+      {/* Subtle Shimmer Gold Accent Line */}
+      <div className="h-[2px] w-full bg-gradient-to-r from-[#7A121D] via-[#FDE68A] to-[#15803D] opacity-85" />
 
       {/* Redesigned Luxury Boutique Mobile Navigation Drawer */}
       {mobileOpen && (
@@ -303,7 +303,7 @@ export default function Header({
               onClick={() => handleItemClick('section', 'locations')}
               className="flex items-center gap-2.5 p-2.5 rounded-2xl border border-[#DFCBB9] bg-white hover:bg-[#FFF5F5] text-xs font-bold text-[#291D18] transition-all cursor-pointer"
             >
-              <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-[#7A121D] to-[#D97706] text-white flex items-center justify-center shrink-0">
+              <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-[#FB7185] to-[#E11D48] text-white flex items-center justify-center shrink-0">
                 <Navigation className="w-3.5 h-3.5" />
               </span>
               <span>Locations</span>
