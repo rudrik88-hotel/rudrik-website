@@ -30,10 +30,10 @@ const DESTINATION_PHOTOS = {
     { src: '/images/tarapith-temple.jpg', title: 'Maa Tara Temple (~550 m Walk)' },
   ],
   purulia: [
-    { src: '/images/purulia-camp.jpg', title: 'Hilltop Nature Cottages' },
-    { src: '/images/purulia-cottage.jpg', title: 'Decorated Nature Cottage Interior' },
+    { src: '/images/purulia-camp.jpg', title: 'Rudrik Nature Camp — 3 Cottages & Watchtower' },
+    { src: '/images/purulia-camp-2.jpg', title: 'Ajodhya Hill Top Cottages & Garden Lawn' },
     { src: '/images/purulia-dining-bonfire.jpg', title: 'Dusk Hilltop Dining & Bonfire' },
-    { src: '/images/purulia-mayur-pahar.jpg', title: 'Mayur Pahar View Point' },
+    { src: '/images/real-ajodhya-hills.jpg', title: 'Ajodhya Hills Surroundings' },
   ],
 };
 
@@ -212,6 +212,11 @@ export default function DestinationPage({
           <p className="text-xs sm:text-sm text-[#5C4B45] mt-1">
             Compare room details, inspect amenities, and book directly on WhatsApp
           </p>
+          {!isTarapith && (
+            <div className="mt-3 p-3 rounded-xl bg-[#ECFDF5] border border-[#15803D]/25 text-xs text-[#1B3B2B] font-medium">
+              <strong>Purulia Camp Info:</strong> 3 Cottages (2 rooms each, 500 sq. ft./room) &bull; 12-Room Building (4 rooms/floor) &bull; Check-in: 10:00 AM &bull; Check-out: 9:00 AM &bull; <strong>Complimentary Breakfast</strong>
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

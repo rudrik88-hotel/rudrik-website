@@ -45,7 +45,7 @@ export default function LocationsSection() {
               <Reveal key={property.id} delay={idx * 90}>
                 <article className="bg-[#FCF7F1] rounded-2xl border border-[#DFCBB9] overflow-hidden shadow-sm hover:shadow-lg transition-shadow flex flex-col h-full">
                   {/* Embedded Google Map */}
-                  <div className="relative h-56 sm:h-64 w-full bg-stone-200 border-b border-[#E8D9CE]">
+                  <div className="relative h-44 sm:h-64 w-full bg-stone-200 border-b border-[#E8D9CE]">
                     <iframe
                       title={`${property.fullName} Google Map`}
                       src={embedUrl}
