@@ -72,41 +72,45 @@ export default function GuidesAndReviews() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
             {activeGuide.landmarks.map((landmark) => (
               <article
                 key={landmark.name}
-                className="bg-[#FCF7F1] rounded-2xl border border-[#DFCBB9] overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col"
+                className="bg-[#FCF7F1] rounded-2xl border border-[#DFCBB9] overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-row md:flex-col"
               >
-                <div className="relative h-44 bg-stone-200 overflow-hidden shrink-0">
+                <div className="relative w-28 sm:w-36 md:w-full min-h-[120px] md:min-h-0 md:h-44 bg-stone-200 overflow-hidden shrink-0">
                   <img
                     src={landmark.image}
                     alt={landmark.name}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#7A121D] text-white text-[10px] font-bold shadow-sm">
-                    {landmark.distance} &bull; {landmark.travelTime}
+                  <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <span className="absolute top-2 left-2 md:top-3 md:left-3 px-2 py-0.5 md:px-2.5 md:py-1 rounded-full bg-[#7A121D] text-white text-[9px] md:text-[10px] font-bold shadow-sm">
+                    {landmark.distance}
+                    <span className="hidden md:inline"> &bull; {landmark.travelTime}</span>
                   </span>
-                  <h3 className="absolute bottom-3 left-3.5 right-3.5 font-serif-display text-lg font-bold text-white leading-snug">
+                  <h3 className="hidden md:block absolute bottom-3 left-3.5 right-3.5 font-serif-display text-lg font-bold text-white leading-snug">
                     {landmark.name}
                   </h3>
                 </div>
 
-                <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                  <div className="space-y-2">
-                    <div className="flex items-start gap-1.5 text-xs font-semibold text-[#1B3B2B]">
+                <div className="p-3 md:p-4 flex-1 flex flex-col justify-between gap-2 md:gap-3 min-w-0">
+                  <div className="space-y-1 md:space-y-2">
+                    <h3 className="md:hidden font-serif-display text-sm font-bold text-[#291D18] leading-snug">
+                      {landmark.name}
+                    </h3>
+                    <div className="flex items-start gap-1.5 text-[11px] md:text-xs font-semibold text-[#1B3B2B]">
                       <Compass className="w-3.5 h-3.5 text-[#7A121D] shrink-0 mt-0.5" />
-                      <span>{landmark.activity}</span>
+                      <span className="line-clamp-2 md:line-clamp-none">{landmark.activity}</span>
                     </div>
-                    <p className="text-xs text-[#5C4B45] leading-relaxed">
+                    <p className="hidden sm:block text-xs text-[#5C4B45] leading-relaxed">
                       {landmark.tip}
                     </p>
                   </div>
 
-                  <div className="pt-2.5 border-t border-[#DFCBB9]/70 flex items-center gap-1.5 text-[11px] font-semibold text-[#B45309]">
-                    <Clock className="w-3.5 h-3.5 shrink-0" />
-                    <span>Best time: {landmark.bestTime}</span>
+                  <div className="pt-1.5 md:pt-2.5 border-t border-[#DFCBB9]/70 flex items-center gap-1.5 text-[10px] md:text-[11px] font-semibold text-[#B45309]">
+                    <Clock className="w-3 h-3 md:w-3.5 md:h-3.5 shrink-0" />
+                    <span className="truncate">{landmark.travelTime} &bull; {landmark.bestTime}</span>
                   </div>
                 </div>
               </article>

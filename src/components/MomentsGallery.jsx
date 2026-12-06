@@ -73,7 +73,7 @@ const GALLERY_ITEMS = [
   // PURULIA
   {
     src: '/images/purulia-camp.jpg',
-    title: 'Hilltop Cottages & Reception Courtyard',
+    title: 'Rudrik Nature Camp Cottages & Watchtower',
     location: 'Purulia',
     propertyId: 'purulia',
     category: 'exterior-reception',
@@ -81,8 +81,8 @@ const GALLERY_ITEMS = [
     roomName: 'Decorated Nature Cottage',
   },
   {
-    src: '/images/purulia-cottage.jpg',
-    title: 'Decorated Nature Cottage Bedroom',
+    src: '/images/purulia-camp-2.jpg',
+    title: 'Hilltop Lawn & Cottage Verandas',
     location: 'Purulia',
     propertyId: 'purulia',
     category: 'rooms',
@@ -248,8 +248,8 @@ export default function MomentsGallery({ onBookFromGallery }) {
           </div>
         </Reveal>
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Gallery Grid: compact 2-column on mobile, 4-column on lg+ */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
           {visibleItems.map((item) => {
             const isTarapith = item.propertyId === 'tarapith';
 
@@ -257,7 +257,7 @@ export default function MomentsGallery({ onBookFromGallery }) {
               return (
                 <div
                   key={`${item.propertyId}-${item.title}`}
-                  className="h-52 rounded-2xl border border-dashed border-[#C59B27]/50 bg-[#FCF7F1] p-5 flex flex-col justify-between shadow-2xs"
+                  className="h-40 sm:h-52 rounded-2xl border border-dashed border-[#C59B27]/50 bg-[#FCF7F1] p-3 sm:p-5 flex flex-col justify-between shadow-2xs"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
@@ -299,7 +299,7 @@ export default function MomentsGallery({ onBookFromGallery }) {
               <div
                 key={`${item.propertyId}-${item.title}`}
                 onClick={() => openPhotoInLightbox(item)}
-                className="group relative h-52 rounded-2xl overflow-hidden border border-[#DFCBB9] shadow-xs bg-stone-200 cursor-pointer"
+                className="group relative h-36 sm:h-52 rounded-2xl overflow-hidden border border-[#DFCBB9] shadow-xs bg-stone-200 cursor-pointer"
               >
                 <img
                   src={item.src}

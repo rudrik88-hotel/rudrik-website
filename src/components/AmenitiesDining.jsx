@@ -72,12 +72,12 @@ export default function AmenitiesDining() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
           {AMENITIES.map((item, idx) => {
             const Icon = item.icon;
             return (
               <Reveal key={item.title} delay={idx * 70}>
-                <div className="h-full bg-white/8 backdrop-blur-xs rounded-2xl border border-white/15 p-5 sm:p-6 hover:bg-white/14 hover:-translate-y-0.5 transition-all duration-300 flex gap-4 items-start">
+                <div className="h-full bg-white/8 backdrop-blur-xs rounded-2xl border border-white/15 p-3 sm:p-6 hover:bg-white/14 transition-all duration-300 flex flex-col sm:flex-row gap-2.5 sm:gap-4 items-start">
                   <div className="w-11 h-11 rounded-xl bg-[#FDE68A]/15 border border-[#FDE68A]/35 text-[#FDE68A] flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>

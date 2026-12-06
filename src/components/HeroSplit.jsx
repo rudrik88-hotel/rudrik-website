@@ -15,14 +15,12 @@ function HeroPropertyCard({ property, onSelectProperty, onOpenDestination }) {
   const isTarapith = property.id === 'tarapith';
 
   return (
-    <article className="group bg-[#FDF9F5]/95 backdrop-blur-md rounded-2xl border border-white/95 shadow-xl p-3 sm:p-4 flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch hover:-translate-y-1 transition-all duration-300">
-      {/* Left Thumbnail with Top-Center Pill */}
+    <article className="group bg-[#FDF9F5]/95 backdrop-blur-md rounded-2xl border border-white/95 shadow-xl p-3 sm:p-4 flex flex-row gap-3 sm:gap-4 items-stretch hover:-translate-y-1 transition-all duration-300">
+      {/* Left Thumbnail: compact portrait/square on mobile, 192-208px on sm+ */}
       <div
         onClick={() => onOpenDestination && onOpenDestination(property.id)}
-        className={`relative w-full sm:w-48 lg:w-52 rounded-xl overflow-hidden shrink-0 cursor-pointer ${
-          isTarapith
-            ? 'h-72 sm:h-auto bg-[#EFE9E1]'
-            : 'h-44 sm:h-auto bg-stone-200'
+        className={`relative w-28 sm:w-48 lg:w-52 min-h-[140px] sm:h-auto rounded-xl overflow-hidden shrink-0 cursor-pointer ${
+          isTarapith ? 'bg-[#EFE9E1]' : 'bg-stone-200'
         }`}
       >
         <img
@@ -34,45 +32,47 @@ function HeroPropertyCard({ property, onSelectProperty, onOpenDestination }) {
               : 'object-cover object-center group-hover:scale-105'
           }`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+        <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
         <span
-          className={`absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold shadow-sm whitespace-nowrap text-white ${
+          className={`absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 inline-flex items-center gap-1 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[9px] sm:text-[11px] font-bold shadow-sm whitespace-nowrap text-white ${
             isTarapith ? 'bg-[#7A121D]' : 'bg-[#1B3B2B]'
           }`}
         >
-          <MapPin className="w-3 h-3" />
+          <MapPin className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
           {property.location}
         </span>
-        <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/95 text-[#291D18] text-[11px] font-bold shadow-sm">
-          <Star className="w-3 h-3 fill-[#F59E0B] text-[#F59E0B]" />
-          {property.googleRating}/5 ({property.googleReviewsCount})
+        <span className="absolute bottom-1.5 left-1.5 sm:bottom-2.5 sm:left-2.5 inline-flex items-center gap-0.5 px-1.5 py-0.5 sm:px-2.5 rounded-full bg-white/95 text-[#291D18] text-[9px] sm:text-[11px] font-bold shadow-sm">
+          <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-[#F59E0B] text-[#F59E0B]" />
+          {property.googleRating}/5
+          <span className="hidden sm:inline"> ({property.googleReviewsCount})</span>
         </span>
       </div>
 
       {/* Right Details */}
       <div className="flex-1 flex flex-col justify-between min-w-0 py-0.5">
         <div>
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#7A121D]">
-                {property.category}
-              </p>
-              <h2 className="font-serif-display text-xl sm:text-[22px] font-bold text-[#291D18] leading-tight mt-0.5">
-                {property.name}
-              </h2>
-            </div>
-          </div>
+          <p className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-[#7A121D] truncate">
+            {property.category}
+          </p>
+          <h2 className="font-serif-display text-base sm:text-[22px] font-bold text-[#291D18] leading-tight mt-0.5 truncate">
+            {property.name}
+          </h2>
 
-          <div className="border-t border-[#E8D9CE] my-2.5" />
+          <div className="border-t border-[#E8D9CE] my-1.5 sm:my-2.5" />
 
-          {/* 3 Bullet Highlights */}
-          <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#291D18]">
+          {/* Bullet Highlights: 2 compact lines on mobile, 3 on sm+ */}
+          <ul className="space-y-1 sm:space-y-1.5 text-[11px] sm:text-[13px] text-[#291D18]">
             {property.heroBullets.map((bullet, idx) => (
-              <li key={bullet} className="flex items-center gap-2">
+              <li
+                key={bullet}
+                className={`items-center gap-1.5 sm:gap-2 ${
+                  idx > 1 ? 'hidden sm:flex' : 'flex'
+                }`}
+              >
                 {idx === 0 ? (
-                  <MapPin className="w-3.5 h-3.5 text-[#7A121D] shrink-0" />
+                  <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#7A121D] shrink-0" />
                 ) : idx === 1 ? (
-                  <Sparkles className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
+                  <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#D97706] shrink-0" />
                 ) : isTarapith ? (
                   <Building2 className="w-3.5 h-3.5 text-[#7A121D] shrink-0" />
                 ) : (
@@ -85,49 +85,49 @@ function HeroPropertyCard({ property, onSelectProperty, onOpenDestination }) {
         </div>
 
         {/* Action Row */}
-        <div className="mt-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
+        <div className="mt-2.5 sm:mt-4 flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => onSelectProperty(property.id)}
-            className={`w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-white text-xs sm:text-sm font-semibold transition-all shadow-sm cursor-pointer whitespace-nowrap ${
+            className={`flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-2 sm:px-4 sm:py-2.5 rounded-full text-white text-[11px] sm:text-sm font-semibold transition-all shadow-sm cursor-pointer whitespace-nowrap ${
               isTarapith
                 ? 'bg-[#7A121D] hover:bg-[#5E0B14]'
                 : 'bg-[#1B3B2B] hover:bg-[#132a1e]'
             }`}
           >
-            <span>Book {property.location}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <span>Book</span>
+            <span className="hidden sm:inline">{property.location}</span>
+            <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
           </button>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onOpenDestination && onOpenDestination(property.id)}
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center px-3.5 py-2.5 rounded-full border border-[#E8D9CE] bg-white hover:bg-[#F6ECE2] text-[#291D18] text-xs font-semibold transition-colors cursor-pointer"
-            >
-              Rooms &amp; Photos
-            </button>
+          <button
+            type="button"
+            onClick={() => onOpenDestination && onOpenDestination(property.id)}
+            className="inline-flex items-center justify-center px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-full border border-[#E8D9CE] bg-white hover:bg-[#F6ECE2] text-[#291D18] text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <span className="sm:hidden">Photos</span>
+            <span className="hidden sm:inline">Rooms &amp; Photos</span>
+          </button>
 
-            <a
-              href={property.telHref}
-              title={`Call ${property.phoneDisplay}`}
-              className="inline-flex items-center justify-center p-2.5 rounded-full border border-[#E8D9CE] bg-white hover:bg-[#F6ECE2] text-[#7A121D] transition-colors shrink-0"
-              aria-label={`Call ${property.fullName}`}
-            >
-              <Phone className="w-4 h-4" />
-            </a>
+          <a
+            href={property.telHref}
+            title={`Call ${property.phoneDisplay}`}
+            className="hidden sm:inline-flex items-center justify-center p-2.5 rounded-full border border-[#E8D9CE] bg-white hover:bg-[#F6ECE2] text-[#7A121D] transition-colors shrink-0"
+            aria-label={`Call ${property.fullName}`}
+          >
+            <Phone className="w-4 h-4" />
+          </a>
 
-            <a
-              href={property.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="View on Google Maps"
-              className="inline-flex items-center justify-center p-2.5 rounded-full border border-[#E8D9CE] bg-white hover:bg-[#F6ECE2] text-[#7A121D] transition-colors shrink-0"
-              aria-label={`Open ${property.fullName} on Google Maps`}
-            >
-              <ExternalLink className="w-4 h-4" />
-            </a>
-          </div>
+          <a
+            href={property.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="View on Google Maps"
+            className="hidden sm:inline-flex items-center justify-center p-2.5 rounded-full border border-[#E8D9CE] bg-white hover:bg-[#F6ECE2] text-[#7A121D] transition-colors shrink-0"
+            aria-label={`Open ${property.fullName} on Google Maps`}
+          >
+            <ExternalLink className="w-4 h-4" />
+          </a>
         </div>
       </div>
     </article>

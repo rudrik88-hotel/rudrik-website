@@ -90,7 +90,7 @@ export const PROPERTIES = {
         badge: 'Hilltop Calm',
         description: 'Quiet, noise-free hilltop cottage surrounded by greenery in Ajodhya Hills.',
         highlights: ['Noise-free zone', 'Decorated cottage', 'On-site meals'],
-        image: '/images/purulia-cottage.jpg',
+        image: '/images/purulia-camp-2.jpg',
         rateLabel: 'Rate on WhatsApp',
       },
       {
@@ -157,7 +157,7 @@ export const LOCAL_GUIDES = {
         travelTime: '2–3 min walk',
         bestTime: 'Early Morning (5:30 AM – 8:00 AM)',
         activity: 'Quiet morning prayer & temple courtyard darshan',
-        image: '/images/tarapith-hotel.jpg',
+        image: '/images/real-tarapith-gate.jpg',
         tip: 'Right on Mundamali Tala Rd—ideal for a peaceful early-morning darshan before heading to the main shrine.',
       },
       {
@@ -166,7 +166,7 @@ export const LOCAL_GUIDES = {
         travelTime: '5–6 min walk',
         bestTime: 'Mangala Aarti (5:00 AM) or Sandhya Aarti',
         activity: 'Main shrine darshan, puja offerings & sacred walk',
-        image: '/images/tarapith-temple.jpg',
+        image: '/images/real-tarapith-temple.jpg',
         tip: 'Easily walkable even with senior family members, helping you skip temple-lane parking hassles on busy days.',
       },
       {
@@ -175,7 +175,7 @@ export const LOCAL_GUIDES = {
         travelTime: '5 min e-rickshaw',
         bestTime: 'Evening Illumination',
         activity: 'Ceremonial gateway photos & local prasad market',
-        image: '/images/tarapith-hotel.jpg',
+        image: '/images/tarapith-temple.jpg',
         tip: 'Iconic ceremonial entrance arch to Tarapith, with easy auto/toto access right outside the hotel.',
       },
     ],
@@ -191,7 +191,7 @@ export const LOCAL_GUIDES = {
         travelTime: '7–10 min drive',
         bestTime: 'Morning (8:00 AM – 11:00 AM)',
         activity: 'Forest trail walk & natural rock cascade views',
-        image: '/images/purulia-camp.jpg',
+        image: '/images/real-bamni-falls.jpg',
         tip: 'Nearest natural cascade to the camp—best visited in the morning for quiet forest trails.',
       },
       {
@@ -200,7 +200,7 @@ export const LOCAL_GUIDES = {
         travelTime: '15 min hill drive',
         bestTime: 'Late Afternoon / Sunset (4:00 PM – 5:30 PM)',
         activity: '360° Ajodhya plateau views & sunset photography',
-        image: '/images/purulia-mayur-pahar.jpg',
+        image: '/images/real-ajodhya-hills.jpg',
         tip: 'Sweeping panoramic views over the Ajodhya plateau—plan a late-afternoon drive for golden sunset light.',
       },
       {
@@ -209,7 +209,7 @@ export const LOCAL_GUIDES = {
         travelTime: '18 min drive',
         bestTime: 'Mid-Morning or Afternoon',
         activity: 'Lakeside relaxation, family picnic & hill scenery',
-        image: '/images/purulia-cottage.jpg',
+        image: '/images/purulia-camp-2.jpg',
         tip: 'Calm hillside reservoir framed by rocky outcrops—great for a relaxed family stop on your hill circuit.',
       },
     ],

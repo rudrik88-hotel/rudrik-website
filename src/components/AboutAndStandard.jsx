@@ -16,8 +16,8 @@ export default function AboutAndStandard({ onKnowMoreClick }) {
         {/* Left: Tilted 3-Photo Collage + About Copy */}
         <Reveal variant="left" className="lg:col-span-7">
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-          {/* Tilted Photo Collage */}
-          <div className="sm:col-span-5 relative h-60 sm:h-72 flex items-center justify-center overflow-hidden py-2">
+          {/* Tilted Photo Collage (hidden on compact mobile to avoid redundant vertical scroll) */}
+          <div className="hidden sm:flex sm:col-span-5 relative h-60 sm:h-72 items-center justify-center overflow-hidden py-2">
             {/* Subtle warm radial glow behind collage */}
             <div className="absolute inset-4 rounded-full bg-[#F7EAE0]/70 blur-xl pointer-events-none" />
             <div className="relative w-full max-w-[250px] h-56 sm:h-64">
