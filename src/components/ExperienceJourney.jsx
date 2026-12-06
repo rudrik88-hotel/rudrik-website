@@ -35,8 +35,8 @@ const EXPERIENCES = {
     id: 'purulia',
     title: 'Hilltop Calm in Ajodhya Hills',
     tagline: 'Misty mornings, forest trails & starlit bonfire evenings',
-    image: '/images/purulia-camp.jpg',
-    secondaryImage: '/images/purulia-camp-2.jpg',
+    image: '/images/purulia-camp.jpg?v=3',
+    secondaryImage: '/images/purulia-camp-2.jpg?v=3',
     ctaLabel: 'Explore Purulia Retreat',
     timeline: [
       {

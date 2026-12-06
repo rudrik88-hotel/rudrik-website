@@ -146,7 +146,7 @@ export default function BookingBar({
       {/* Rich Scenic Backdrop behind Reservation Section */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <img
-          src={isTarapith ? '/images/tarapith-temple.jpg' : '/images/purulia-camp.jpg'}
+          src={isTarapith ? '/images/tarapith-temple.jpg' : '/images/purulia-camp.jpg?v=3'}
           alt=""
           className="w-full h-full object-cover opacity-20 transition-opacity duration-500"
         />

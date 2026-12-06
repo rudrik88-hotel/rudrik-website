@@ -14,7 +14,7 @@ import { PROPERTIES } from '../data/properties';
 const GALLERY_ITEMS = [
   // TARAPITH
   {
-    src: '/images/tarapith-hotel.jpg',
+    src: '/images/tarapith-hotel.jpg?v=3',
     title: 'Hotel Rudrik Front Facade, Glass Lift & Reception Entrance',
     location: 'Tarapith',
     propertyId: 'tarapith',
@@ -72,7 +72,7 @@ const GALLERY_ITEMS = [
 
   // PURULIA
   {
-    src: '/images/purulia-camp.jpg',
+    src: '/images/purulia-camp.jpg?v=3',
     title: 'Rudrik Nature Camp Cottages & Watchtower',
     location: 'Purulia',
     propertyId: 'purulia',
@@ -81,7 +81,7 @@ const GALLERY_ITEMS = [
     roomName: 'Decorated Nature Cottage',
   },
   {
-    src: '/images/purulia-camp-2.jpg',
+    src: '/images/purulia-camp-2.jpg?v=3',
     title: 'Hilltop Lawn & Cottage Verandas',
     location: 'Purulia',
     propertyId: 'purulia',

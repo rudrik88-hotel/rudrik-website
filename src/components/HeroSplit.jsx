@@ -150,7 +150,7 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
         </div>
         <div className="relative w-full sm:w-1/2 h-1/2 sm:h-full overflow-hidden">
           <img
-            src="/images/purulia-camp.jpg"
+            src="/images/purulia-camp.jpg?v=3"
             alt="Ajodhya Hills Nature Camp in Purulia"
             className="w-full h-full object-cover object-center animate-slow-zoom"
           />

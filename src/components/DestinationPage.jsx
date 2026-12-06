@@ -30,10 +30,10 @@ const DESTINATION_PHOTOS = {
     { src: '/images/tarapith-temple.jpg', title: 'Maa Tara Temple (~550 m Walk)' },
   ],
   purulia: [
-    { src: '/images/purulia-camp.jpg', title: 'Rudrik Nature Camp — 3 Cottages & Watchtower' },
-    { src: '/images/purulia-camp-2.jpg', title: 'Ajodhya Hill Top Cottages & Garden Lawn' },
+    { src: '/images/purulia-camp.jpg?v=3', title: 'Rudrik Nature Camp — 3 Cottages & Watchtower' },
+    { src: '/images/purulia-camp-2.jpg?v=3', title: 'Ajodhya Hill Top Cottages & Garden Lawn' },
     { src: '/images/purulia-dining-bonfire.jpg', title: 'Dusk Hilltop Dining & Bonfire' },
-    { src: '/images/real-ajodhya-hills.jpg', title: 'Ajodhya Hills Surroundings' },
+    { src: '/images/real-ajodhya-hills.jpg?v=3', title: 'Ajodhya Hills Surroundings' },
   ],
 };
 
@@ -62,7 +62,7 @@ export default function DestinationPage({
 
   const heroImage = isTarapith
     ? '/images/tarapith-temple.jpg'
-    : '/images/purulia-camp.jpg';
+    : '/images/purulia-camp.jpg?v=3';
 
   const scrollToDestinationBooking = (roomName) => {
     if (roomName) setSelectedRoomName(roomName);
