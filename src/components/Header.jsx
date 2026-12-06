@@ -194,119 +194,155 @@ export default function Header({
       {/* Delicate Luxury Crimson-Gold-Forest Accent Line */}
       <div className="h-[2px] w-full bg-gradient-to-r from-[#7A121D] via-[#D97706] to-[#15803D] opacity-75" />
 
-      {/* Redesigned Boutique Mobile Navigation Drawer */}
+      {/* Redesigned Luxury Boutique Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#DFCBB9] bg-[#F2E6D8] px-4 py-5 space-y-4 shadow-2xl rounded-b-3xl">
-          {/* Destination Quick Cards */}
+        <div className="lg:hidden border-b-2 border-[#C59B27]/45 bg-gradient-to-b from-[#FFFDFB] via-[#FFF7EE] to-[#F5E6D6] px-4 py-4 space-y-3.5 shadow-2xl rounded-b-3xl">
+          {/* Destination Visual Photo Cards */}
           <div className="grid grid-cols-2 gap-2.5">
             <button
               type="button"
               onClick={() => handleItemClick('page', 'tarapith')}
-              className={`text-left p-3 rounded-2xl border transition-all cursor-pointer ${
+              className={`group relative overflow-hidden text-left rounded-2xl border-2 transition-all cursor-pointer ${
                 activePage === 'tarapith'
-                  ? 'bg-[#7A121D] text-white border-[#7A121D] shadow-md'
-                  : 'bg-gradient-to-br from-[#FFF6F5] to-[#F7EAE0] text-[#291D18] border-[#7A121D]/20'
+                  ? 'border-[#7A121D] shadow-lg ring-2 ring-[#7A121D]/20'
+                  : 'border-[#DFCBB9] hover:border-[#7A121D]/60 shadow-sm'
               }`}
             >
-              <MapPin
-                className={`w-4 h-4 mb-1 ${
-                  activePage === 'tarapith' ? 'text-[#FDE68A]' : 'text-[#7A121D]'
-                }`}
-              />
-              <p className="font-serif-display text-sm font-bold leading-tight">
-                Tarapith
-              </p>
-              <p
-                className={`text-[10px] mt-0.5 ${
-                  activePage === 'tarapith' ? 'text-white/80' : 'text-[#5C4B45]'
-                }`}
-              >
-                Hotel Rudrik
-              </p>
+              <div className="relative h-20 w-full overflow-hidden bg-[#EFE9E1]">
+                <img
+                  src="/images/tarapith-hotel.jpg?v=3"
+                  alt="Hotel Rudrik, Tarapith"
+                  className="w-full h-full object-cover object-[50%_62%] group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#7A121D] text-white text-[9px] font-bold shadow-xs">
+                  4.4★ &bull; 9 Rooms
+                </span>
+                <div className="absolute bottom-1.5 left-2 right-2 text-white">
+                  <p className="font-serif-display text-sm font-bold leading-tight truncate">
+                    Tarapith
+                  </p>
+                  <p className="text-[10px] text-[#FDE68A] font-medium truncate">
+                    Hotel Rudrik
+                  </p>
+                </div>
+              </div>
             </button>
 
             <button
               type="button"
               onClick={() => handleItemClick('page', 'purulia')}
-              className={`text-left p-3 rounded-2xl border transition-all cursor-pointer ${
+              className={`group relative overflow-hidden text-left rounded-2xl border-2 transition-all cursor-pointer ${
                 activePage === 'purulia'
-                  ? 'bg-[#1B3B2B] text-white border-[#1B3B2B] shadow-md'
-                  : 'bg-gradient-to-br from-[#F2FBF5] to-[#E6F4EC] text-[#291D18] border-[#1B3B2B]/20'
+                  ? 'border-[#15803D] shadow-lg ring-2 ring-[#15803D]/20'
+                  : 'border-[#DFCBB9] hover:border-[#15803D]/60 shadow-sm'
               }`}
             >
-              <MapPin
-                className={`w-4 h-4 mb-1 ${
-                  activePage === 'purulia' ? 'text-[#FDE68A]' : 'text-[#1B3B2B]'
-                }`}
-              />
-              <p className="font-serif-display text-sm font-bold leading-tight">
-                Purulia
-              </p>
-              <p
-                className={`text-[10px] mt-0.5 ${
-                  activePage === 'purulia' ? 'text-white/80' : 'text-[#5C4B45]'
-                }`}
-              >
-                Nature Camp
-              </p>
+              <div className="relative h-20 w-full overflow-hidden bg-stone-200">
+                <img
+                  src="/images/purulia-camp.jpg?v=3"
+                  alt="Rudrik Nature Camp, Purulia"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#15803D] text-white text-[9px] font-bold shadow-xs">
+                  4.6★ &bull; Cottages
+                </span>
+                <div className="absolute bottom-1.5 left-2 right-2 text-white">
+                  <p className="font-serif-display text-sm font-bold leading-tight truncate">
+                    Purulia
+                  </p>
+                  <p className="text-[10px] text-[#BBF7D0] font-medium truncate">
+                    Nature Camp
+                  </p>
+                </div>
+              </div>
             </button>
           </div>
 
-          {/* Section Links Grid */}
+          {/* Colorful Section Links Grid */}
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => handleItemClick('page', 'home')}
-              className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-semibold cursor-pointer ${
+              className={`flex items-center gap-2.5 p-2.5 rounded-2xl border text-xs font-bold transition-all cursor-pointer ${
                 activePage === 'home'
-                  ? 'bg-[#7A121D] text-white border-[#7A121D]'
-                  : 'bg-white text-[#291D18] border-[#E8D9CE]'
+                  ? 'bg-gradient-to-r from-[#7A121D] to-[#991B1B] text-white border-[#7A121D] shadow-md'
+                  : 'bg-white text-[#291D18] border-[#DFCBB9] hover:bg-[#FFF5F5]'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span
+                className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${
+                  activePage === 'home'
+                    ? 'bg-white/20 text-[#FDE68A]'
+                    : 'bg-gradient-to-br from-[#7A121D] to-[#B45309] text-white'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+              </span>
               <span>Home</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleItemClick('section', 'rooms')}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-[#E8D9CE] bg-white text-xs font-semibold text-[#291D18] cursor-pointer"
+              className="flex items-center gap-2.5 p-2.5 rounded-2xl border border-[#DFCBB9] bg-white hover:bg-[#FFFBEB] text-xs font-bold text-[#291D18] transition-all cursor-pointer"
             >
-              <BedDouble className="w-3.5 h-3.5 text-[#7A121D] shrink-0" />
+              <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] text-white flex items-center justify-center shrink-0">
+                <BedDouble className="w-3.5 h-3.5" />
+              </span>
               <span>Rooms &amp; Stays</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleItemClick('section', 'experiences')}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-[#E8D9CE] bg-white text-xs font-semibold text-[#291D18] cursor-pointer"
+              className="flex items-center gap-2.5 p-2.5 rounded-2xl border border-[#DFCBB9] bg-white hover:bg-[#ECFDF5] text-xs font-bold text-[#291D18] transition-all cursor-pointer"
             >
-              <Compass className="w-3.5 h-3.5 text-[#7A121D] shrink-0" />
+              <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-[#10B981] to-[#15803D] text-white flex items-center justify-center shrink-0">
+                <Compass className="w-3.5 h-3.5" />
+              </span>
               <span>Experiences</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleItemClick('section', 'locations')}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-[#E8D9CE] bg-white text-xs font-semibold text-[#291D18] cursor-pointer"
+              className="flex items-center gap-2.5 p-2.5 rounded-2xl border border-[#DFCBB9] bg-white hover:bg-[#FFF5F5] text-xs font-bold text-[#291D18] transition-all cursor-pointer"
             >
-              <Navigation className="w-3.5 h-3.5 text-[#7A121D] shrink-0" />
+              <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-[#FB7185] to-[#E11D48] text-white flex items-center justify-center shrink-0">
+                <Navigation className="w-3.5 h-3.5" />
+              </span>
               <span>Locations</span>
             </button>
           </div>
 
-          {/* Direct Booking CTA */}
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onBookDirectClick();
-            }}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#7A121D] to-[#991B1B] text-white text-sm font-bold shadow-md cursor-pointer"
-          >
-            <MessageCircle className="w-4 h-4 text-[#FDE68A]" />
-            <span>Book Direct on WhatsApp</span>
-          </button>
+          {/* Direct Booking & Call Row */}
+          <div className="flex items-center gap-2 pt-0.5">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onBookDirectClick();
+              }}
+              className="btn-sheen flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-[#15803D] to-[#25D366] text-white text-xs font-bold shadow-lg cursor-pointer"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Book Direct on WhatsApp</span>
+            </button>
+
+            <a
+              href={
+                activePage === 'purulia'
+                  ? PROPERTIES.purulia.telHref
+                  : PROPERTIES.tarapith.telHref
+              }
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-3 rounded-2xl border border-[#DFCBB9] bg-white text-[#7A121D] text-xs font-bold shadow-xs"
+            >
+              <Phone className="w-4 h-4" />
+              <span>Call</span>
+            </a>
+          </div>
         </div>
       )}
     </header>
