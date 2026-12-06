@@ -9,7 +9,6 @@ import MomentsGallery from './components/MomentsGallery';
 import ExperienceJourney from './components/ExperienceJourney';
 import OrnamentalDivider from './components/OrnamentalDivider';
 import BookingBar from './components/BookingBar';
-import AboutAndStandard from './components/AboutAndStandard';
 import AmenitiesDining from './components/AmenitiesDining';
 import GuidesAndReviews from './components/GuidesAndReviews';
 import LocationsSection from './components/LocationsSection';
@@ -109,8 +108,7 @@ export default function App() {
               />
             </Reveal>
 
-            {/* 7. Standards, Guides, Reviews & Locations */}
-            <AboutAndStandard onKnowMoreClick={() => scrollToSection('rooms')} />
+            {/* 7. Guides, Reviews & Locations */}
             <GuidesAndReviews />
             <LocationsSection />
             <FaqSection />

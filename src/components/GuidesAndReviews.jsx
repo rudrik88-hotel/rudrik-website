@@ -168,137 +168,149 @@ export default function GuidesAndReviews() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Left Scoreboard Card: Live Google Maps & Justdial Links */}
-            <div className="lg:col-span-4 space-y-4">
+          <div className="space-y-6">
+            {/* Compact Top Scoreboard Row */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Tarapith Google Score Card */}
-              <div className="bg-gradient-to-br from-[#5E0B14] to-[#3B060B] text-white rounded-2xl p-6 shadow-lg border border-[#E5BD76]/25">
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#FDE68A]">
-                    Primary Property
-                  </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#15803D] text-white text-xs font-bold">
-                    {PROPERTIES.tarapith.googleRating} ★ Google
-                  </span>
+              <div className="bg-gradient-to-br from-[#5E0B14] to-[#3B060B] text-white rounded-2xl p-5 shadow-lg border border-[#E5BD76]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FDE68A]">
+                      Primary Property
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#15803D] text-white text-[11px] font-bold">
+                      {PROPERTIES.tarapith.googleRating} ★ Google
+                    </span>
+                  </div>
+                  <h3 className="font-serif-display text-lg sm:text-xl font-bold">
+                    Hotel Rudrik &mdash; Tarapith
+                  </h3>
+                  <p className="text-xs text-white/80 mt-0.5">
+                    {PROPERTIES.tarapith.googleReviewsCount} Google Reviews &bull;{' '}
+                    {PROPERTIES.tarapith.justdialRating}★ Justdial (
+                    {PROPERTIES.tarapith.justdialReviewsCount})
+                  </p>
                 </div>
 
-                <h3 className="font-serif-display text-xl font-bold">
-                  Hotel Rudrik &mdash; Tarapith
-                </h3>
-                <p className="text-xs text-white/80 mt-1">
-                  {PROPERTIES.tarapith.googleReviewsCount} Google Reviews &bull;{' '}
-                  {PROPERTIES.tarapith.justdialRating}★ on Justdial (
-                  {PROPERTIES.tarapith.justdialReviewsCount} ratings)
-                </p>
-
-                <div className="mt-4 pt-4 border-t border-white/15 flex flex-col gap-2">
+                <div className="flex sm:flex-col gap-2 shrink-0">
                   <a
                     href={PROPERTIES.tarapith.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FDE68A] hover:bg-[#fcd34d] text-[#2B0509] text-xs font-bold transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FDE68A] hover:bg-[#fcd34d] text-[#2B0509] text-xs font-bold transition-colors whitespace-nowrap"
                   >
-                    <span>Read All Reviews on Google Maps</span>
+                    <span>Google Reviews</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                   <a
                     href={PROPERTIES.tarapith.justdialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition-colors whitespace-nowrap"
                   >
-                    <span>View Justdial Listing</span>
+                    <span>Justdial</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </div>
 
               {/* Purulia Early Rating Card */}
-              <div className="bg-gradient-to-br from-[#1B3B2B] to-[#11261B] text-white rounded-2xl p-5 shadow-md border border-emerald-200/20">
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
-                    Emerging Hilltop Retreat
-                  </span>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 text-white text-xs font-bold">
-                    {PROPERTIES.purulia.googleRating} ★ Google
-                  </span>
+              <div className="bg-gradient-to-br from-[#1B3B2B] to-[#11261B] text-white rounded-2xl p-5 shadow-lg border border-emerald-200/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
+                      Hilltop Retreat
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold">
+                      {PROPERTIES.purulia.googleRating} ★ Google
+                    </span>
+                  </div>
+                  <h4 className="font-serif-display text-lg sm:text-xl font-bold">
+                    Rudrik Nature Camp &mdash; Purulia
+                  </h4>
+                  <p className="text-xs text-emerald-100/80 mt-0.5">
+                    {PROPERTIES.purulia.googleReviewsCount} Google Reviews &bull;{' '}
+                    {PROPERTIES.purulia.justdialRating}★ Justdial
+                  </p>
                 </div>
-                <h4 className="font-serif-display text-lg font-bold">
-                  Rudrik Nature Camp &mdash; Purulia
-                </h4>
-                <p className="text-xs text-emerald-100/80 mt-1">
-                  {PROPERTIES.purulia.googleReviewsCount} Google Reviews &bull;{' '}
-                  {PROPERTIES.purulia.justdialRating}★ Justdial
-                </p>
+
                 <a
                   href={PROPERTIES.purulia.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#FDE68A] hover:underline"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#BBF7D0] hover:bg-[#86EFAC] text-[#14532D] text-xs font-bold transition-colors shrink-0 whitespace-nowrap"
                 >
-                  <span>See Purulia Google Maps Page</span>
+                  <span>Purulia Maps Reviews</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
 
-            {/* Right Review Highlights Grid (symmetrical with zero empty holes) */}
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {visibleReviews.map((review, rIdx) => {
-                const isTarapith = review.propertyId === 'tarapith';
-                const shouldSpanTwo =
-                  (visibleReviews.length === 1) ||
-                  (visibleReviews.length === 3 && rIdx === 0);
-                const cardTheme = isTarapith
-                  ? 'bg-gradient-to-br from-[#FFF6F5] via-[#FCF7F1] to-[#F7EAE0] border-[#7A121D]/20'
-                  : 'bg-gradient-to-br from-[#F2FBF5] via-[#FCF7F1] to-[#E6F4EC] border-[#1B3B2B]/20';
-                const badgeTheme = isTarapith
-                  ? 'bg-[#7A121D] text-white'
-                  : 'bg-[#1B3B2B] text-white';
+            {/* Smooth Auto-Scrolling Review Marquee (Pauses on Hover) */}
+            <div className="relative overflow-hidden py-2">
+              <div
+                className="pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#F2E6D8] to-transparent z-10"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#F2E6D8] to-transparent z-10"
+                aria-hidden="true"
+              />
 
-                return (
-                  <article
-                    key={review.id}
-                    className={`rounded-2xl border p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4 ${cardTheme} ${
-                      shouldSpanTwo ? 'sm:col-span-2' : ''
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <span
-                          className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${badgeTheme}`}
-                        >
-                          {review.propertyLabel}
-                        </span>
+              <div className={visibleReviews.length > 1 ? 'animate-marquee gap-4 sm:gap-5' : 'flex justify-center'}>
+                {(visibleReviews.length > 1 ? [...visibleReviews, ...visibleReviews] : visibleReviews).map(
+                  (review, idx) => {
+                    const isTarapith = review.propertyId === 'tarapith';
+                    const cardTheme = isTarapith
+                      ? 'bg-gradient-to-br from-[#FFFDFB] via-[#FFF5F5] to-[#F7EAE0] border-[#7A121D]/25'
+                      : 'bg-gradient-to-br from-[#FCFFFD] via-[#F0FDF4] to-[#E6F4EC] border-[#15803D]/25';
+                    const badgeTheme = isTarapith
+                      ? 'bg-[#7A121D] text-white'
+                      : 'bg-[#15803D] text-white';
 
-                        <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-[#E8D9CE] text-xs font-bold text-[#291D18]">
-                          <Star className="w-3 h-3 fill-[#F59E0B] text-[#F59E0B]" />
-                          <span>{review.rating}</span>
+                    return (
+                      <article
+                        key={`${review.id}-${idx}`}
+                        className={`w-[285px] sm:w-[350px] shrink-0 rounded-2xl border p-5 sm:p-6 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between gap-4 ${cardTheme}`}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2 mb-3">
+                            <span
+                              className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${badgeTheme}`}
+                            >
+                              {review.propertyLabel}
+                            </span>
+
+                            <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-[#E8D9CE] text-xs font-bold text-[#291D18]">
+                              <Star className="w-3 h-3 fill-[#F59E0B] text-[#F59E0B]" />
+                              <span>{review.rating}</span>
+                            </div>
+                          </div>
+
+                          <div className="flex items-start gap-2.5">
+                            <Quote
+                              className={`w-5 h-5 shrink-0 mt-0.5 ${
+                                isTarapith ? 'text-[#7A121D]/45' : 'text-[#15803D]/45'
+                              }`}
+                            />
+                            <p className="text-xs sm:text-sm text-[#291D18] leading-relaxed italic">
+                              &ldquo;{review.quote}&rdquo;
+                            </p>
+                          </div>
                         </div>
-                      </div>
 
-                      <div className="flex items-start gap-2.5">
-                        <Quote
-                          className={`w-5 h-5 shrink-0 mt-0.5 ${
-                            isTarapith ? 'text-[#7A121D]/40' : 'text-[#1B3B2B]/40'
-                          }`}
-                        />
-                        <p className="text-xs sm:text-sm text-[#291D18] leading-relaxed italic">
-                          &ldquo;{review.quote}&rdquo;
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-black/10 flex items-center justify-between gap-2 text-xs">
-                      <span className="font-bold text-[#291D18] inline-flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D]" />
-                        {review.guestName}
-                      </span>
-                      <span className="text-[11px] text-[#5C4B45]">{review.source}</span>
-                    </div>
-                  </article>
-                );
-              })}
+                        <div className="pt-3 border-t border-black/10 flex items-center justify-between gap-2 text-xs">
+                          <span className="font-bold text-[#291D18] inline-flex items-center gap-1.5">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D]" />
+                            {review.guestName}
+                          </span>
+                          <span className="text-[11px] text-[#5C4B45]">{review.source}</span>
+                        </div>
+                      </article>
+                    );
+                  }
+                )}
+              </div>
             </div>
           </div>
         </div>

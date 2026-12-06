@@ -5,20 +5,17 @@ import {
   ChevronLeft,
   ChevronRight,
   Maximize2,
-  MessageCircle,
   Camera,
 } from 'lucide-react';
 import Reveal from './Reveal';
-import { PROPERTIES } from '../data/properties';
 
 const GALLERY_ITEMS = [
   // TARAPITH
   {
     src: '/images/tarapith-hotel.jpg?v=3',
-    title: 'Hotel Rudrik Front Facade, Glass Lift & Reception Entrance',
+    title: 'Hotel Rudrik Front Facade, Glass Lift & Reception',
     location: 'Tarapith',
     propertyId: 'tarapith',
-    category: 'exterior-reception',
     categoryLabel: 'Exterior & Reception',
     roomName: 'Deluxe Room',
     objectPos: 'object-[50%_62%]',
@@ -28,7 +25,6 @@ const GALLERY_ITEMS = [
     title: 'Air-Conditioned Deluxe Room',
     location: 'Tarapith',
     propertyId: 'tarapith',
-    category: 'rooms',
     categoryLabel: 'Rooms & Suites',
     roomName: 'Deluxe Room',
   },
@@ -37,7 +33,6 @@ const GALLERY_ITEMS = [
     title: 'Executive Suite with Private Work Area',
     location: 'Tarapith',
     propertyId: 'tarapith',
-    category: 'rooms',
     categoryLabel: 'Rooms & Suites',
     roomName: 'Executive Suite',
   },
@@ -46,18 +41,15 @@ const GALLERY_ITEMS = [
     title: 'Interconnected Family Suite',
     location: 'Tarapith',
     propertyId: 'tarapith',
-    category: 'rooms',
     categoryLabel: 'Rooms & Suites',
     roomName: 'Family Suite',
   },
   {
     src: '/images/tarapith-washroom.jpg',
     title: 'Attached Modern Washrooms & Geyser',
-    subtitle: 'Pre-check-in sanitized washrooms with hot & cold water',
     location: 'Tarapith',
     propertyId: 'tarapith',
-    category: 'restrooms',
-    categoryLabel: 'Restrooms / Washrooms',
+    categoryLabel: 'Washrooms',
     roomName: 'Deluxe Room',
   },
   {
@@ -65,8 +57,7 @@ const GALLERY_ITEMS = [
     title: 'On-Site Dine-In & ~550 m Walk to Maa Tara Temple',
     location: 'Tarapith',
     propertyId: 'tarapith',
-    category: 'dining-surroundings',
-    categoryLabel: 'Dining & Surroundings',
+    categoryLabel: 'Dining & Temple',
     roomName: 'Deluxe Room',
   },
 
@@ -76,7 +67,6 @@ const GALLERY_ITEMS = [
     title: 'Rudrik Nature Camp Cottages & Watchtower',
     location: 'Purulia',
     propertyId: 'purulia',
-    category: 'exterior-reception',
     categoryLabel: 'Exterior & Reception',
     roomName: 'Decorated Nature Cottage',
   },
@@ -85,18 +75,15 @@ const GALLERY_ITEMS = [
     title: 'Hilltop Lawn & Cottage Verandas',
     location: 'Purulia',
     propertyId: 'purulia',
-    category: 'rooms',
     categoryLabel: 'Rooms & Cottages',
     roomName: 'Decorated Nature Cottage',
   },
   {
     src: '/images/purulia-washroom.jpg',
     title: 'Private Cottage Washrooms',
-    subtitle: 'Clean attached western-style restrooms inside every cottage',
     location: 'Purulia',
     propertyId: 'purulia',
-    category: 'restrooms',
-    categoryLabel: 'Restrooms / Toilets',
+    categoryLabel: 'Washrooms',
     roomName: 'Decorated Nature Cottage',
   },
   {
@@ -104,8 +91,7 @@ const GALLERY_ITEMS = [
     title: 'On-Site Homestyle Dining & Dusk Bonfire Area',
     location: 'Purulia',
     propertyId: 'purulia',
-    category: 'dining-surroundings',
-    categoryLabel: 'Dining & Surroundings',
+    categoryLabel: 'Dining & Bonfire',
     roomName: 'Family / Group Cottage',
   },
   {
@@ -113,297 +99,295 @@ const GALLERY_ITEMS = [
     title: 'Ajodhya Hills & Mayur Pahar Surroundings',
     location: 'Purulia',
     propertyId: 'purulia',
-    category: 'dining-surroundings',
-    categoryLabel: 'Dining & Surroundings',
+    categoryLabel: 'Hilltop Surroundings',
     roomName: 'Family / Group Cottage',
   },
 ];
 
 const PROPERTY_FILTERS = [
-  { id: 'all', label: 'Both Properties' },
-  { id: 'tarapith', label: 'Hotel Rudrik (Tarapith)' },
-  { id: 'purulia', label: 'Rudrik Nature Camp (Purulia)' },
-];
-
-const CATEGORY_FILTERS = [
-  { id: 'all', label: 'All Spaces' },
-  { id: 'exterior-reception', label: 'Exterior & Reception' },
-  { id: 'rooms', label: 'Rooms & Cottages' },
-  { id: 'restrooms', label: 'Restrooms & Toilets' },
-  { id: 'dining-surroundings', label: 'Dining & Surroundings' },
+  { id: 'all', label: 'All Spaces (11)' },
+  { id: 'tarapith', label: 'Tarapith (6)' },
+  { id: 'purulia', label: 'Purulia (5)' },
 ];
 
 export default function MomentsGallery({ onBookFromGallery }) {
   const [propertyFilter, setPropertyFilter] = useState('all');
-  const [categoryFilter, setCategoryFilter] = useState('all');
-  const [lightboxIdx, setLightboxIdx] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
-  const visibleItems = GALLERY_ITEMS.filter((item) => {
-    const propMatch =
-      propertyFilter === 'all' || item.propertyId === propertyFilter;
-    const catMatch =
-      categoryFilter === 'all' || item.category === categoryFilter;
-    return propMatch && catMatch;
-  });
+  const visibleItems = GALLERY_ITEMS.filter(
+    (item) => propertyFilter === 'all' || item.propertyId === propertyFilter
+  );
 
-  const photoItems = visibleItems.filter((item) => item.src);
-  const activeLightboxItem =
-    lightboxIdx !== null ? photoItems[lightboxIdx] : null;
+  const safeIndex = Math.min(activeIndex, visibleItems.length - 1);
+  const currentItem = visibleItems[safeIndex] || visibleItems[0];
+  const isTarapith = currentItem.propertyId === 'tarapith';
 
-  const openPhotoInLightbox = (item) => {
-    const idx = photoItems.findIndex((p) => p.title === item.title);
-    if (idx >= 0) setLightboxIdx(idx);
+  const handleFilterChange = (filterId) => {
+    setPropertyFilter(filterId);
+    setActiveIndex(0);
+    setLightboxOpen(false);
   };
 
-  const prevPhoto = () => {
-    setLightboxIdx((prev) => (prev === 0 ? photoItems.length - 1 : prev - 1));
+  const prevSlide = () => {
+    setActiveIndex((prev) =>
+      prev <= 0 ? visibleItems.length - 1 : prev - 1
+    );
   };
 
-  const nextPhoto = () => {
-    setLightboxIdx((prev) => (prev === photoItems.length - 1 ? 0 : prev + 1));
-  };
-
-  const requestLivePhotoOnWhatsApp = (item) => {
-    const prop = PROPERTIES[item.propertyId];
-    const msg =
-      `Namaste ${prop.fullName} Desk,\n` +
-      `Could you please share live WhatsApp photos of "${item.title}" (${item.categoryLabel})? Thank you!`;
-    window.open(
-      `https://wa.me/${prop.phoneRaw}?text=${encodeURIComponent(msg)}`,
-      '_blank',
-      'noopener,noreferrer'
+  const nextSlide = () => {
+    setActiveIndex((prev) =>
+      prev >= visibleItems.length - 1 ? 0 : prev + 1
     );
   };
 
   return (
     <section
       id="gallery"
-      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#F2E6D8] scroll-mt-20"
+      className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#F2E6D8] to-[#EAD9C8] scroll-mt-20"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#C59B27]/25">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 sm:mb-7">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#B45309] mb-1.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#7A121D] to-[#B45309] text-white text-[10px] font-bold uppercase tracking-wider mb-2 shadow-xs">
+                <Camera className="w-3 h-3 text-[#FDE68A]" />
                 Property Tour &amp; Spaces
-              </p>
+              </span>
               <h2 className="font-serif-display text-2xl sm:text-4xl font-bold text-[#291D18]">
-                Visual Archive: <span className="text-[#7A121D]">Every Corner</span>
+                Visual Tour: <span className="text-[#7A121D]">Every Corner</span>
               </h2>
-              <p className="text-xs sm:text-sm text-[#5C4B45] mt-1">
-                Browse Reception, Rooms, Restrooms, and Dining spaces for both Tarapith &amp; Purulia
-              </p>
             </div>
 
-            {/* Property Level Switcher */}
+            {/* Compact Colorful Property Filter */}
             <div
-              className="inline-flex flex-wrap p-1 rounded-full bg-[#FCF7F1] border border-[#DFCBB9] shadow-2xs self-start lg:self-auto"
+              className="grid grid-cols-3 sm:inline-flex p-1 rounded-full bg-white border border-[#DFCBB9] shadow-sm w-full sm:w-auto"
               role="tablist"
               aria-label="Filter gallery by property"
             >
-              {PROPERTY_FILTERS.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={propertyFilter === f.id}
-                  onClick={() => {
-                    setPropertyFilter(f.id);
-                    setLightboxIdx(null);
-                  }}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                    propertyFilter === f.id
-                      ? 'bg-[#7A121D] text-white shadow-xs'
-                      : 'text-[#5C4B45] hover:text-[#291D18]'
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
+              {PROPERTY_FILTERS.map((f) => {
+                const active = propertyFilter === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => handleFilterChange(f.id)}
+                    className={`px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                      active
+                        ? f.id === 'purulia'
+                          ? 'bg-gradient-to-r from-[#1B3B2B] to-[#15803D] text-white shadow-xs'
+                          : 'bg-gradient-to-r from-[#7A121D] to-[#B45309] text-white shadow-xs'
+                        : 'text-[#5C4B45] hover:text-[#291D18]'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                );
+              })}
             </div>
-          </div>
-
-          {/* Space Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 mb-7">
-            {CATEGORY_FILTERS.map((cat) => {
-              const isActive = categoryFilter === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => {
-                    setCategoryFilter(cat.id);
-                    setLightboxIdx(null);
-                  }}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
-                    isActive
-                      ? 'bg-[#291D18] text-white border-[#291D18] shadow-xs'
-                      : 'bg-[#FCF7F1] text-[#5C4B45] border-[#DFCBB9] hover:border-[#7A121D]/40 hover:text-[#291D18]'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
           </div>
         </Reveal>
 
-        {/* Gallery Grid: compact 2-column on mobile, 4-column on lg+ */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-          {visibleItems.map((item) => {
-            const isTarapith = item.propertyId === 'tarapith';
+        {/* Clean Uncluttered Featured Photo Stage (Fits 1 Mobile Screen!) */}
+        <div
+          key={`${currentItem.propertyId}-${currentItem.title}`}
+          className={`animate-hero-fade relative rounded-3xl overflow-hidden border-2 shadow-2xl bg-[#291D18] ${
+            isTarapith ? 'border-[#7A121D]/35' : 'border-[#15803D]/35'
+          }`}
+        >
+          <div className="relative h-[230px] sm:h-[360px] lg:h-[420px] w-full overflow-hidden">
+            <img
+              src={currentItem.src}
+              alt={currentItem.title}
+              onClick={() => setLightboxOpen(true)}
+              className={`w-full h-full object-cover cursor-pointer transition-transform duration-700 hover:scale-[1.03] ${
+                currentItem.objectPos || 'object-center'
+              }`}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/25 pointer-events-none" />
 
-            if (!item.src) {
-              return (
-                <div
-                  key={`${item.propertyId}-${item.title}`}
-                  className="h-40 sm:h-52 rounded-2xl border border-dashed border-[#C59B27]/50 bg-[#FCF7F1] p-3 sm:p-5 flex flex-col justify-between shadow-2xs"
+            {/* Top Badges */}
+            <div className="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span
+                  className={`px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold text-white shadow-md ${
+                    isTarapith ? 'bg-[#7A121D]' : 'bg-[#15803D]'
+                  }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold text-white ${
-                          isTarapith ? 'bg-[#7A121D]' : 'bg-[#1B3B2B]'
-                        }`}
-                      >
-                        {item.location}
-                      </span>
-                      <span className="text-[10px] font-semibold text-[#B45309]">
-                        {item.categoryLabel}
-                      </span>
-                    </div>
-                    <div className="w-9 h-9 rounded-xl bg-[#F2E6D8] text-[#7A121D] flex items-center justify-center mb-2">
-                      <Camera className="w-4 h-4" />
-                    </div>
-                    <h3 className="font-serif-display text-sm font-bold text-[#291D18]">
-                      {item.title}
-                    </h3>
-                    <p className="text-[11px] text-[#5C4B45] mt-1 leading-relaxed">
-                      {item.subtitle}
-                    </p>
-                  </div>
+                  {currentItem.location}
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-white/90 text-[#291D18] text-[10px] sm:text-xs font-bold shadow-md">
+                  {currentItem.categoryLabel}
+                </span>
+              </div>
 
-                  <button
-                    type="button"
-                    onClick={() => requestLivePhotoOnWhatsApp(item)}
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-[11px] font-bold transition-colors cursor-pointer"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    Request Live Photo
-                  </button>
-                </div>
-              );
-            }
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label="Expand full screen photo"
+                className="p-2 rounded-full bg-black/55 hover:bg-black/80 text-white border border-white/25 transition-colors cursor-pointer"
+              >
+                <Maximize2 className="w-4 h-4" />
+              </button>
+            </div>
 
+            {/* Prev / Next Arrows */}
+            <button
+              type="button"
+              onClick={prevSlide}
+              aria-label="Previous space"
+              className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-[#291D18] flex items-center justify-center shadow-lg transition-transform hover:scale-105 cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next space"
+              className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-[#291D18] flex items-center justify-center shadow-lg transition-transform hover:scale-105 cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+
+            {/* Bottom Caption + Book CTA */}
+            <div className="absolute bottom-3 inset-x-3 sm:bottom-5 sm:inset-x-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+              <div className="min-w-0">
+                <p className="text-[10px] sm:text-xs font-bold text-[#FDE68A]">
+                  Photo {safeIndex + 1} of {visibleItems.length}
+                </p>
+                <h3 className="font-serif-display text-base sm:text-2xl font-bold text-white leading-snug">
+                  {currentItem.title}
+                </h3>
+              </div>
+
+              {onBookFromGallery && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onBookFromGallery(currentItem.propertyId, currentItem.roomName)
+                  }
+                  className={`btn-sheen self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-white text-xs sm:text-sm font-bold shadow-lg cursor-pointer whitespace-nowrap ${
+                    isTarapith
+                      ? 'bg-gradient-to-r from-[#7A121D] to-[#B45309]'
+                      : 'bg-gradient-to-r from-[#1B3B2B] to-[#15803D]'
+                  }`}
+                >
+                  <span>Book {currentItem.location}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Clean Horizontal Swipe Thumbnail Strip (Zero Mobile Grid Clutter) */}
+        <div className="mt-3.5 flex items-center gap-2.5 overflow-x-auto pb-2">
+          {visibleItems.map((item, idx) => {
+            const active = idx === safeIndex;
+            const itemTarapith = item.propertyId === 'tarapith';
             return (
-              <div
+              <button
                 key={`${item.propertyId}-${item.title}`}
-                onClick={() => openPhotoInLightbox(item)}
-                className="group relative h-36 sm:h-52 rounded-2xl overflow-hidden border border-[#DFCBB9] shadow-xs bg-stone-200 cursor-pointer"
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                className={`relative shrink-0 w-20 h-14 sm:w-28 sm:h-20 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                  active
+                    ? itemTarapith
+                      ? 'border-[#7A121D] ring-2 ring-[#7A121D]/30 scale-[1.03] shadow-md'
+                      : 'border-[#15803D] ring-2 ring-[#15803D]/30 scale-[1.03] shadow-md'
+                    : 'border-white/80 opacity-70 hover:opacity-100'
+                }`}
               >
                 <img
                   src={item.src}
                   alt={item.title}
-                  className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${
+                  className={`w-full h-full object-cover ${
                     item.objectPos || 'object-center'
                   }`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-
-                <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5">
-                  <span
-                    className={`px-2 py-0.5 rounded-full text-[9px] font-bold text-white shadow-xs ${
-                      isTarapith ? 'bg-[#7A121D]' : 'bg-[#1B3B2B]'
-                    }`}
-                  >
-                    {item.location}
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-white/95 text-[#291D18] shadow-xs">
-                    {item.categoryLabel}
-                  </span>
-                </div>
-
-                <span className="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-white/90 text-[#7A121D] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
-                  <Maximize2 className="w-3.5 h-3.5" />
+                <span
+                  className={`absolute bottom-1 left-1 px-1.5 py-0.2 rounded text-[8px] font-bold text-white ${
+                    itemTarapith ? 'bg-[#7A121D]/90' : 'bg-[#15803D]/90'
+                  }`}
+                >
+                  {item.location}
                 </span>
-
-                <div className="absolute bottom-2.5 left-3 right-11 text-white">
-                  <h3 className="font-serif-display text-xs sm:text-sm font-bold leading-snug line-clamp-2">
-                    {item.title}
-                  </h3>
-                </div>
-              </div>
+              </button>
             );
           })}
         </div>
       </div>
 
-      {/* Lightbox Modal */}
-      {activeLightboxItem && (
+      {/* Fullscreen Lightbox Modal */}
+      {lightboxOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs"
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
+          aria-label="Photo lightbox"
         >
-          <div className="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl relative">
-            <button
-              type="button"
-              onClick={() => setLightboxIdx(null)}
-              aria-label="Close photo preview"
-              className="absolute right-3 top-3 z-10 p-2 rounded-full bg-black/60 text-white hover:bg-black cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(false)}
+            aria-label="Close photo view"
+            className="absolute top-4 right-4 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer"
+          >
+            <X className="w-6 h-6" />
+          </button>
 
-            <div className="relative h-72 sm:h-96 bg-black">
+          <button
+            type="button"
+            onClick={prevSlide}
+            aria-label="Previous photo"
+            className="absolute left-3 sm:left-6 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+
+          <div className="max-w-4xl w-full flex flex-col items-center">
+            <div className="w-full max-h-[72vh] rounded-2xl overflow-hidden bg-black flex items-center justify-center">
               <img
-                src={activeLightboxItem.src}
-                alt={activeLightboxItem.title}
-                className="w-full h-full object-contain"
+                src={currentItem.src}
+                alt={currentItem.title}
+                className="max-h-[72vh] w-auto max-w-full object-contain"
               />
-              <button
-                type="button"
-                onClick={prevPhoto}
-                aria-label="Previous photo"
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-[#291D18] flex items-center justify-center shadow-md hover:bg-white cursor-pointer"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                type="button"
-                onClick={nextPhoto}
-                aria-label="Next photo"
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-[#291D18] flex items-center justify-center shadow-md hover:bg-white cursor-pointer"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
             </div>
 
-            <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="mt-4 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#7A121D]">
-                  {activeLightboxItem.location} &bull; {activeLightboxItem.categoryLabel}
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#7A121D] text-[10px] font-bold mb-1">
+                  {currentItem.location} &bull; {currentItem.categoryLabel}
                 </span>
-                <h3 className="font-serif-display text-lg sm:text-xl font-bold text-[#291D18]">
-                  {activeLightboxItem.title}
-                </h3>
+                <p className="font-serif-display text-lg sm:text-xl font-bold">
+                  {currentItem.title}
+                </p>
               </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  const pId = activeLightboxItem.propertyId;
-                  const rName = activeLightboxItem.roomName;
-                  setLightboxIdx(null);
-                  onBookFromGallery(pId, rName);
-                }}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#7A121D] hover:bg-[#5E0B14] text-white text-xs sm:text-sm font-bold cursor-pointer"
-              >
-                <span>Book {activeLightboxItem.roomName}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              {onBookFromGallery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLightboxOpen(false);
+                    onBookFromGallery(currentItem.propertyId, currentItem.roomName);
+                  }}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer shrink-0"
+                >
+                  <span>Book {currentItem.location}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              )}
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={nextSlide}
+            aria-label="Next photo"
+            className="absolute right-3 sm:right-6 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
         </div>
       )}
     </section>
