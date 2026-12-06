@@ -118,8 +118,8 @@ export default function App() {
 
       <Footer onChatWhatsAppClick={() => scrollToSection('booking-bar')} />
 
-      {/* Unified Official WhatsApp Floating Button & Dual-Property Chooser (Mobile + Desktop) */}
-      <FloatingWhatsApp />
+      {/* Unified Official WhatsApp Floating Button & Booking Toggle */}
+      <FloatingWhatsApp onBookDirectClick={() => scrollToSection('booking-bar')} />
     </div>
   );
 }

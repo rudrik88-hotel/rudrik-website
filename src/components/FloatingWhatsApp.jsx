@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X, MapPin, ArrowUpRight } from 'lucide-react';
+import { X, MapPin, ArrowUpRight, CalendarCheck } from 'lucide-react';
 import { PROPERTIES } from '../data/properties';
 
 function WhatsAppSvg({ className = 'w-6 h-6' }) {
@@ -15,7 +15,7 @@ function WhatsAppSvg({ className = 'w-6 h-6' }) {
   );
 }
 
-export default function FloatingWhatsApp() {
+export default function FloatingWhatsApp({ onBookDirectClick }) {
   const [open, setOpen] = useState(false);
 
   const tarapithWa = `https://wa.me/${PROPERTIES.tarapith.phoneRaw}?text=${encodeURIComponent(
@@ -28,7 +28,7 @@ export default function FloatingWhatsApp() {
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2.5">
       {open && (
-        <div className="bg-[#FCF7F1] border border-[#DFCBB9] rounded-2xl shadow-2xl p-3 w-72 sm:w-80 animate-in fade-in slide-in-from-bottom-2">
+        <div className="bg-[#FCF7F1] border border-[#DFCBB9] rounded-2xl shadow-2xl p-3 w-72 sm:w-80">
           <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#DFCBB9]">
             <div className="flex items-center gap-2">
               <span className="w-7 h-7 rounded-full bg-[#25D366] text-white flex items-center justify-center">
@@ -36,7 +36,7 @@ export default function FloatingWhatsApp() {
               </span>
               <div>
                 <p className="text-xs font-bold text-[#291D18] leading-none">
-                  Chat on WhatsApp
+                  Direct WhatsApp &amp; Booking
                 </p>
                 <p className="text-[10px] text-[#5C4B45] mt-0.5">
                   Choose a property desk
@@ -97,20 +97,51 @@ export default function FloatingWhatsApp() {
               </div>
               <ArrowUpRight className="w-4 h-4 text-[#1B3B2B] shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
+
+            {onBookDirectClick && (
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  onBookDirectClick();
+                }}
+                className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl bg-[#291D18] hover:bg-[#3D080E] text-[#FDE68A] text-xs font-bold transition-colors cursor-pointer"
+              >
+                <CalendarCheck className="w-4 h-4" />
+                <span>Open Booking Form</span>
+              </button>
+            )}
           </div>
         </div>
       )}
 
-      {/* Sleek Official WhatsApp Floating Button */}
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        aria-label="Chat with Rudrik Stays on WhatsApp"
-        className="inline-flex items-center gap-2 px-4 py-3 sm:px-5 sm:py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm shadow-[0_8px_24px_rgba(37,211,102,0.4)] hover:scale-105 transition-all cursor-pointer"
-      >
-        <WhatsAppSvg className="w-5 h-5 sm:w-5 sm:h-5 shrink-0" />
-        <span>WhatsApp Us</span>
-      </button>
+      {/* Dual-Pill Floating Dock: Book Stay + Official WhatsApp */}
+      <div className="flex items-center gap-2">
+        {onBookDirectClick && (
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              onBookDirectClick();
+            }}
+            aria-label="Jump to Booking Form"
+            className="inline-flex items-center gap-1.5 px-3.5 py-3 sm:px-4 sm:py-3.5 rounded-full bg-[#7A121D] hover:bg-[#5E0B14] text-white font-bold text-xs sm:text-sm shadow-[0_8px_24px_rgba(122,18,29,0.35)] border border-[#FDE68A]/30 hover:scale-105 transition-all cursor-pointer"
+          >
+            <CalendarCheck className="w-4 h-4 text-[#FDE68A] shrink-0" />
+            <span>Book Now</span>
+          </button>
+        )}
+
+        <button
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-label="Chat with Rudrik Stays on WhatsApp"
+          className="inline-flex items-center gap-2 px-4 py-3 sm:px-5 sm:py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm shadow-[0_8px_24px_rgba(37,211,102,0.4)] hover:scale-105 transition-all cursor-pointer"
+        >
+          <WhatsAppSvg className="w-5 h-5 shrink-0" />
+          <span>WhatsApp</span>
+        </button>
+      </div>
     </div>
   );
 }
