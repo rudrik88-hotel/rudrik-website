@@ -39,17 +39,17 @@ const PROCESS_STEPS = [
 ];
 
 const FOOD_ICONS = [
-  { icon: BookOpen, label: 'Live Menu' },
-  { icon: UtensilsCrossed, label: 'Hot Meals' },
-  { icon: Coffee, label: 'Tea & Snacks' },
-  { icon: CreditCard, label: 'Pay at Checkout' },
+  { icon: BookOpen, label: 'Live Menu', chipBg: 'from-[#FDE047] to-[#F59E0B] text-[#451A03]' },
+  { icon: UtensilsCrossed, label: 'Hot Meals', chipBg: 'from-[#FDA4AF] to-[#FB7185] text-[#4C0519]' },
+  { icon: Coffee, label: 'Tea & Snacks', chipBg: 'from-[#FED7AA] to-[#FB923C] text-[#431407]' },
+  { icon: CreditCard, label: 'Pay at Checkout', chipBg: 'from-[#A7F3D0] to-[#34D399] text-[#064E3B]' },
 ];
 
 const HOUSEKEEPING_ICONS = [
-  { icon: Sparkles, label: 'Room Cleaning' },
-  { icon: BedDouble, label: 'Towels & Linen' },
-  { icon: Droplets, label: 'Water & Kettle' },
-  { icon: Wrench, label: 'AC / Geyser Help' },
+  { icon: Sparkles, label: 'Room Cleaning', chipBg: 'from-[#A7F3D0] to-[#34D399] text-[#064E3B]' },
+  { icon: BedDouble, label: 'Towels & Linen', chipBg: 'from-[#BAE6FD] to-[#38BDF8] text-[#0C4A6E]' },
+  { icon: Droplets, label: 'Water & Kettle', chipBg: 'from-[#DDD6FE] to-[#A78BFA] text-[#2E1065]' },
+  { icon: Wrench, label: 'AC / Geyser Help', chipBg: 'from-[#FDE68A] to-[#FBBF24] text-[#451A03]' },
 ];
 
 export default function AmenitiesDining() {
@@ -146,28 +146,41 @@ export default function AmenitiesDining() {
                 </div>
               </div>
 
-              {/* Compact Visual Feature Grids (Icons + Short Labels) */}
+              {/* Compact Visual Feature Grids (Rich Multi-Color Jewel Cards) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {/* QR Food Ordering */}
-                <div className="rounded-3xl bg-gradient-to-br from-[#B45309] via-[#C2410C] to-[#7A121D] p-4 border-2 border-[#FDE68A]/70 shadow-xl">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <h3 className="font-serif-display text-base sm:text-lg font-bold text-white">
-                      QR Food Ordering
-                    </h3>
-                    <span className="px-2 py-0.5 rounded-full bg-[#FDE68A] text-[#7A121D] text-[9px] font-extrabold uppercase">
+                <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#F97316] via-[#E11D48] to-[#7A121D] p-4 sm:p-5 border-2 border-[#FDE68A] shadow-[0_18px_40px_-10px_rgba(249,115,22,0.55)] hover:-translate-y-1 transition-all duration-300">
+                  <div
+                    className="pointer-events-none -top-10 -right-10 absolute w-28 h-28 rounded-full bg-[#FDE047]/25 blur-2xl"
+                    aria-hidden="true"
+                  />
+                  <div className="relative z-10 flex items-center justify-between gap-2 mb-3.5">
+                    <div className="flex items-center gap-2">
+                      <span className="w-8 h-8 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-[#FDE68A] shadow-sm">
+                        <UtensilsCrossed className="w-4 h-4" />
+                      </span>
+                      <h3 className="font-serif-display text-base sm:text-lg font-bold text-white">
+                        QR Food Ordering
+                      </h3>
+                    </div>
+                    <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#FDE047] to-[#F59E0B] text-[#451A03] text-[9px] font-extrabold uppercase shadow-sm">
                       Dining
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="relative z-10 grid grid-cols-2 gap-2.5">
                     {FOOD_ICONS.map((item) => {
                       const Icon = item.icon;
                       return (
                         <div
                           key={item.label}
-                          className="rounded-xl bg-white/15 backdrop-blur-xs border border-white/15 p-2.5 flex flex-col items-center text-center gap-1.5 hover:bg-white/25 transition-colors"
+                          className="rounded-2xl bg-black/20 hover:bg-black/30 backdrop-blur-md border border-white/20 p-2.5 flex flex-col items-center text-center gap-1.5 transition-all hover:scale-[1.03]"
                         >
-                          <Icon className="w-4 h-4 text-[#FDE68A]" />
+                          <span
+                            className={`w-8 h-8 rounded-xl bg-gradient-to-br ${item.chipBg} flex items-center justify-center shadow-md`}
+                          >
+                            <Icon className="w-4 h-4" />
+                          </span>
                           <span className="text-[11px] font-bold text-white leading-tight">
                             {item.label}
                           </span>
@@ -178,25 +191,38 @@ export default function AmenitiesDining() {
                 </div>
 
                 {/* QR Housekeeping */}
-                <div className="rounded-3xl bg-gradient-to-br from-[#0F766E] via-[#15803D] to-[#1B3B2B] p-4 border-2 border-[#86EFAC]/70 shadow-xl">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <h3 className="font-serif-display text-base sm:text-lg font-bold text-white">
-                      QR Housekeeping
-                    </h3>
-                    <span className="px-2 py-0.5 rounded-full bg-[#BBF7D0] text-[#14532D] text-[9px] font-extrabold uppercase">
+                <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#06B6D4] via-[#059669] to-[#1E3A8A] p-4 sm:p-5 border-2 border-[#A7F3D0] shadow-[0_18px_40px_-10px_rgba(16,185,129,0.55)] hover:-translate-y-1 transition-all duration-300">
+                  <div
+                    className="pointer-events-none -top-10 -right-10 absolute w-28 h-28 rounded-full bg-[#A7F3D0]/25 blur-2xl"
+                    aria-hidden="true"
+                  />
+                  <div className="relative z-10 flex items-center justify-between gap-2 mb-3.5">
+                    <div className="flex items-center gap-2">
+                      <span className="w-8 h-8 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-[#A7F3D0] shadow-sm">
+                        <Sparkles className="w-4 h-4" />
+                      </span>
+                      <h3 className="font-serif-display text-base sm:text-lg font-bold text-white">
+                        QR Housekeeping
+                      </h3>
+                    </div>
+                    <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#A7F3D0] to-[#34D399] text-[#064E3B] text-[9px] font-extrabold uppercase shadow-sm">
                       Room Care
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="relative z-10 grid grid-cols-2 gap-2.5">
                     {HOUSEKEEPING_ICONS.map((item) => {
                       const Icon = item.icon;
                       return (
                         <div
                           key={item.label}
-                          className="rounded-xl bg-white/15 backdrop-blur-xs border border-white/15 p-2.5 flex flex-col items-center text-center gap-1.5 hover:bg-white/25 transition-colors"
+                          className="rounded-2xl bg-black/20 hover:bg-black/30 backdrop-blur-md border border-white/20 p-2.5 flex flex-col items-center text-center gap-1.5 transition-all hover:scale-[1.03]"
                         >
-                          <Icon className="w-4 h-4 text-[#86EFAC]" />
+                          <span
+                            className={`w-8 h-8 rounded-xl bg-gradient-to-br ${item.chipBg} flex items-center justify-center shadow-md`}
+                          >
+                            <Icon className="w-4 h-4" />
+                          </span>
                           <span className="text-[11px] font-bold text-white leading-tight">
                             {item.label}
                           </span>
