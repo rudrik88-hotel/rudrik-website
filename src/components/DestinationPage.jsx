@@ -212,9 +212,13 @@ export default function DestinationPage({
           <p className="text-xs sm:text-sm text-[#5C4B45] mt-1">
             Compare room details, inspect amenities, and book directly on WhatsApp
           </p>
-          {!isTarapith && (
+          {!isTarapith ? (
             <div className="mt-3 p-3 rounded-xl bg-[#ECFDF5] border border-[#15803D]/25 text-xs text-[#1B3B2B] font-medium">
-              <strong>Purulia Camp Info:</strong> 3 Cottages (2 rooms each, 500 sq. ft./room) &bull; 12-Room Building (4 rooms/floor) &bull; Check-in: 10:00 AM &bull; Check-out: 9:00 AM &bull; <strong>Complimentary Breakfast</strong>
+              <strong>Purulia Camp Info:</strong> 3 Cottages (2 rooms each, 500 sq. ft./room) &bull; 12-Room Building (4 rooms/floor) &bull; Check-in: {PROPERTIES.purulia.checkInTime} &bull; Check-out: {PROPERTIES.purulia.checkOutTime} &bull; <strong>Complimentary Breakfast</strong>
+            </div>
+          ) : (
+            <div className="mt-3 p-3 rounded-xl bg-[#FFF6F5] border border-[#7A121D]/20 text-xs text-[#7A121D] font-medium">
+              <strong>Hotel Rudrik Info:</strong> 9 Room Categories (Standard, Deluxe, Super Deluxe &amp; Suite) &bull; Check-in: {PROPERTIES.tarapith.checkInTime} &bull; Check-out: {PROPERTIES.tarapith.checkOutTime} &bull; Lift &amp; On-Site Dine-In
             </div>
           )}
         </div>

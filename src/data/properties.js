@@ -19,7 +19,9 @@ export const PROPERTIES = {
     image: '/images/tarapith-hotel.jpg',
     heroBullets: ['Near Maa Tara Temple', 'Lift & Room Service', 'Family Suites'],
     distanceHighlight: '~550 m walk to Tarapith Temple • ~210 m to Mundamali Tala',
-    amenitySummary: 'Lift/elevator access, AC rooms, room service, on-site dine-in area',
+    amenitySummary: 'Lift/elevator access, AC rooms, room service, on-site dine-in area • Check-in 12 PM / Check-out 11 AM',
+    checkInTime: '12:00 PM',
+    checkOutTime: '11:00 AM',
     rooms: [
       {
         id: 'tarapith-2-bed-standard',

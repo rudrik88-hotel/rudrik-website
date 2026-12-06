@@ -385,9 +385,13 @@ export default function BookingBar({
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#7A121D]" />
                   Direct Desk: <strong className="text-[#291D18]">{currentProperty.phoneDisplay}</strong>
                 </span>
-                {selectedPropertyId === 'purulia' && (
+                {selectedPropertyId === 'purulia' ? (
                   <span className="inline-flex items-center gap-1 font-semibold text-[#1B3B2B]">
-                    Check-in 10 AM / Out 9 AM &bull; Complimentary Breakfast
+                    Check-in {PROPERTIES.purulia.checkInTime} / Out {PROPERTIES.purulia.checkOutTime} &bull; Complimentary Breakfast
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#7A121D]">
+                    Check-in {PROPERTIES.tarapith.checkInTime} / Out {PROPERTIES.tarapith.checkOutTime}
                   </span>
                 )}
               </div>

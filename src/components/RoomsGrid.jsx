@@ -101,23 +101,38 @@ export default function RoomsGrid({ onCheckAvailability }) {
           </div>
         </div>
 
-        {/* Tarapith Tier Sub-Filter */}
+        {/* Tarapith Check-in / Check-out & Tier Sub-Filter */}
         {activeFilter === 'tarapith' && (
-          <div className="flex flex-wrap items-center gap-2 mb-5">
-            {TARAPITH_TIERS.map((tier) => (
-              <button
-                key={tier}
-                type="button"
-                onClick={() => setTierFilter(tier)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                  tierFilter === tier
-                    ? 'bg-[#291D18] text-white border-[#291D18]'
-                    : 'bg-[#FCF7F1] text-[#5C4B45] border-[#DFCBB9] hover:text-[#291D18]'
-                }`}
-              >
-                {tier}
-              </button>
-            ))}
+          <div className="space-y-3 mb-5">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-[#5E0B14] to-[#7A121D] text-white flex flex-wrap items-center justify-between gap-3 shadow-sm">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#FDE68A]">
+                  <Clock className="w-4 h-4" />
+                  Check-in: <strong>{PROPERTIES.tarapith.checkInTime}</strong> &bull; Check-out:{' '}
+                  <strong>{PROPERTIES.tarapith.checkOutTime}</strong>
+                </span>
+              </div>
+              <span className="text-xs text-white/85">
+                9 Room Categories &bull; Lift Access &bull; ~550 m to Maa Tara Temple
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {TARAPITH_TIERS.map((tier) => (
+                <button
+                  key={tier}
+                  type="button"
+                  onClick={() => setTierFilter(tier)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                    tierFilter === tier
+                      ? 'bg-[#291D18] text-white border-[#291D18]'
+                      : 'bg-[#FCF7F1] text-[#5C4B45] border-[#DFCBB9] hover:text-[#291D18]'
+                  }`}
+                >
+                  {tier}
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
@@ -313,10 +328,17 @@ export default function RoomsGrid({ onCheckAvailability }) {
                 </div>
               </div>
 
-              {detailRoom.propertyId === 'purulia' && (
+              {detailRoom.propertyId === 'purulia' ? (
                 <div className="p-3.5 rounded-xl bg-[#ECFDF5] border border-[#15803D]/25 text-xs text-[#1B3B2B] font-medium">
-                  <strong>Check-in:</strong> 10:00 AM &bull; <strong>Check-out:</strong> 9:00 AM &bull;{' '}
+                  <strong>Check-in:</strong> {PROPERTIES.purulia.checkInTime} &bull;{' '}
+                  <strong>Check-out:</strong> {PROPERTIES.purulia.checkOutTime} &bull;{' '}
                   <strong>Breakfast:</strong> Complimentary
+                </div>
+              ) : (
+                <div className="p-3.5 rounded-xl bg-[#FFF6F5] border border-[#7A121D]/20 text-xs text-[#7A121D] font-medium">
+                  <strong>Check-in:</strong> {PROPERTIES.tarapith.checkInTime} &bull;{' '}
+                  <strong>Check-out:</strong> {PROPERTIES.tarapith.checkOutTime} &bull;{' '}
+                  <strong>Access:</strong> Lift &amp; Room Service
                 </div>
               )}
 
