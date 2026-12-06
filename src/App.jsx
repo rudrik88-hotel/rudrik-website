@@ -16,7 +16,6 @@ import FaqSection from './components/FaqSection';
 import DestinationPage from './components/DestinationPage';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
-import MobileStickyBar from './components/MobileStickyBar';
 import { PROPERTIES } from './data/properties';
 
 export default function App() {
@@ -119,11 +118,8 @@ export default function App() {
 
       <Footer onChatWhatsAppClick={() => scrollToSection('booking-bar')} />
 
-      {/* Dual Floating WhatsApp Widget for Both Tarapith & Purulia */}
+      {/* Unified Official WhatsApp Floating Button & Dual-Property Chooser (Mobile + Desktop) */}
       <FloatingWhatsApp />
-
-      {/* Mobile Sticky Bottom Bar with Direct WhatsApp for Tarapith & Purulia + Book Form */}
-      <MobileStickyBar onBookDirectClick={() => scrollToSection('booking-bar')} />
     </div>
   );
 }

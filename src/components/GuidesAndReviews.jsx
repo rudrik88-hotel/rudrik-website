@@ -238,10 +238,13 @@ export default function GuidesAndReviews() {
               </div>
             </div>
 
-            {/* Right Review Highlights Grid */}
+            {/* Right Review Highlights Grid (symmetrical with zero empty holes) */}
             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {visibleReviews.map((review) => {
+              {visibleReviews.map((review, rIdx) => {
                 const isTarapith = review.propertyId === 'tarapith';
+                const shouldSpanTwo =
+                  (visibleReviews.length === 1) ||
+                  (visibleReviews.length === 3 && rIdx === 0);
                 const cardTheme = isTarapith
                   ? 'bg-gradient-to-br from-[#FFF6F5] via-[#FCF7F1] to-[#F7EAE0] border-[#7A121D]/20'
                   : 'bg-gradient-to-br from-[#F2FBF5] via-[#FCF7F1] to-[#E6F4EC] border-[#1B3B2B]/20';
@@ -252,7 +255,9 @@ export default function GuidesAndReviews() {
                 return (
                   <article
                     key={review.id}
-                    className={`rounded-2xl border p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4 ${cardTheme}`}
+                    className={`rounded-2xl border p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4 ${cardTheme} ${
+                      shouldSpanTwo ? 'sm:col-span-2' : ''
+                    }`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">

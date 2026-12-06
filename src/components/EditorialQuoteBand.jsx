@@ -2,8 +2,23 @@ import Reveal from './Reveal';
 
 export default function EditorialQuoteBand() {
   return (
-    <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-[#42070D] via-[#6E0F18] to-[#1B3B2B] text-white relative overflow-hidden">
-      {/* Subtle Decorative Filigree Border */}
+    <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#3D080E] text-white relative overflow-hidden">
+      {/* Scenic Background Image with Deep Burgundy-Forest Overlay */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src="/images/real-ajodhya-hills.jpg"
+          alt="Bengal hills backdrop"
+          className="w-full h-full object-cover opacity-20"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(105deg, rgba(66,7,13,0.92) 0%, rgba(110,15,24,0.86) 50%, rgba(27,59,43,0.90) 100%)',
+          }}
+        />
+      </div>
+
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <Reveal variant="scale">
           <div className="flex items-center justify-center gap-3 mb-4">
