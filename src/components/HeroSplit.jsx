@@ -133,9 +133,9 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
       </svg>
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-7 items-center">
           {/* LEFT COLUMN: Headline, Interactive Dual-Property Switcher & Trust Strip */}
-          <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
+          <div className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left">
             {/* Live Direct Booking Pill */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-[#7A121D] to-[#B45309] text-white shadow-md text-[10px] sm:text-xs font-bold mb-2.5 sm:mb-3">
               <span className="relative flex h-2 w-2">
@@ -241,131 +241,163 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
           </div>
 
           {/* RIGHT COLUMN: Animated Spotlight Property Stage */}
-          <div className="lg:col-span-6 w-full">
+          <div className="lg:col-span-7 w-full">
             <div
               key={activeProperty.id}
-              className={`animate-hero-fade relative rounded-3xl bg-white/95 backdrop-blur-md border-2 shadow-2xl overflow-hidden ${
+              className={`animate-hero-fade relative rounded-3xl bg-white/95 backdrop-blur-md border-2 shadow-2xl overflow-hidden flex flex-row items-stretch ${
                 isTarapith ? 'border-[#7A121D]/25' : 'border-[#15803D]/25'
               }`}
             >
-              {/* Spotlight Image Stage */}
+              {/* Spotlight Image Stage — Portrait-friendly so full hotel building is visible */}
               <div
                 onClick={() => onOpenDestination && onOpenDestination(activeProperty.id)}
-                className="relative h-[185px] sm:h-[255px] lg:h-[295px] w-full overflow-hidden cursor-pointer bg-[#EFE9E1]"
+                className={`relative w-[132px] sm:w-[225px] lg:w-[245px] min-h-[215px] sm:min-h-[305px] lg:min-h-[325px] shrink-0 overflow-hidden cursor-pointer ${
+                  isTarapith ? 'bg-[#EFE9E1]' : 'bg-stone-900'
+                }`}
               >
+                {/* Soft blurred backdrop so portrait/landscape fills edge-to-edge cleanly */}
+                <img
+                  src={activeProperty.image}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-45"
+                />
                 <img
                   src={activeProperty.image}
                   alt={activeProperty.fullName}
-                  className={`w-full h-full object-cover animate-slow-zoom ${
-                    isTarapith ? 'object-[50%_58%]' : 'object-center'
+                  className={`relative z-10 w-full h-full animate-slow-zoom ${
+                    isTarapith
+                      ? 'object-contain p-1'
+                      : 'object-cover object-center'
                   }`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/55 via-transparent to-black/15 pointer-events-none" />
 
-                {/* Floating Graphic Badge 1 (Top Left) */}
+                {/* Floating Graphic Badge (Top Left Location) */}
                 <div
-                  className={`animate-float-slow absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold text-white shadow-lg ${
+                  className={`animate-float-slow absolute top-2 left-2 sm:top-3 sm:left-3 z-30 inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[11px] font-bold text-white shadow-lg ${
                     isTarapith ? 'bg-[#7A121D]/95' : 'bg-[#15803D]/95'
                   }`}
                 >
                   {isTarapith ? (
-                    <Building2 className="w-3.5 h-3.5 text-[#FDE68A]" />
+                    <Building2 className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#FDE68A]" />
                   ) : (
-                    <Trees className="w-3.5 h-3.5 text-[#BBF7D0]" />
+                    <Trees className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#BBF7D0]" />
                   )}
-                  <span>
-                    {isTarapith ? '400m to Maa Tara Temple' : 'Ajodhya Hilltop Eco-Camp'}
-                  </span>
+                  <span>{activeProperty.location}</span>
                 </div>
 
-                {/* Floating Graphic Badge 2 (Top Right Rating) */}
-                <div className="animate-float-reverse absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 text-[#291D18] text-[10px] sm:text-xs font-extrabold shadow-lg">
-                  <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+                {/* Floating Rating Pill (Bottom Left) */}
+                <div className="animate-float-reverse absolute bottom-2 left-2 sm:bottom-3 sm:left-3 z-30 inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-white/95 text-[#291D18] text-[9px] sm:text-xs font-extrabold shadow-lg">
+                  <Star className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
                   <span>{activeProperty.googleRating}/5</span>
-                  <span className="text-[#5C4B45] font-semibold">
+                  <span className="hidden sm:inline text-[#5C4B45] font-semibold">
                     ({activeProperty.googleReviewsCount})
-                  </span>
-                </div>
-
-                {/* Bottom Overlay Title + Highlight Chip */}
-                <div className="absolute bottom-3 inset-x-3 sm:bottom-4 sm:inset-x-4 flex items-end justify-between gap-2 text-white">
-                  <div className="min-w-0">
-                    <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#FDE68A] truncate">
-                      {activeProperty.category}
-                    </p>
-                    <h2 className="font-serif-display text-lg sm:text-2xl font-bold leading-tight truncate drop-shadow-sm">
-                      {activeProperty.fullName}
-                    </h2>
-                  </div>
-                  <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[11px] font-semibold shrink-0">
-                    {isTarapith ? (
-                      <>
-                        <Sparkles className="w-3 h-3 text-[#FDE68A]" />
-                        Lift &amp; Family Suites
-                      </>
-                    ) : (
-                      <>
-                        <Coffee className="w-3 h-3 text-[#BBF7D0]" />
-                        Free Breakfast
-                      </>
-                    )}
                   </span>
                 </div>
               </div>
 
-              {/* Compact Highlight + Action Footer */}
-              <div className="p-3 sm:p-4 bg-gradient-to-r from-[#FFFDFB] to-[#FFF7EE]">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5C4B45] mb-2.5 sm:mb-3">
-                  <span className="inline-flex items-center gap-1 font-medium text-[#291D18]">
-                    <Sparkles className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
-                    {activeProperty.heroBullets[1]}
-                  </span>
-                  <span className="font-semibold text-[#7A121D]">
-                    {activeProperty.heroBullets[2]}
-                  </span>
+              {/* Right Details & Actions */}
+              <div className="flex-1 min-w-0 p-3 sm:p-5 bg-gradient-to-br from-[#FFFDFB] to-[#FFF7EE] flex flex-col justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                    <p
+                      className={`text-[9px] sm:text-[11px] font-extrabold uppercase tracking-wider truncate ${
+                        isTarapith ? 'text-[#7A121D]' : 'text-[#15803D]'
+                      }`}
+                    >
+                      {activeProperty.category}
+                    </p>
+                    <span
+                      className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                        isTarapith
+                          ? 'bg-[#FEF3C7] text-[#B45309]'
+                          : 'bg-[#D1FAE5] text-[#15803D]'
+                      }`}
+                    >
+                      {isTarapith ? (
+                        <>
+                          <Sparkles className="w-3 h-3" />
+                          Lift &amp; AC Suites
+                        </>
+                      ) : (
+                        <>
+                          <Coffee className="w-3 h-3" />
+                          Free Breakfast
+                        </>
+                      )}
+                    </span>
+                  </div>
+
+                  <h2 className="font-serif-display text-base sm:text-2xl font-bold text-[#291D18] leading-tight">
+                    {activeProperty.fullName}
+                  </h2>
+
+                  <div className="border-t border-[#E8D9CE] my-2 sm:my-3" />
+
+                  <ul className="space-y-1.5 sm:space-y-2 text-[11px] sm:text-[13px] text-[#291D18]">
+                    {activeProperty.heroBullets.map((bullet, idx) => (
+                      <li key={bullet} className="flex items-center gap-1.5 sm:gap-2">
+                        {idx === 0 ? (
+                          <MapPin className="w-3.5 h-3.5 text-[#7A121D] shrink-0" />
+                        ) : idx === 1 ? (
+                          <Sparkles className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
+                        ) : isTarapith ? (
+                          <Building2 className="w-3.5 h-3.5 text-[#7A121D] shrink-0" />
+                        ) : (
+                          <Trees className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
+                        )}
+                        <span className="truncate font-medium">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <div className="flex items-center gap-2">
+                {/* Action Row */}
+                <div className="mt-3 sm:mt-4 space-y-2">
                   <button
                     type="button"
                     onClick={() => onSelectProperty(activeProperty.id)}
-                    className={`btn-sheen flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-full text-white text-xs sm:text-sm font-bold shadow-lg transition-all cursor-pointer whitespace-nowrap ${
+                    className={`btn-sheen w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:px-5 sm:py-3 rounded-full text-white text-xs sm:text-sm font-bold shadow-lg transition-all cursor-pointer whitespace-nowrap ${
                       isTarapith
                         ? 'bg-gradient-to-r from-[#7A121D] to-[#B45309] hover:from-[#5E0B14] hover:to-[#92400E]'
                         : 'bg-gradient-to-r from-[#1B3B2B] to-[#15803D] hover:from-[#132a1e] hover:to-[#166534]'
                     }`}
                   >
                     <span>Book {activeProperty.location} Now</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => onOpenDestination && onOpenDestination(activeProperty.id)}
-                    className="inline-flex items-center justify-center px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full border border-[#DFCBB9] bg-white hover:bg-[#F6ECE2] text-[#291D18] text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    Rooms &amp; Photos
-                  </button>
+                  <div className="flex items-center gap-1.5 sm:gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onOpenDestination && onOpenDestination(activeProperty.id)}
+                      className="flex-1 inline-flex items-center justify-center px-2.5 py-2 sm:px-4 sm:py-2.5 rounded-full border border-[#DFCBB9] bg-white hover:bg-[#F6ECE2] text-[#291D18] text-[11px] sm:text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <span className="sm:hidden">Rooms &amp; Photos</span>
+                      <span className="hidden sm:inline">View Rooms &amp; Photos</span>
+                    </button>
 
-                  <a
-                    href={activeProperty.telHref}
-                    title={`Call ${activeProperty.phoneDisplay}`}
-                    className="inline-flex items-center justify-center p-2.5 sm:p-3 rounded-full border border-[#DFCBB9] bg-white hover:bg-[#F6ECE2] text-[#7A121D] transition-colors shrink-0"
-                    aria-label={`Call ${activeProperty.fullName}`}
-                  >
-                    <Phone className="w-4 h-4" />
-                  </a>
+                    <a
+                      href={activeProperty.telHref}
+                      title={`Call ${activeProperty.phoneDisplay}`}
+                      className="inline-flex items-center justify-center p-2 sm:p-2.5 rounded-full border border-[#DFCBB9] bg-white hover:bg-[#F6ECE2] text-[#7A121D] transition-colors shrink-0"
+                      aria-label={`Call ${activeProperty.fullName}`}
+                    >
+                      <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    </a>
 
-                  <a
-                    href={activeProperty.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="View on Google Maps"
-                    className="hidden sm:inline-flex items-center justify-center p-3 rounded-full border border-[#DFCBB9] bg-white hover:bg-[#F6ECE2] text-[#7A121D] transition-colors shrink-0"
-                    aria-label={`Open ${activeProperty.fullName} on Google Maps`}
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
+                    <a
+                      href={activeProperty.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="View on Google Maps"
+                      className="hidden sm:inline-flex items-center justify-center p-2.5 rounded-full border border-[#DFCBB9] bg-white hover:bg-[#F6ECE2] text-[#7A121D] transition-colors shrink-0"
+                      aria-label={`Open ${activeProperty.fullName} on Google Maps`}
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
