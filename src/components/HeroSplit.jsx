@@ -19,13 +19,19 @@ function HeroPropertyCard({ property, onSelectProperty, onOpenDestination }) {
       {/* Left Thumbnail with Top-Center Pill */}
       <div
         onClick={() => onOpenDestination && onOpenDestination(property.id)}
-        className="relative w-full sm:w-48 lg:w-52 h-44 sm:h-auto sm:aspect-auto rounded-xl overflow-hidden shrink-0 bg-stone-200 cursor-pointer"
+        className={`relative w-full sm:w-48 lg:w-52 rounded-xl overflow-hidden shrink-0 cursor-pointer ${
+          isTarapith
+            ? 'h-72 sm:h-auto bg-[#EFE9E1]'
+            : 'h-44 sm:h-auto bg-stone-200'
+        }`}
       >
         <img
           src={property.image}
           alt={property.fullName}
-          className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${
-            isTarapith ? 'object-[50%_62%]' : 'object-center'
+          className={`w-full h-full transition-transform duration-500 ${
+            isTarapith
+              ? 'object-contain sm:object-cover sm:object-[50%_65%]'
+              : 'object-cover object-center group-hover:scale-105'
           }`}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
