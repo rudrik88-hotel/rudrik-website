@@ -140,7 +140,7 @@ export default function BookingBar({
   return (
     <section
       id="booking-bar"
-      className="relative z-20 mt-4 lg:-mt-16 px-4 sm:px-6 lg:px-8 scroll-mt-20"
+      className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-[#EAD9C8]/55 border-y border-[#DFCBB9] scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto">
         <form

@@ -136,7 +136,7 @@ function HeroPropertyCard({ property, onSelectProperty, onOpenDestination }) {
 
 export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
   return (
-    <section id="properties" className="relative pt-6 pb-8 sm:pt-12 sm:pb-12 lg:pb-24 overflow-hidden">
+    <section id="properties" className="relative pt-6 pb-8 sm:pt-12 sm:pb-14 overflow-hidden">
       {/* True 50/50 Split Scenic Background: Tarapith Maa Tara Temple + Purulia Ajodhya Hills */}
       <div className="absolute inset-0 z-0 flex flex-col sm:flex-row">
         <div className="relative w-full sm:w-1/2 h-1/2 sm:h-full overflow-hidden">

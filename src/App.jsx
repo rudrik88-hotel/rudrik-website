@@ -1,23 +1,21 @@
 import { useState } from 'react';
-import { MessageCircle } from 'lucide-react';
 import ScrollProgress from './components/ScrollProgress';
 import AnnouncementBanner from './components/AnnouncementBanner';
 import Header from './components/Header';
 import HeroSplit from './components/HeroSplit';
-import BookingBar from './components/BookingBar';
 import StatsStrip from './components/StatsStrip';
-import EditorialQuoteBand from './components/EditorialQuoteBand';
-import AboutAndStandard from './components/AboutAndStandard';
-import ExperienceJourney from './components/ExperienceJourney';
-import OrnamentalDivider from './components/OrnamentalDivider';
 import RoomsGrid from './components/RoomsGrid';
-import AmenitiesDining from './components/AmenitiesDining';
 import MomentsGallery from './components/MomentsGallery';
+import ExperienceJourney from './components/ExperienceJourney';
+import BookingBar from './components/BookingBar';
+import AboutAndStandard from './components/AboutAndStandard';
+import AmenitiesDining from './components/AmenitiesDining';
 import GuidesAndReviews from './components/GuidesAndReviews';
 import LocationsSection from './components/LocationsSection';
 import FaqSection from './components/FaqSection';
 import DestinationPage from './components/DestinationPage';
 import Footer from './components/Footer';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
 import MobileStickyBar from './components/MobileStickyBar';
 import { PROPERTIES } from './data/properties';
 
@@ -66,7 +64,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F2E6D8] text-[#291D18] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#F2E6D8] text-[#291D18] overflow-x-clip">
       <ScrollProgress />
       <AnnouncementBanner />
       <Header
@@ -79,26 +77,31 @@ export default function App() {
       <main className="flex-1">
         {activePage === 'home' ? (
           <>
+            {/* 1. Welcome Hero & Both Destinations */}
             <HeroSplit
               onSelectProperty={handleSelectProperty}
               onOpenDestination={handleNavigatePage}
             />
+            <StatsStrip />
+
+            {/* 2. Explore Rooms, Spaces & Experiences First */}
+            <RoomsGrid onCheckAvailability={handleCheckAvailability} />
+            <MomentsGallery onBookFromGallery={handleCheckAvailability} />
+            <div id="experiences" className="scroll-mt-20">
+              <ExperienceJourney onOpenDestination={handleNavigatePage} />
+            </div>
+
+            {/* 3. Direct WhatsApp Booking Form */}
             <BookingBar
               selectedPropertyId={selectedPropertyId}
               setSelectedPropertyId={setSelectedPropertyId}
               selectedRoomName={selectedRoomName}
               setSelectedRoomName={setSelectedRoomName}
             />
-            <StatsStrip />
-            <EditorialQuoteBand />
-            <AboutAndStandard onKnowMoreClick={() => scrollToSection('experiences')} />
-            <OrnamentalDivider className="my-1" />
-            <div id="experiences" className="scroll-mt-20">
-              <ExperienceJourney onOpenDestination={handleNavigatePage} />
-            </div>
-            <RoomsGrid onCheckAvailability={handleCheckAvailability} />
+
+            {/* 4. Standards, Amenities, Guides, Reviews & Locations */}
+            <AboutAndStandard onKnowMoreClick={() => scrollToSection('rooms')} />
             <AmenitiesDining />
-            <MomentsGallery onBookFromGallery={handleCheckAvailability} />
             <GuidesAndReviews />
             <LocationsSection />
             <FaqSection />
@@ -116,20 +119,11 @@ export default function App() {
 
       <Footer onChatWhatsAppClick={() => scrollToSection('booking-bar')} />
 
-      {/* Desktop Floating WhatsApp Quick-Book Pill */}
-      <button
-        type="button"
-        onClick={() => scrollToSection('booking-bar')}
-        className="hidden md:inline-flex fixed bottom-6 right-6 z-40 items-center gap-2 px-4 py-3 rounded-full bg-[#7A121D] hover:bg-[#5E0B14] text-white text-sm font-bold shadow-2xl border border-white/20 hover:scale-105 transition-all cursor-pointer"
-      >
-        <MessageCircle className="w-4 h-4 text-[#FDE68A]" />
-        <span>Book Direct on WhatsApp</span>
-      </button>
+      {/* Dual Floating WhatsApp Widget for Both Tarapith & Purulia */}
+      <FloatingWhatsApp />
 
-      <MobileStickyBar
-        selectedPropertyId={selectedPropertyId}
-        onBookDirectClick={() => scrollToSection('booking-bar')}
-      />
+      {/* Mobile Sticky Bottom Bar with Direct WhatsApp for Tarapith & Purulia + Book Form */}
+      <MobileStickyBar onBookDirectClick={() => scrollToSection('booking-bar')} />
     </div>
   );
 }
