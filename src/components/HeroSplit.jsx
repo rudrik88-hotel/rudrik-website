@@ -15,7 +15,7 @@ function HeroPropertyCard({ property, onSelectProperty, onOpenDestination }) {
   const isTarapith = property.id === 'tarapith';
 
   return (
-    <article className="group bg-[#FDF9F5]/95 backdrop-blur-md rounded-2xl border border-white/95 shadow-xl p-3 sm:p-4 flex flex-row gap-3 sm:gap-4 items-stretch hover:-translate-y-1 transition-all duration-300">
+    <article className="group bg-[#FDF9F5]/95 backdrop-blur-md rounded-2xl border border-white/95 shadow-xl p-3 sm:p-3.5 flex flex-row gap-3 sm:gap-4 items-stretch hover:-translate-y-1 transition-all duration-300">
       {/* Left Thumbnail: compact portrait/square on mobile, 192-208px on sm+ */}
       <div
         onClick={() => onOpenDestination && onOpenDestination(property.id)}
@@ -58,7 +58,7 @@ function HeroPropertyCard({ property, onSelectProperty, onOpenDestination }) {
             {property.name}
           </h2>
 
-          <div className="border-t border-[#E8D9CE] my-1.5 sm:my-2.5" />
+          <div className="border-t border-[#E8D9CE] my-1.5 sm:my-2" />
 
           {/* Bullet Highlights: 2 compact lines on mobile, 3 on sm+ */}
           <ul className="space-y-1 sm:space-y-1.5 text-[11px] sm:text-[13px] text-[#291D18]">
@@ -85,7 +85,7 @@ function HeroPropertyCard({ property, onSelectProperty, onOpenDestination }) {
         </div>
 
         {/* Action Row */}
-        <div className="mt-2.5 sm:mt-4 flex items-center gap-1.5 sm:gap-2">
+        <div className="mt-2.5 sm:mt-3 flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => onSelectProperty(property.id)}
@@ -136,7 +136,7 @@ function HeroPropertyCard({ property, onSelectProperty, onOpenDestination }) {
 
 export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
   return (
-    <section id="properties" className="relative pt-6 pb-8 sm:pt-12 sm:pb-14 overflow-hidden">
+    <section id="properties" className="relative pt-5 pb-7 sm:pt-7 sm:pb-10 overflow-hidden">
       {/* True 50/50 Split Scenic Background: Tarapith Maa Tara Temple + Purulia Ajodhya Hills */}
       <div className="absolute inset-0 z-0 flex flex-col sm:flex-row">
         <div className="relative w-full sm:w-1/2 h-1/2 sm:h-full overflow-hidden">
@@ -170,13 +170,13 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Trust Pill + Centered Serif Headline */}
-        <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-[#E8D9CE] shadow-sm text-[10px] sm:text-xs font-semibold text-[#291D18] mb-3 sm:mb-4">
+        <div className="text-center max-w-2xl mx-auto mb-4 sm:mb-6">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-[#E8D9CE] shadow-sm text-[10px] sm:text-xs font-semibold text-[#291D18] mb-2 sm:mb-2.5">
             <ShieldCheck className="w-3.5 h-3.5 text-[#7A121D] shrink-0" />
             <span>Zero OTA Fees &bull; Direct Desk &bull; 4.4★ &amp; 4.6★</span>
           </div>
 
-          <h1 className="font-serif-display text-[28px] sm:text-5xl font-bold tracking-tight text-[#291D18] leading-[1.15]">
+          <h1 className="font-serif-display text-[28px] sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#291D18] leading-[1.12]">
             Sacred Comfort
             <br />
             in <span className="text-[#7A121D]">Tarapith.</span>
@@ -185,7 +185,7 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
           </h1>
 
           {/* Decorative Lotus Divider */}
-          <div className="flex items-center justify-center gap-3 my-3.5">
+          <div className="flex items-center justify-center gap-3 my-2">
             <span className="h-px w-14 bg-[#7A121D]/45" />
             <svg
               viewBox="0 0 32 22"
