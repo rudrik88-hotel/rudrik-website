@@ -17,7 +17,7 @@
 html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   scrollbar-width: thin;
   scrollbar-color: #7A121D #EAD9C8;
 }
@@ -43,7 +43,8 @@ html {
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   background-color: #F2E6D8;
   background-image: radial-gradient(rgba(122, 18, 29, 0.04) 1px, transparent 1px);
   background-size: 24px 24px;
