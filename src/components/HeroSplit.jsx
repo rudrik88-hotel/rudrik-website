@@ -50,15 +50,47 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
       id="properties"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative overflow-hidden bg-gradient-to-br from-[#FFF9F2] via-[#FBECE0] to-[#F2E6D8] pt-4 pb-6 sm:pt-7 sm:pb-10 border-b border-[#DFCBB9]/70"
+      className="relative overflow-hidden pt-4 pb-6 sm:pt-7 sm:pb-10 border-b border-[#DFCBB9]/70"
     >
+      {/* True 50/50 Split Scenic Background: Tarapith Maa Tara Temple + Purulia Ajodhya Hills */}
+      <div className="absolute inset-0 z-0 flex flex-col sm:flex-row">
+        <div className="relative w-full sm:w-1/2 h-1/2 sm:h-full overflow-hidden">
+          <img
+            src="/images/tarapith-temple.jpg"
+            alt="Maa Tara Temple in Tarapith, Birbhum"
+            className="w-full h-full object-cover object-center animate-slow-zoom brightness-105 saturate-110"
+          />
+          <div className="hidden sm:block absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#FFF8EE]/75 to-transparent" />
+          <div className="sm:hidden absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FFF8EE]/80 to-transparent" />
+        </div>
+        <div className="relative w-full sm:w-1/2 h-1/2 sm:h-full overflow-hidden">
+          <img
+            src="/images/purulia-camp.jpg?v=3"
+            alt="Ajodhya Hills Nature Camp in Purulia"
+            className="w-full h-full object-cover object-center animate-slow-zoom brightness-105 saturate-110"
+          />
+          <div className="hidden sm:block absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#FFF8EE]/75 to-transparent" />
+          <div className="sm:hidden absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#FFF8EE]/80 to-transparent" />
+        </div>
+
+        {/* Warm Sunrise Radial Veil for Crisp Readability While Keeping Scenic Photos Visible */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(ellipse 80% 70% at 32% 45%, rgba(255,250,242,0.9) 0%, rgba(254,243,225,0.68) 52%, rgba(41,29,24,0.16) 100%)',
+          }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F2E6D8] via-[#F2E6D8]/70 to-transparent pointer-events-none" />
+      </div>
+
       {/* Animated Ambient Gradient Orbs */}
       <div
-        className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-br from-[#FDBA74]/35 via-[#FCA5A5]/25 to-transparent blur-3xl animate-float-slow"
+        className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-br from-[#FDBA74]/30 via-[#FCA5A5]/20 to-transparent blur-3xl animate-float-slow z-0"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tl from-[#86EFAC]/30 via-[#FDE68A]/30 to-transparent blur-3xl animate-float-reverse"
+        className="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tl from-[#86EFAC]/25 via-[#FDE68A]/25 to-transparent blur-3xl animate-float-reverse z-0"
         aria-hidden="true"
       />
 
