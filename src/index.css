@@ -216,6 +216,25 @@ body {
   animation: heroFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-base {
     opacity: 1;
@@ -228,7 +247,8 @@ body {
   .animate-spin-slow,
   .animate-shimmer-text,
   .animate-progress-fill,
-  .animate-hero-fade {
+  .animate-hero-fade,
+  .animate-marquee {
     animation: none;
   }
 }
