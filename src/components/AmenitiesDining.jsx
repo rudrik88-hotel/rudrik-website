@@ -39,17 +39,17 @@ const PROCESS_STEPS = [
 ];
 
 const FOOD_ICONS = [
-  { icon: BookOpen, label: 'Live Menu', chipBg: 'from-[#FDE047] to-[#F59E0B] text-[#451A03]' },
-  { icon: UtensilsCrossed, label: 'Hot Meals', chipBg: 'from-[#FDA4AF] to-[#FB7185] text-[#4C0519]' },
-  { icon: Coffee, label: 'Tea & Snacks', chipBg: 'from-[#FED7AA] to-[#FB923C] text-[#431407]' },
-  { icon: CreditCard, label: 'Pay at Checkout', chipBg: 'from-[#A7F3D0] to-[#34D399] text-[#064E3B]' },
+  { icon: BookOpen, label: 'Live Menu', chipBg: 'from-[#FDE68A] to-[#F59E0B] text-[#451A03]' },
+  { icon: UtensilsCrossed, label: 'Hot Meals', chipBg: 'from-[#FED7AA] to-[#D97706] text-[#431407]' },
+  { icon: Coffee, label: 'Tea & Snacks', chipBg: 'from-[#FECACA] to-[#DC2626] text-[#450A0A]' },
+  { icon: CreditCard, label: 'Pay at Checkout', chipBg: 'from-[#FDE68A] to-[#B45309] text-[#451A03]' },
 ];
 
 const HOUSEKEEPING_ICONS = [
-  { icon: Sparkles, label: 'Room Cleaning', chipBg: 'from-[#A7F3D0] to-[#34D399] text-[#064E3B]' },
-  { icon: BedDouble, label: 'Towels & Linen', chipBg: 'from-[#BAE6FD] to-[#38BDF8] text-[#0C4A6E]' },
-  { icon: Droplets, label: 'Water & Kettle', chipBg: 'from-[#DDD6FE] to-[#A78BFA] text-[#2E1065]' },
-  { icon: Wrench, label: 'AC / Geyser Help', chipBg: 'from-[#FDE68A] to-[#FBBF24] text-[#451A03]' },
+  { icon: Sparkles, label: 'Room Cleaning', chipBg: 'from-[#BBF7D0] to-[#15803D] text-[#052E16]' },
+  { icon: BedDouble, label: 'Towels & Linen', chipBg: 'from-[#FDE68A] to-[#D97706] text-[#451A03]' },
+  { icon: Droplets, label: 'Water & Kettle', chipBg: 'from-[#A7F3D0] to-[#0D9488] text-[#042F2E]' },
+  { icon: Wrench, label: 'AC / Geyser Help', chipBg: 'from-[#FED7AA] to-[#B45309] text-[#431407]' },
 ];
 
 export default function AmenitiesDining() {
@@ -146,24 +146,24 @@ export default function AmenitiesDining() {
                 </div>
               </div>
 
-              {/* Compact Visual Feature Grids (Rich Multi-Color Jewel Cards) */}
+              {/* Compact Visual Feature Grids (Matched to Rudrik Crimson-Gold & Forest-Emerald) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {/* QR Food Ordering */}
-                <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#F97316] via-[#E11D48] to-[#7A121D] p-4 sm:p-5 border-2 border-[#FDE68A] shadow-[0_18px_40px_-10px_rgba(249,115,22,0.55)] hover:-translate-y-1 transition-all duration-300">
+                {/* QR Food Ordering — Signature Tarapith Crimson & Gold */}
+                <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#7A121D] via-[#8F1D27] to-[#B45309] p-4 sm:p-5 border-2 border-[#FDE68A]/75 shadow-[0_18px_40px_-10px_rgba(122,18,29,0.5)] hover:-translate-y-1 transition-all duration-300">
                   <div
-                    className="pointer-events-none -top-10 -right-10 absolute w-28 h-28 rounded-full bg-[#FDE047]/25 blur-2xl"
+                    className="pointer-events-none -top-10 -right-10 absolute w-28 h-28 rounded-full bg-[#FDE68A]/20 blur-2xl"
                     aria-hidden="true"
                   />
                   <div className="relative z-10 flex items-center justify-between gap-2 mb-3.5">
                     <div className="flex items-center gap-2">
-                      <span className="w-8 h-8 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-[#FDE68A] shadow-sm">
+                      <span className="w-8 h-8 rounded-xl bg-white/15 backdrop-blur-md border border-[#FDE68A]/40 flex items-center justify-center text-[#FDE68A] shadow-sm">
                         <UtensilsCrossed className="w-4 h-4" />
                       </span>
                       <h3 className="font-serif-display text-base sm:text-lg font-bold text-white">
                         QR Food Ordering
                       </h3>
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#FDE047] to-[#F59E0B] text-[#451A03] text-[9px] font-extrabold uppercase shadow-sm">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FDE68A] text-[#5E0B14] text-[9px] font-extrabold uppercase shadow-sm">
                       Dining
                     </span>
                   </div>
@@ -174,7 +174,7 @@ export default function AmenitiesDining() {
                       return (
                         <div
                           key={item.label}
-                          className="rounded-2xl bg-black/20 hover:bg-black/30 backdrop-blur-md border border-white/20 p-2.5 flex flex-col items-center text-center gap-1.5 transition-all hover:scale-[1.03]"
+                          className="rounded-2xl bg-black/20 hover:bg-black/30 backdrop-blur-md border border-[#FDE68A]/20 p-2.5 flex flex-col items-center text-center gap-1.5 transition-all hover:scale-[1.03]"
                         >
                           <span
                             className={`w-8 h-8 rounded-xl bg-gradient-to-br ${item.chipBg} flex items-center justify-center shadow-md`}
@@ -190,22 +190,22 @@ export default function AmenitiesDining() {
                   </div>
                 </div>
 
-                {/* QR Housekeeping */}
-                <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#06B6D4] via-[#059669] to-[#1E3A8A] p-4 sm:p-5 border-2 border-[#A7F3D0] shadow-[0_18px_40px_-10px_rgba(16,185,129,0.55)] hover:-translate-y-1 transition-all duration-300">
+                {/* QR Housekeeping — Signature Purulia Forest & Emerald */}
+                <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1B3B2B] via-[#15803D] to-[#0F766E] p-4 sm:p-5 border-2 border-[#86EFAC]/65 shadow-[0_18px_40px_-10px_rgba(21,128,61,0.45)] hover:-translate-y-1 transition-all duration-300">
                   <div
-                    className="pointer-events-none -top-10 -right-10 absolute w-28 h-28 rounded-full bg-[#A7F3D0]/25 blur-2xl"
+                    className="pointer-events-none -top-10 -right-10 absolute w-28 h-28 rounded-full bg-[#86EFAC]/20 blur-2xl"
                     aria-hidden="true"
                   />
                   <div className="relative z-10 flex items-center justify-between gap-2 mb-3.5">
                     <div className="flex items-center gap-2">
-                      <span className="w-8 h-8 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-[#A7F3D0] shadow-sm">
+                      <span className="w-8 h-8 rounded-xl bg-white/15 backdrop-blur-md border border-[#86EFAC]/40 flex items-center justify-center text-[#BBF7D0] shadow-sm">
                         <Sparkles className="w-4 h-4" />
                       </span>
                       <h3 className="font-serif-display text-base sm:text-lg font-bold text-white">
                         QR Housekeeping
                       </h3>
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#A7F3D0] to-[#34D399] text-[#064E3B] text-[9px] font-extrabold uppercase shadow-sm">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#BBF7D0] text-[#14532D] text-[9px] font-extrabold uppercase shadow-sm">
                       Room Care
                     </span>
                   </div>
@@ -216,7 +216,7 @@ export default function AmenitiesDining() {
                       return (
                         <div
                           key={item.label}
-                          className="rounded-2xl bg-black/20 hover:bg-black/30 backdrop-blur-md border border-white/20 p-2.5 flex flex-col items-center text-center gap-1.5 transition-all hover:scale-[1.03]"
+                          className="rounded-2xl bg-black/20 hover:bg-black/30 backdrop-blur-md border border-[#86EFAC]/20 p-2.5 flex flex-col items-center text-center gap-1.5 transition-all hover:scale-[1.03]"
                         >
                           <span
                             className={`w-8 h-8 rounded-xl bg-gradient-to-br ${item.chipBg} flex items-center justify-center shadow-md`}
