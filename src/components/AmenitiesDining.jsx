@@ -1,12 +1,11 @@
+import { useState } from 'react';
 import {
   UtensilsCrossed,
   Building2,
   Wind,
   Trees,
-  Laptop,
   QrCode,
   Sparkles,
-  Car,
   CheckCircle2,
   BellRing,
 } from 'lucide-react';
@@ -14,183 +13,192 @@ import Reveal from './Reveal';
 
 const AMENITIES = [
   {
+    id: 'qr-dining',
     icon: QrCode,
     badgeBg: 'from-[#F59E0B] to-[#D97706]',
-    pillClass: 'bg-[#FEF3C7]/20 text-[#FDE68A] border-[#FDE68A]/30',
-    title: 'In-Room QR Food Ordering',
-    location: 'Tarapith & Purulia',
-    description:
-      'Scan the bedside QR code to browse our menu and order fresh meals, tea, or snacks straight to your room.',
+    cardGlow: 'from-[#FEF3C7]/25 to-[#D97706]/10 border-[#FDE68A]/55',
+    tag: 'Scan & Order From Bed',
+    title: 'QR Food Ordering',
+    shortDesc: 'Scan the bedside QR code to order hot meals, snacks & tea straight to your room.',
+    perks: ['Live Digital Menu', 'Room Delivery', 'Zero Call Waiting'],
+    property: 'Tarapith & Purulia',
   },
   {
+    id: 'housekeeping',
     icon: Sparkles,
     badgeBg: 'from-[#10B981] to-[#15803D]',
-    pillClass: 'bg-[#D1FAE5]/20 text-[#86EFAC] border-[#86EFAC]/30',
+    cardGlow: 'from-[#D1FAE5]/25 to-[#15803D]/10 border-[#86EFAC]/55',
+    tag: 'One-Tap Room Care',
     title: 'Express Housekeeping',
-    location: 'On-Demand Service',
-    description:
-      'Request room cleaning, fresh towels, linen refresh, or extra toiletries anytime via QR or reception.',
+    shortDesc: 'Request room sanitization, fresh towels, or crisp linen refresh anytime.',
+    perks: ['Fresh Towels', 'Pre-Checked Hygiene', '24×7 Desk'],
+    property: 'On-Demand Service',
   },
   {
+    id: 'dining',
     icon: UtensilsCrossed,
     badgeBg: 'from-[#FB7185] to-[#E11D48]',
-    pillClass: 'bg-[#FFE4E6]/20 text-[#FDA4AF] border-[#FDA4AF]/30',
-    title: 'Dine-In & Homestyle Meals',
-    location: 'Tarapith & Purulia',
-    description:
-      'Clean family dining in Tarapith and freshly cooked homestyle Bengali meals & evening bonfire in Purulia.',
+    cardGlow: 'from-[#FFE4E6]/25 to-[#E11D48]/10 border-[#FDA4AF]/55',
+    tag: 'Freshly Cooked',
+    title: 'Homestyle Dining',
+    shortDesc: 'Clean family dining in Tarapith & homestyle Bengali meals with bonfire in Purulia.',
+    perks: ['Pure Veg & Bengali', 'Free Purulia Breakfast', 'Evening Bonfire'],
+    property: 'Both Properties',
   },
   {
+    id: 'elevator',
     icon: Building2,
     badgeBg: 'from-[#A855F7] to-[#7E22CE]',
-    pillClass: 'bg-[#F3E8FF]/20 text-[#E9D5FF] border-[#E9D5FF]/30',
-    title: 'Senior-Friendly Elevator',
-    location: 'Hotel Rudrik, Tarapith',
-    description:
-      'Dedicated glass lift and interconnected Family Suites for effortless comfort for elders and kids.',
+    cardGlow: 'from-[#F3E8FF]/25 to-[#7E22CE]/10 border-[#E9D5FF]/55',
+    tag: 'Elder & Kids Friendly',
+    title: 'Lift & Family Suites',
+    shortDesc: 'Dedicated glass elevator and interconnected suites for effortless family comfort.',
+    perks: ['Glass Elevator', 'Interconnected Rooms', 'Easy Temple Walk'],
+    property: 'Hotel Rudrik, Tarapith',
   },
   {
+    id: 'ac-geyser',
     icon: Wind,
     badgeBg: 'from-[#38BDF8] to-[#0284C7]',
-    pillClass: 'bg-[#E0F2FE]/20 text-[#BAE6FD] border-[#BAE6FD]/30',
-    title: 'AC, Geyser & Power Backup',
-    location: 'Pre-Check-In Verified',
-    description:
-      'Every room is inspected before arrival for AC cooling, 24×7 hot water geysers, and uninterrupted power.',
+    cardGlow: 'from-[#E0F2FE]/25 to-[#0284C7]/10 border-[#BAE6FD]/55',
+    tag: 'Verified Before Arrival',
+    title: 'AC, Geyser & Backup',
+    shortDesc: 'Every room is inspected for strong AC cooling, hot water, and full power backup.',
+    perks: ['24×7 Hot Water', 'Power Backup', 'Free Parking'],
+    property: 'All Room Tiers',
   },
   {
+    id: 'hilltop',
     icon: Trees,
-    badgeBg: 'from-[#22C55E] to-[#15803D]',
-    pillClass: 'bg-[#DCFCE7]/20 text-[#86EFAC] border-[#86EFAC]/30',
-    title: 'Quiet Hilltop Eco-Cottages',
-    location: 'Rudrik Nature Camp, Purulia',
-    description:
-      '500 sq. ft. peaceful cottages amidst Ajodhya Hill greenery with complimentary morning breakfast.',
-  },
-  {
-    icon: Laptop,
-    badgeBg: 'from-[#F97316] to-[#C2410C]',
-    pillClass: 'bg-[#FFEDD5]/20 text-[#FDBA74] border-[#FDBA74]/30',
-    title: 'Wi-Fi & Executive Work Desk',
-    location: 'Hotel Rudrik, Tarapith',
-    description:
-      'Dedicated work desk and high-speed connectivity in Executive Suites for peaceful remote stays.',
-  },
-  {
-    icon: Car,
-    badgeBg: 'from-[#14B8A6] to-[#0F766E]',
-    pillClass: 'bg-[#CCFBF1]/20 text-[#99F6E4] border-[#99F6E4]/30',
-    title: '24×7 Front Desk & Parking',
-    location: 'Both Properties',
-    description:
-      'Round-the-clock temple/sightseeing assistance, attentive bell-desk support, and safe on-site parking.',
+    badgeBg: 'from-[#22C55E] to-[#14B8A6]',
+    cardGlow: 'from-[#CCFBF1]/25 to-[#0F766E]/10 border-[#99F6E4]/55',
+    tag: 'Serene Eco-Retreat',
+    title: 'Hilltop Eco-Cottages',
+    shortDesc: '500 sq. ft. peaceful cottages surrounded by Ajodhya Hill greenery and fresh air.',
+    perks: ['500 sq. ft. Cottages', 'Quiet Nature Zone', 'Work-Friendly Wi-Fi'],
+    property: 'Rudrik Nature Camp',
   },
 ];
 
 export default function AmenitiesDining() {
+  const [activeId, setActiveId] = useState(AMENITIES[0].id);
+  const activeItem = AMENITIES.find((a) => a.id === activeId) || AMENITIES[0];
+  const ActiveIcon = activeItem.icon;
+
   return (
-    <section className="relative overflow-hidden py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#4A0810] via-[#7A121D] to-[#1B3B2B] text-white">
-      {/* Ambient Colorful Orbs */}
+    <section className="relative overflow-hidden py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#4A0810] via-[#7A121D] to-[#1B3B2B] text-white">
+      {/* Subtle Ambient Orbs */}
       <div
-        className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#F59E0B]/15 blur-3xl"
+        className="pointer-events-none absolute -top-20 -left-20 w-64 h-64 rounded-full bg-[#F59E0B]/20 blur-3xl animate-float-slow"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-[#10B981]/15 blur-3xl"
+        className="pointer-events-none absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-[#10B981]/20 blur-3xl animate-float-reverse"
         aria-hidden="true"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto">
+      <div className="relative z-10 max-w-6xl mx-auto">
         <Reveal>
-          <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-[#FDE68A]/35 text-[#FDE68A] text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-2.5">
+          <div className="text-center max-w-xl mx-auto mb-6 sm:mb-8">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#FDE68A]/35 text-[#FDE68A] text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-2">
               <BellRing className="w-3.5 h-3.5" />
-              Smart Hospitality &amp; Comforts
+              Tap Any Comfort to Explore
             </span>
             <h2 className="font-serif-display text-2xl sm:text-4xl font-bold text-white">
-              Amenities, QR Dining &amp; Housekeeping
+              Smart Comforts &amp; QR Dining
             </h2>
-            <p className="text-xs sm:text-sm text-white/80 mt-2">
-              Modern in-room QR convenience paired with warm Bengali hospitality across Tarapith &amp; Purulia
-            </p>
           </div>
         </Reveal>
 
-        {/* Featured Smart Service Highlight Banner */}
-        <Reveal>
-          <div className="mb-6 sm:mb-8 rounded-3xl bg-gradient-to-r from-[#FFFDF9] via-[#FFF8EE] to-[#ECFDF5] text-[#291D18] p-4 sm:p-6 shadow-2xl border-2 border-[#FDE68A]/60 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-            <div className="flex items-start gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#7A121D] to-[#D97706] text-white flex items-center justify-center shadow-md shrink-0">
-                <QrCode className="w-6 h-6" />
-              </div>
-              <div>
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] text-[10px] font-extrabold uppercase tracking-wider mb-1">
-                  Scan &amp; Order From Bed
-                </span>
-                <h3 className="font-serif-display text-base sm:text-lg font-bold text-[#291D18]">
-                  Contactless QR Food Ordering
-                </h3>
-                <p className="text-xs sm:text-sm text-[#5C4B45] mt-1 leading-relaxed">
-                  No waiting on calls — scan your in-room QR code to order breakfast, lunch, evening snacks, or hot tea directly to your room.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3.5 md:border-l md:border-[#DFCBB9] md:pl-6">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1B3B2B] to-[#15803D] text-white flex items-center justify-center shadow-md shrink-0">
-                <CheckCircle2 className="w-6 h-6" />
-              </div>
-              <div>
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D1FAE5] text-[#15803D] text-[10px] font-extrabold uppercase tracking-wider mb-1">
-                  One-Tap Room Care
-                </span>
-                <h3 className="font-serif-display text-base sm:text-lg font-bold text-[#291D18]">
-                  Express Housekeeping &amp; Linen Care
-                </h3>
-                <p className="text-xs sm:text-sm text-[#5C4B45] mt-1 leading-relaxed">
-                  Request room sanitization, fresh towels, extra bedding, or hot-water assistance anytime through our QR service or 24×7 desk.
-                </p>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* 8 Colorful Amenity Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-          {AMENITIES.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <Reveal key={item.title} delay={idx * 55}>
-                <div className="h-full bg-white/10 hover:bg-white/16 backdrop-blur-md rounded-2xl border border-white/15 hover:border-[#FDE68A]/45 p-3.5 sm:p-5 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between gap-3 shadow-lg">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <div
-                        className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br ${item.badgeBg} text-white flex items-center justify-center shadow-md shrink-0`}
-                      >
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <span
-                        className={`hidden sm:inline-block px-2 py-0.5 rounded-full border text-[9px] font-bold uppercase tracking-wider truncate ${item.pillClass}`}
-                      >
-                        {item.location}
-                      </span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
+          {/* Left: 6 Compact Colorful Interactive Tiles */}
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+            {AMENITIES.map((item) => {
+              const Icon = item.icon;
+              const isSelected = item.id === activeId;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveId(item.id)}
+                  onMouseEnter={() => setActiveId(item.id)}
+                  className={`group text-left rounded-2xl p-3 sm:p-4 border transition-all duration-300 cursor-pointer flex flex-col justify-between gap-2.5 ${
+                    isSelected
+                      ? `bg-gradient-to-br ${item.cardGlow} scale-[1.02] shadow-xl`
+                      : 'bg-white/8 hover:bg-white/14 border-white/15 hover:-translate-y-0.5'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div
+                      className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.badgeBg} text-white flex items-center justify-center shadow-md transition-transform duration-300 ${
+                        isSelected ? 'scale-110 rotate-3' : 'group-hover:scale-105'
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" />
                     </div>
-
-                    <h3 className="font-serif-display text-sm sm:text-base font-bold text-white leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-[11px] sm:text-xs text-white/80 leading-relaxed mt-1.5">
-                      {item.description}
-                    </p>
+                    {isSelected && (
+                      <span className="w-2 h-2 rounded-full bg-[#FDE68A] animate-ping" />
+                    )}
                   </div>
 
-                  <span className="sm:hidden inline-block text-[9px] font-bold uppercase tracking-wider text-[#FDE68A]">
-                    {item.location}
+                  <div>
+                    <p className="font-serif-display text-sm sm:text-base font-bold text-white leading-snug">
+                      {item.title}
+                    </p>
+                    <p className="text-[10px] text-[#FDE68A]/90 font-semibold mt-0.5 truncate">
+                      {item.tag}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right: Animated Live Preview Card */}
+          <div className="lg:col-span-5">
+            <div
+              key={activeItem.id}
+              className="animate-hero-fade h-full rounded-3xl bg-gradient-to-br from-[#FFFDFB] to-[#FFF5EB] text-[#291D18] p-5 sm:p-6 shadow-2xl border-2 border-[#FDE68A]/60 flex flex-col justify-between gap-4"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3C7] text-[#B45309] text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">
+                    {activeItem.tag}
+                  </span>
+                  <span className="text-[10px] sm:text-xs font-bold text-[#7A121D]">
+                    {activeItem.property}
                   </span>
                 </div>
-              </Reveal>
-            );
-          })}
+
+                <div className="flex items-center gap-3.5 mb-3">
+                  <div
+                    className={`animate-float-slow w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br ${activeItem.badgeBg} text-white flex items-center justify-center shadow-lg shrink-0`}
+                  >
+                    <ActiveIcon className="w-7 h-7" />
+                  </div>
+                  <h3 className="font-serif-display text-xl sm:text-2xl font-bold text-[#291D18] leading-tight">
+                    {activeItem.title}
+                  </h3>
+                </div>
+
+                <p className="text-xs sm:text-sm text-[#5C4B45] leading-relaxed">
+                  {activeItem.shortDesc}
+                </p>
+              </div>
+
+              <div className="pt-3 border-t border-[#E8D9CE] flex flex-wrap gap-1.5">
+                {activeItem.perks.map((perk) => (
+                  <span
+                    key={perk}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[#DFCBB9] text-[11px] font-bold text-[#291D18] shadow-2xs"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D]" />
+                    {perk}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
