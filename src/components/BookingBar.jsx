@@ -131,9 +131,9 @@ export default function BookingBar({
           onSubmit={handleSubmit}
           className="bg-[#FDF9F5] rounded-2xl lg:rounded-full border border-[#E5D6C7] shadow-2xl p-3 sm:p-2.5 lg:pl-6 flex flex-col lg:flex-row items-stretch lg:items-center gap-3 lg:gap-0"
         >
-          <div className="flex-1 grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-0 lg:divide-x divide-[#E5D6C7]">
+          <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-0 lg:divide-x divide-[#E5D6C7]">
             {/* Select Location */}
-            <div className="col-span-2 lg:col-span-1 lg:pr-4 flex items-center gap-2.5">
+            <div className="sm:col-span-2 lg:col-span-1 lg:pr-4 flex items-center gap-2.5 min-w-0">
               <MapPin className="w-5 h-5 text-[#560B14] shrink-0" />
               <div className="min-w-0 flex-1">
                 <label
@@ -155,7 +155,7 @@ export default function BookingBar({
             </div>
 
             {/* Check In */}
-            <div className="lg:px-4 flex items-center gap-2.5">
+            <div className="lg:px-4 flex items-center gap-2.5 min-w-0">
               <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-[#560B14] shrink-0" />
               <div className="min-w-0 flex-1">
                 <label
@@ -180,7 +180,7 @@ export default function BookingBar({
             </div>
 
             {/* Check Out */}
-            <div className="lg:px-4 flex items-center gap-2.5">
+            <div className="lg:px-4 flex items-center gap-2.5 min-w-0">
               <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-[#560B14] shrink-0" />
               <div className="min-w-0 flex-1">
                 <label
@@ -205,7 +205,7 @@ export default function BookingBar({
             </div>
 
             {/* Guests */}
-            <div className="col-span-2 lg:col-span-1 lg:px-4 flex items-center gap-2.5">
+            <div className="sm:col-span-2 lg:col-span-1 lg:px-4 flex items-center gap-2.5 min-w-0">
               <Users className="w-5 h-5 text-[#560B14] shrink-0" />
               <div className="min-w-0 flex-1">
                 <label
