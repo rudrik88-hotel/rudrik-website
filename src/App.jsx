@@ -78,23 +78,28 @@ export default function App() {
       <main className="flex-1">
         {activePage === 'home' ? (
           <>
-            {/* 1. Welcome Hero & Both Destinations */}
+            {/* 1. Welcome Hero & Running Banner */}
             <HeroSplit
               onSelectProperty={handleSelectProperty}
               onOpenDestination={handleNavigatePage}
             />
             <StatsStrip />
 
-            {/* 2. Explore Rooms, Spaces & Experiences First */}
-            <RoomsGrid onCheckAvailability={handleCheckAvailability} />
-            <OrnamentalDivider className="my-2" />
-            <MomentsGallery onBookFromGallery={handleCheckAvailability} />
-            <OrnamentalDivider className="my-2" />
+            {/* 2. Signature Destination Experiences (Separates Hero from Rooms) */}
             <div id="experiences" className="scroll-mt-20">
               <ExperienceJourney onOpenDestination={handleNavigatePage} />
             </div>
 
-            {/* 3. Direct WhatsApp Booking Form */}
+            {/* 3. Rooms & Cottages */}
+            <RoomsGrid onCheckAvailability={handleCheckAvailability} />
+
+            {/* 4. Smart Amenities, QR Dining & Housekeeping (Separates Rooms from Gallery) */}
+            <AmenitiesDining />
+
+            {/* 5. Property Tour & Spaces */}
+            <MomentsGallery onBookFromGallery={handleCheckAvailability} />
+
+            {/* 6. Direct WhatsApp Booking Form */}
             <Reveal variant="scale">
               <BookingBar
                 selectedPropertyId={selectedPropertyId}
@@ -104,9 +109,8 @@ export default function App() {
               />
             </Reveal>
 
-            {/* 4. Standards, Amenities, Guides, Reviews & Locations */}
+            {/* 7. Standards, Guides, Reviews & Locations */}
             <AboutAndStandard onKnowMoreClick={() => scrollToSection('rooms')} />
-            <AmenitiesDining />
             <GuidesAndReviews />
             <LocationsSection />
             <FaqSection />

@@ -141,7 +141,7 @@ export default function BookingBar({
   return (
     <section
       id="booking-bar"
-      className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 scroll-mt-20 overflow-hidden bg-[#3D080E]"
+      className="relative py-7 sm:py-14 px-3 sm:px-6 lg:px-8 scroll-mt-20 overflow-hidden bg-[#3D080E]"
     >
       {/* Rich Scenic Backdrop behind Reservation Section */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -162,30 +162,30 @@ export default function BookingBar({
 
       <div className="relative z-10 max-w-6xl mx-auto">
         {/* Section Heading */}
-        <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-9 text-white">
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#FDE68A] mb-1.5">
+        <div className="text-center max-w-2xl mx-auto mb-4 sm:mb-8 text-white">
+          <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-[#FDE68A] mb-1">
             Direct Reservation Desk
           </p>
-          <h2 className="font-serif-display text-2xl sm:text-4xl font-bold">
+          <h2 className="font-serif-display text-xl sm:text-4xl font-bold">
             Reserve Your Stay Directly
           </h2>
-          <p className="text-xs sm:text-sm text-white/80 mt-1.5">
+          <p className="hidden sm:block text-sm text-white/80 mt-1.5">
             Zero OTA commission &bull; Instant WhatsApp inquiry to our on-site reception
           </p>
         </div>
 
         {/* Two-Column Colorful Reservation Card */}
-        <div className="bg-[#FCF7F1] rounded-3xl border border-[#E5BD76]/40 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          {/* Left Property Spotlight Panel */}
+        <div className="bg-[#FCF7F1] rounded-2xl sm:rounded-3xl border border-[#E5BD76]/40 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Property Spotlight Panel (Compact strip on mobile, full card on lg+) */}
           <div
-            className={`lg:col-span-4 p-5 sm:p-6 text-white flex flex-col justify-between gap-5 ${
+            className={`lg:col-span-4 p-3.5 sm:p-6 text-white flex flex-row lg:flex-col items-center lg:items-stretch justify-between gap-3 lg:gap-5 ${
               isTarapith
                 ? 'bg-gradient-to-br from-[#7A121D] via-[#5E0B14] to-[#3D080E]'
                 : 'bg-gradient-to-br from-[#1B3B2B] via-[#143022] to-[#0D2117]'
             }`}
           >
-            <div className="space-y-3">
-              <div className="relative h-40 rounded-2xl overflow-hidden border border-white/20 shadow-md bg-black/20">
+            <div className="flex flex-row lg:flex-col items-center lg:items-stretch gap-3 flex-1 min-w-0">
+              <div className="relative w-16 h-16 sm:w-20 sm:h-20 lg:w-full lg:h-40 rounded-xl lg:rounded-2xl overflow-hidden border border-white/20 shadow-md bg-black/20 shrink-0">
                 <img
                   src={currentProperty.image}
                   alt={currentProperty.fullName}
@@ -195,23 +195,26 @@ export default function BookingBar({
                       : 'object-cover object-center'
                   }`}
                 />
-                <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-xs text-[10px] font-bold text-[#FDE68A]">
+                <span className="hidden lg:inline-block absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-xs text-[10px] font-bold text-[#FDE68A]">
                   {currentProperty.category}
                 </span>
               </div>
 
-              <div>
-                <h3 className="font-serif-display text-xl font-bold leading-snug">
+              <div className="min-w-0">
+                <h3 className="font-serif-display text-sm sm:text-lg lg:text-xl font-bold leading-snug truncate">
                   {currentProperty.fullName}
                 </h3>
-                <p className="flex items-start gap-1.5 text-xs text-white/80 mt-1">
+                <p className="hidden lg:flex items-start gap-1.5 text-xs text-white/80 mt-1">
                   <MapPin className="w-3.5 h-3.5 text-[#FDE68A] shrink-0 mt-0.5" />
                   <span>{currentProperty.address}</span>
+                </p>
+                <p className="lg:hidden text-[11px] text-[#FDE68A] font-medium truncate mt-0.5">
+                  In: {currentProperty.checkInTime} &bull; Out: {currentProperty.checkOutTime}
                 </p>
               </div>
             </div>
 
-            <div className="space-y-2 pt-3 border-t border-white/15 text-xs">
+            <div className="hidden lg:block space-y-2 pt-3 border-t border-white/15 text-xs">
               <div className="flex items-center gap-2 text-[#FDE68A] font-semibold">
                 <Clock className="w-3.5 h-3.5 shrink-0" />
                 <span>
@@ -229,7 +232,7 @@ export default function BookingBar({
 
               <div className="flex items-center gap-2 text-white/90">
                 <BadgePercent className="w-3.5 h-3.5 text-[#FDE68A] shrink-0" />
-                <span>0% Commission &bull; Direct Rate Guarantee</span>
+                <span>Direct WhatsApp Desk &bull; Best Rate Guarantee</span>
               </div>
             </div>
           </div>
@@ -237,33 +240,33 @@ export default function BookingBar({
           {/* Right Interactive Form */}
           <form
             onSubmit={handleSubmit}
-            className="lg:col-span-8 p-5 sm:p-7 flex flex-col justify-between gap-5"
+            className="lg:col-span-8 p-3.5 sm:p-7 flex flex-col justify-between gap-3 sm:gap-5"
           >
             {/* Destination Switcher Pills */}
             <div>
               <span className="block text-[11px] font-bold uppercase tracking-wider text-[#5C4B45] mb-2">
                 1. Choose Destination
               </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
                 <button
                   type="button"
                   onClick={() => handlePropertyChange('tarapith')}
-                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between ${
+                  className={`p-2.5 sm:p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-1.5 ${
                     isTarapith
                       ? 'bg-[#FFF5F5] border-[#7A121D] ring-1 ring-[#7A121D] shadow-xs'
                       : 'bg-white border-[#DFCBB9] hover:border-[#7A121D]/40'
                   }`}
                 >
-                  <div>
-                    <p className="font-serif-display text-sm font-bold text-[#291D18]">
-                      Hotel Rudrik (Tarapith)
+                  <div className="min-w-0">
+                    <p className="font-serif-display text-xs sm:text-sm font-bold text-[#291D18] truncate">
+                      Hotel Rudrik
                     </p>
-                    <p className="text-[11px] text-[#7A121D] font-medium">
-                      9 Room Categories &bull; +91 70448 33302
+                    <p className="text-[10px] sm:text-[11px] text-[#7A121D] font-medium truncate">
+                      Tarapith &bull; 9 Rooms
                     </p>
                   </div>
                   <span
-                    className={`w-3.5 h-3.5 rounded-full border-2 ${
+                    className={`w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full border-2 shrink-0 ${
                       isTarapith
                         ? 'bg-[#7A121D] border-[#7A121D]'
                         : 'border-[#DFCBB9]'
@@ -274,22 +277,22 @@ export default function BookingBar({
                 <button
                   type="button"
                   onClick={() => handlePropertyChange('purulia')}
-                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between ${
+                  className={`p-2.5 sm:p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-1.5 ${
                     !isTarapith
                       ? 'bg-[#F0FDF4] border-[#15803D] ring-1 ring-[#15803D] shadow-xs'
                       : 'bg-white border-[#DFCBB9] hover:border-[#15803D]/40'
                   }`}
                 >
-                  <div>
-                    <p className="font-serif-display text-sm font-bold text-[#291D18]">
-                      Rudrik Nature Camp (Purulia)
+                  <div className="min-w-0">
+                    <p className="font-serif-display text-xs sm:text-sm font-bold text-[#291D18] truncate">
+                      Nature Camp
                     </p>
-                    <p className="text-[11px] text-[#15803D] font-medium">
-                      Cottages &amp; Building &bull; +91 79808 78436
+                    <p className="text-[10px] sm:text-[11px] text-[#15803D] font-medium truncate">
+                      Purulia &bull; Cottages
                     </p>
                   </div>
                   <span
-                    className={`w-3.5 h-3.5 rounded-full border-2 ${
+                    className={`w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full border-2 shrink-0 ${
                       !isTarapith
                         ? 'bg-[#15803D] border-[#15803D]'
                         : 'border-[#DFCBB9]'
@@ -343,9 +346,9 @@ export default function BookingBar({
             </div>
 
             {/* Form Inputs */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
               {/* Room / Cottage */}
-              <div className="sm:col-span-2">
+              <div className="col-span-2">
                 <label
                   htmlFor="booking-room"
                   className="flex items-center gap-1.5 text-[11px] font-bold text-[#5C4B45] mb-1.5"
@@ -467,21 +470,23 @@ export default function BookingBar({
             )}
 
             {/* Submit Actions */}
-            <div className="pt-1 flex flex-col sm:flex-row gap-3">
+            <div className="pt-1 flex flex-row gap-2 sm:gap-3">
               <button
                 type="submit"
-                className="btn-sheen flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#15803D] to-[#25D366] hover:from-[#166534] hover:to-[#1EBE5D] text-white text-sm font-bold transition-all shadow-lg cursor-pointer"
+                className="btn-sheen flex-1 min-h-[44px] sm:min-h-[48px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#15803D] to-[#25D366] hover:from-[#166534] hover:to-[#1EBE5D] text-white text-xs sm:text-sm font-bold transition-all shadow-lg cursor-pointer whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4" />
-                <span>Preview &amp; Book on WhatsApp</span>
+                <MessageCircle className="w-4 h-4 shrink-0" />
+                <span className="sm:hidden">Book on WhatsApp</span>
+                <span className="hidden sm:inline">Preview &amp; Book on WhatsApp</span>
               </button>
 
               <a
                 href={currentProperty.telHref}
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#DFCBB9] bg-white hover:bg-[#F2E6D8] text-[#291D18] text-xs sm:text-sm font-bold transition-colors"
+                className="min-h-[44px] sm:min-h-[48px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl border border-[#DFCBB9] bg-white hover:bg-[#F2E6D8] text-[#291D18] text-xs sm:text-sm font-bold transition-colors whitespace-nowrap"
               >
-                <Phone className="w-4 h-4 text-[#7A121D]" />
-                <span>Call {currentProperty.location}</span>
+                <Phone className="w-4 h-4 text-[#7A121D] shrink-0" />
+                <span className="sm:hidden">Call</span>
+                <span className="hidden sm:inline">Call {currentProperty.location}</span>
               </a>
             </div>
           </form>
