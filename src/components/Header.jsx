@@ -96,19 +96,19 @@ export default function Header({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FFFDFB]/95 backdrop-blur-xl shadow-[0_8px_30px_-12px_rgba(41,29,24,0.14)]">
+    <header className="sticky top-0 z-40 bg-gradient-to-r from-[#3D070D] via-[#5E0B14] to-[#291D18] backdrop-blur-xl border-b border-[#FDE68A]/35 shadow-[0_10px_30px_-10px_rgba(41,29,24,0.45)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-4">
         <button
           type="button"
           onClick={() => handleItemClick('page', 'home')}
           className="text-left focus:outline-none cursor-pointer group"
         >
-          <RudrikLogo />
+          <RudrikLogo light />
         </button>
 
-        {/* Sleek Editorial Desktop Navigation */}
+        {/* Luxury Gold-Trimmed Glass Pill Navigation Rail */}
         <nav
-          className="hidden lg:flex items-center gap-1 xl:gap-2"
+          className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-white/10 backdrop-blur-md border border-[#FDE68A]/25 shadow-inner"
           aria-label="Primary Navigation"
         >
           {desktopNavItems.map((item) => {
@@ -121,29 +121,22 @@ export default function Header({
                 key={item.label}
                 type="button"
                 onClick={() => handleItemClick(item.type, item.target)}
-                className={`relative px-3.5 py-2 rounded-xl text-[13px] font-bold tracking-wide transition-all duration-200 inline-flex items-center gap-1.5 cursor-pointer ${
+                className={`px-4 py-1.5 rounded-full text-[13px] font-bold tracking-wide transition-all duration-200 inline-flex items-center gap-1.5 cursor-pointer ${
                   isActive
                     ? isPurulia
-                      ? 'bg-[#ECFDF5] text-[#15803D]'
-                      : 'bg-[#FFF5F5] text-[#7A121D]'
-                    : 'text-[#291D18]/85 hover:text-[#7A121D] hover:bg-[#F7EAE0]/60'
+                      ? 'bg-gradient-to-r from-[#86EFAC] to-[#10B981] text-[#052E16] shadow-md'
+                      : 'bg-gradient-to-r from-[#FDE68A] to-[#F59E0B] text-[#3D070D] shadow-md'
+                    : 'text-white/90 hover:text-[#FDE68A] hover:bg-white/10'
                 }`}
               >
-                {(isTarapith || isPurulia) && (
+                {(isTarapith || isPurulia) && !isActive && (
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      isTarapith ? 'bg-[#7A121D]' : 'bg-[#15803D]'
+                      isTarapith ? 'bg-[#FDE68A]' : 'bg-[#86EFAC]'
                     }`}
                   />
                 )}
                 <span>{item.label}</span>
-                {isActive && (
-                  <span
-                    className={`absolute bottom-1 left-3.5 right-3.5 h-[2px] rounded-full ${
-                      isPurulia ? 'bg-[#15803D]' : 'bg-[#7A121D]'
-                    }`}
-                  />
-                )}
               </button>
             );
           })}
@@ -158,9 +151,9 @@ export default function Header({
                 : PROPERTIES.tarapith.telHref
             }
             aria-label="Call Rudrik Stays Desk"
-            className="hidden xl:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#DFCBB9] bg-[#FCF7F1] hover:bg-[#F2E6D8] text-xs font-bold text-[#291D18] transition-all"
+            className="hidden xl:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#FDE68A]/35 bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-all"
           >
-            <Phone className="w-3.5 h-3.5 text-[#7A121D]" />
+            <Phone className="w-3.5 h-3.5 text-[#FDE68A]" />
             <span>
               {activePage === 'purulia'
                 ? PROPERTIES.purulia.phoneDisplay
@@ -174,9 +167,9 @@ export default function Header({
               setMobileOpen(false);
               onBookDirectClick();
             }}
-            className="btn-sheen hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-[#7A121D] via-[#991B1B] to-[#B45309] hover:from-[#5E0B14] hover:to-[#92400E] text-white text-xs sm:text-sm font-bold transition-all shadow-md hover:shadow-lg cursor-pointer"
+            className="btn-sheen hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#FDE68A] via-[#FBBF24] to-[#F59E0B] hover:from-[#FEF3C7] hover:to-[#D97706] text-[#3D070D] text-xs sm:text-sm font-extrabold transition-all shadow-[0_6px_20px_-4px_rgba(251,191,36,0.45)] hover:shadow-lg cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4 text-[#FDE68A]" />
+            <MessageCircle className="w-4 h-4 text-[#7A121D]" />
             <span>Book Direct</span>
           </button>
 
@@ -185,14 +178,14 @@ export default function Header({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden p-2.5 rounded-xl border border-[#DFCBB9] bg-[#FCF7F1] text-[#7A121D] hover:bg-[#F2E6D8] transition-colors shadow-2xs cursor-pointer"
+            className="lg:hidden p-2.5 rounded-full border border-[#FDE68A]/40 bg-white/10 text-[#FDE68A] hover:bg-white/20 transition-colors shadow-sm cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
-      {/* Delicate Luxury Crimson-Gold-Forest Accent Line */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-[#7A121D] via-[#D97706] to-[#15803D] opacity-75" />
+      {/* Subtle Shimmer Gold Accent Line */}
+      <div className="h-[2px] w-full bg-gradient-to-r from-[#7A121D] via-[#FDE68A] to-[#15803D] opacity-85" />
 
       {/* Redesigned Luxury Boutique Mobile Navigation Drawer */}
       {mobileOpen && (
