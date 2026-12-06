@@ -198,7 +198,7 @@ body {
 
 .animate-progress-fill {
   transform-origin: left;
-  animation: progressFill 5s linear forwards;
+  animation: progressFill 3.5s linear forwards;
 }
 
 @keyframes heroFadeIn {

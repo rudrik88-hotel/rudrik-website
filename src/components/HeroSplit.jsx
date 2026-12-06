@@ -22,34 +22,32 @@ const TRUST_CHIPS = [
   { icon: BadgePercent, text: '0% OTA Fees', color: 'text-[#7A121D]' },
   { icon: MessageCircle, text: 'Instant WhatsApp', color: 'text-[#15803D]' },
   { icon: CheckCircle2, text: 'Direct Best Rate', color: 'text-[#B45309]' },
+  { icon: Star, text: '70+ Verified Reviews', color: 'text-[#D97706]' },
 ];
 
 export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
   const [activeId, setActiveId] = useState('tarapith');
-  const [isPaused, setIsPaused] = useState(false);
+  const [isCardHovered, setIsCardHovered] = useState(false);
 
-  // Auto-cycle between Tarapith & Purulia every 5s unless paused by hover/click
+  // Auto-cycle between Tarapith & Purulia every 3.5s (pauses only while hovering the Spotlight Card)
   useEffect(() => {
-    if (isPaused) return undefined;
+    if (isCardHovered) return undefined;
     const timer = setInterval(() => {
       setActiveId((prev) => (prev === 'tarapith' ? 'purulia' : 'tarapith'));
-    }, 5000);
+    }, 3500);
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, [isCardHovered]);
 
   const activeProperty = PROPERTIES[activeId];
   const isTarapith = activeProperty.id === 'tarapith';
 
   const handleSelectTab = (id) => {
     setActiveId(id);
-    setIsPaused(true);
   };
 
   return (
     <section
       id="properties"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
       className="relative overflow-hidden pt-4 pb-6 sm:pt-7 sm:pb-10 lg:min-h-[calc(100svh-150px)] lg:flex lg:items-center lg:py-10 border-b border-[#DFCBB9]/70"
     >
       {/* True 50/50 Split Scenic Background: Tarapith Maa Tara Temple + Purulia Ajodhya Hills */}
@@ -208,7 +206,7 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
                     </p>
 
                     {/* Animated Auto-Cycle Progress Bar */}
-                    {active && !isPaused && (
+                    {active && !isCardHovered && (
                       <div className="absolute bottom-0 inset-x-0 h-1 bg-[#F2E6D8]">
                         <div
                           key={`prog-${activeId}`}
@@ -241,11 +239,17 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
           </div>
 
           {/* RIGHT COLUMN: Animated Spotlight Property Stage */}
-          <div className="lg:col-span-7 w-full">
+          <div
+            className="lg:col-span-7 w-full"
+            onMouseEnter={() => setIsCardHovered(true)}
+            onMouseLeave={() => setIsCardHovered(false)}
+          >
             <div
               key={activeProperty.id}
-              className={`animate-hero-fade relative rounded-3xl bg-white/95 backdrop-blur-md border-2 shadow-2xl overflow-hidden flex flex-row items-stretch ${
-                isTarapith ? 'border-[#7A121D]/25' : 'border-[#15803D]/25'
+              className={`animate-hero-fade relative rounded-3xl bg-white/95 backdrop-blur-md border-2 overflow-hidden flex flex-row items-stretch ${
+                isTarapith
+                  ? 'border-[#7A121D]/30 shadow-[0_22px_50px_-12px_rgba(122,18,29,0.28)]'
+                  : 'border-[#15803D]/30 shadow-[0_22px_50px_-12px_rgba(21,128,61,0.28)]'
               }`}
             >
               {/* Spotlight Image Stage — Portrait-friendly so full hotel building is visible */}
@@ -399,6 +403,39 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
                     </a>
                   </div>
                 </div>
+              </div>
+            </div>
+
+            {/* Live Showcase Dots & Quick Value Pill */}
+            <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-[#DFCBB9] text-[10px] sm:text-xs font-semibold text-[#291D18] shadow-2xs">
+                <Sparkles className="w-3 h-3 text-[#D97706]" />
+                <span>
+                  {isTarapith
+                    ? 'Tarapith: 9 Room Categories • Lift & AC'
+                    : 'Purulia: 3 Cottages & 12 Rooms • Free Breakfast'}
+                </span>
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded-full border border-[#DFCBB9] shadow-2xs">
+                {PROPERTY_ORDER.map((id) => {
+                  const active = activeId === id;
+                  return (
+                    <button
+                      key={`dot-${id}`}
+                      type="button"
+                      onClick={() => handleSelectTab(id)}
+                      aria-label={`Show ${PROPERTIES[id].fullName}`}
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        active
+                          ? id === 'tarapith'
+                            ? 'w-6 bg-[#7A121D]'
+                            : 'w-6 bg-[#15803D]'
+                          : 'w-2 bg-[#DFCBB9] hover:bg-[#B45309]/60'
+                      }`}
+                    />
+                  );
+                })}
               </div>
             </div>
           </div>
