@@ -3,12 +3,12 @@ import { ArrowRight } from 'lucide-react';
 const EXPERIENCE_CARDS = [
   {
     title: 'Tarapith\nTemple Visit',
-    image: '/images/tarapith-temple.jpg',
+    image: '/images/real-tarapith-temple.jpg?v=3',
     target: 'tarapith',
   },
   {
     title: 'Nature Trails\nin Purulia',
-    image: '/images/purulia-mayur-pahar.jpg',
+    image: '/images/real-ajodhya-hills.jpg?v=3',
     target: 'purulia',
   },
   {
@@ -18,7 +18,7 @@ const EXPERIENCE_CARDS = [
   },
   {
     title: 'Relax &\nRejuvenate',
-    image: '/images/purulia-cottage.jpg',
+    image: '/images/purulia-camp-2.jpg?v=3',
     target: 'purulia',
   },
 ];

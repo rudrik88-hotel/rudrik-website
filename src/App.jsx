@@ -1,23 +1,17 @@
 import { useState } from 'react';
 import ScrollProgress from './components/ScrollProgress';
-import AnnouncementBanner from './components/AnnouncementBanner';
 import Header from './components/Header';
 import HeroSplit from './components/HeroSplit';
-import StatsStrip from './components/StatsStrip';
-import RoomsGrid from './components/RoomsGrid';
-import MomentsGallery from './components/MomentsGallery';
-import ExperienceJourney from './components/ExperienceJourney';
-import OrnamentalDivider from './components/OrnamentalDivider';
 import BookingBar from './components/BookingBar';
-import AboutAndStandard from './components/AboutAndStandard';
-import AmenitiesDining from './components/AmenitiesDining';
+import DestinationsSection from './components/DestinationsSection';
+import WhyChooseBand from './components/WhyChooseBand';
+import DiscoverExperiences from './components/DiscoverExperiences';
+import RoomsGrid from './components/RoomsGrid';
 import GuidesAndReviews from './components/GuidesAndReviews';
 import LocationsSection from './components/LocationsSection';
-import FaqSection from './components/FaqSection';
 import DestinationPage from './components/DestinationPage';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
-import Reveal from './components/Reveal';
 import { PROPERTIES } from './data/properties';
 
 export default function App() {
@@ -52,12 +46,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSelectProperty = (propertyId) => {
-    setSelectedPropertyId(propertyId);
-    setSelectedRoomName(PROPERTIES[propertyId].rooms[0].name);
-    scrollToSection('booking-bar');
-  };
-
   const handleCheckAvailability = (propertyId, roomName) => {
     setSelectedPropertyId(propertyId);
     setSelectedRoomName(roomName);
@@ -65,9 +53,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F2E6D8] text-[#291D18] overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#F9F2EA] text-[#2B1618] overflow-x-clip">
       <ScrollProgress />
-      <AnnouncementBanner />
       <Header
         activePage={activePage}
         onNavigatePage={handleNavigatePage}
@@ -78,38 +65,35 @@ export default function App() {
       <main className="flex-1">
         {activePage === 'home' ? (
           <>
-            {/* 1. Welcome Hero & Both Destinations */}
-            <HeroSplit
-              onSelectProperty={handleSelectProperty}
-              onOpenDestination={handleNavigatePage}
+            {/* 1. Integrated Deep Burgundy Hero + Overlapping Pill Booking Bar */}
+            <HeroSplit />
+            <BookingBar
+              selectedPropertyId={selectedPropertyId}
+              setSelectedPropertyId={setSelectedPropertyId}
+              selectedRoomName={selectedRoomName}
+              setSelectedRoomName={setSelectedRoomName}
             />
-            <StatsStrip />
 
-            {/* 2. Explore Rooms, Spaces & Experiences First */}
+            {/* 2. Two Beautiful Getaways */}
+            <DestinationsSection onOpenDestination={handleNavigatePage} />
+
+            {/* 3. Curved-Wave Deep Burgundy Band */}
+            <WhyChooseBand />
+
+            {/* 4. Discover the Best of Bengal */}
+            <DiscoverExperiences
+              onOpenDestination={handleNavigatePage}
+              onExploreClick={() => scrollToSection('rooms')}
+            />
+
+            {/* 5. Complete Tabbed Rooms & Cottages */}
             <RoomsGrid onCheckAvailability={handleCheckAvailability} />
-            <OrnamentalDivider className="my-2" />
-            <MomentsGallery onBookFromGallery={handleCheckAvailability} />
-            <OrnamentalDivider className="my-2" />
-            <div id="experiences" className="scroll-mt-20">
-              <ExperienceJourney onOpenDestination={handleNavigatePage} />
-            </div>
 
-            {/* 3. Direct WhatsApp Booking Form */}
-            <Reveal variant="scale">
-              <BookingBar
-                selectedPropertyId={selectedPropertyId}
-                setSelectedPropertyId={setSelectedPropertyId}
-                selectedRoomName={selectedRoomName}
-                setSelectedRoomName={setSelectedRoomName}
-              />
-            </Reveal>
-
-            {/* 4. Standards, Amenities, Guides, Reviews & Locations */}
-            <AboutAndStandard onKnowMoreClick={() => scrollToSection('rooms')} />
-            <AmenitiesDining />
+            {/* 6. What Our Guests Say */}
             <GuidesAndReviews />
+
+            {/* 7. Locations & Google Maps */}
             <LocationsSection />
-            <FaqSection />
           </>
         ) : (
           <DestinationPage
@@ -122,9 +106,12 @@ export default function App() {
         )}
       </main>
 
-      <Footer onChatWhatsAppClick={() => scrollToSection('booking-bar')} />
+      <Footer
+        onChatWhatsAppClick={() => scrollToSection('booking-bar')}
+        onNavigatePage={handleNavigatePage}
+        onNavigateSection={scrollToSection}
+      />
 
-      {/* Unified Official WhatsApp Floating Button & Booking Toggle */}
       <FloatingWhatsApp onBookDirectClick={() => scrollToSection('booking-bar')} />
     </div>
   );
