@@ -52,7 +52,7 @@ export default function HeroSplit() {
           </div>
 
           {/* Editorial Serif Headline */}
-          <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[56px] font-bold text-white leading-[1.1] tracking-tight">
+          <h1 className="font-serif-display text-[30px] sm:text-5xl lg:text-[56px] font-bold text-white leading-[1.12] tracking-tight">
             Sacred Comfort
             <br />
             in <span className="text-[#E5BD76]">Tarapith &amp; Purulia</span>
