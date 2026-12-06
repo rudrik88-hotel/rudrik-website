@@ -50,7 +50,7 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
       id="properties"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative overflow-hidden pt-4 pb-6 sm:pt-7 sm:pb-10 border-b border-[#DFCBB9]/70"
+      className="relative overflow-hidden pt-4 pb-6 sm:pt-7 sm:pb-10 lg:min-h-[calc(100svh-150px)] lg:flex lg:items-center lg:py-10 border-b border-[#DFCBB9]/70"
     >
       {/* True 50/50 Split Scenic Background: Tarapith Maa Tara Temple + Purulia Ajodhya Hills */}
       <div className="absolute inset-0 z-0 flex flex-col sm:flex-row">
@@ -251,7 +251,7 @@ export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
               {/* Spotlight Image Stage — Portrait-friendly so full hotel building is visible */}
               <div
                 onClick={() => onOpenDestination && onOpenDestination(activeProperty.id)}
-                className={`relative w-[132px] sm:w-[225px] lg:w-[245px] min-h-[215px] sm:min-h-[305px] lg:min-h-[325px] shrink-0 overflow-hidden cursor-pointer ${
+                className={`relative w-[132px] sm:w-[225px] lg:w-[260px] min-h-[215px] sm:min-h-[305px] lg:min-h-[365px] shrink-0 overflow-hidden cursor-pointer ${
                   isTarapith ? 'bg-[#EFE9E1]' : 'bg-stone-900'
                 }`}
               >
