@@ -18,6 +18,7 @@ import {
   Eye,
 } from 'lucide-react';
 import { PROPERTIES, LOCAL_GUIDES, GUEST_REVIEWS } from '../data/properties';
+import { formatINR, getEffectivePriceForDate, getTodayIso } from '../lib/supabase';
 import BookingBar from './BookingBar';
 
 const DESTINATION_PHOTOS = {
@@ -50,6 +51,7 @@ export default function DestinationPage({
   onBackHome,
   selectedRoomName,
   setSelectedRoomName,
+  liveData = {},
 }) {
   const property = PROPERTIES[propertyId] || PROPERTIES.tarapith;
   const guide = LOCAL_GUIDES[propertyId] || LOCAL_GUIDES.tarapith;
@@ -224,67 +226,89 @@ export default function DestinationPage({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {property.rooms.map((room) => (
-            <article
-              key={room.id}
-              className={`bg-[#FCF7F1] rounded-2xl border border-[#DFCBB9] border-t-4 overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col ${
-                isTarapith ? 'border-t-[#7A121D]' : 'border-t-[#15803D]'
-              }`}
-            >
-              <div
-                onClick={() => setDetailRoom(room)}
-                className="relative h-44 bg-stone-200 overflow-hidden cursor-pointer group"
+          {property.rooms.map((room) => {
+            const dbCat = liveData.categoriesById?.[room.id];
+            const rules = liveData.rulesByRoom?.[room.id] || [];
+            const uploadedImgs = liveData.imagesByRoom?.[room.id] || [];
+            const cardImg = uploadedImgs[0]?.src || room.image;
+            const priceInfo = getEffectivePriceForDate(
+              room.id,
+              dbCat?.base_price,
+              rules,
+              getTodayIso()
+            );
+
+            return (
+              <article
+                key={room.id}
+                className={`bg-[#FCF7F1] rounded-2xl border border-[#DFCBB9] border-t-4 overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col ${
+                  isTarapith ? 'border-t-[#7A121D]' : 'border-t-[#15803D]'
+                }`}
               >
-                <img
-                  src={room.image}
-                  alt={room.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/95 text-[#291D18] shadow-xs">
-                  {room.badge}
-                </span>
-                <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/70 text-white text-[10px] font-medium">
-                  <Eye className="w-3 h-3" />
-                  View Details
-                </span>
-              </div>
-
-              <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                <div>
-                  <h3 className="font-serif-display text-xl font-bold text-[#291D18]">
-                    {room.name}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#5C4B45] mt-1.5 leading-relaxed">
-                    {room.description}
-                  </p>
-                  <ul className="mt-3 space-y-1.5">
-                    {room.highlights.map((h) => (
-                      <li
-                        key={h}
-                        className="flex items-center gap-2 text-xs font-medium text-[#291D18]"
-                      >
-                        <Check className="w-3.5 h-3.5 text-[#15803D]" />
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-3 border-t border-[#E8D9CE]/80 flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-[#B45309]">
-                    {room.rateLabel}
+                <div
+                  onClick={() => setDetailRoom(room)}
+                  className="relative h-44 bg-stone-200 overflow-hidden cursor-pointer group"
+                >
+                  <img
+                    src={cardImg}
+                    alt={room.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/95 text-[#291D18] shadow-xs">
+                    {room.badge}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => scrollToDestinationBooking(room.name)}
-                    className="px-4 py-2 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold transition-colors cursor-pointer"
-                  >
-                    Book Now
-                  </button>
+                  <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/70 text-white text-[10px] font-medium">
+                    <Eye className="w-3 h-3" />
+                    View Details
+                  </span>
                 </div>
-              </div>
-            </article>
-          ))}
+
+                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div>
+                    <h3 className="font-serif-display text-xl font-bold text-[#291D18]">
+                      {room.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#5C4B45] mt-1.5 leading-relaxed">
+                      {room.description}
+                    </p>
+                    <ul className="mt-3 space-y-1.5">
+                      {room.highlights.map((h) => (
+                        <li
+                          key={h}
+                          className="flex items-center gap-2 text-xs font-medium text-[#291D18]"
+                        >
+                          <Check className="w-3.5 h-3.5 text-[#15803D]" />
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-3 border-t border-[#E8D9CE]/80 flex items-center justify-between gap-2">
+                    <div>
+                      <span className="text-sm font-extrabold text-[#7A121D]">
+                        {priceInfo.price > 0
+                          ? `${formatINR(priceInfo.price)} / night`
+                          : room.rateLabel}
+                      </span>
+                      {priceInfo.isCustomDateRate && (
+                        <p className="text-[10px] font-semibold text-[#15803D]">
+                          {priceInfo.label}
+                        </p>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => scrollToDestinationBooking(room.name)}
+                      className="px-4 py-2 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      Book Now
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -525,9 +549,26 @@ export default function DestinationPage({
               className="w-full h-48 object-cover"
             />
             <div className="p-5 space-y-3">
-              <h3 className="font-serif-display text-xl font-bold text-[#291D18]">
-                {detailRoom.name}
-              </h3>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-serif-display text-xl font-bold text-[#291D18]">
+                  {detailRoom.name}
+                </h3>
+                {(() => {
+                  const dbCat = liveData.categoriesById?.[detailRoom.id];
+                  const rules = liveData.rulesByRoom?.[detailRoom.id] || [];
+                  const info = getEffectivePriceForDate(
+                    detailRoom.id,
+                    dbCat?.base_price,
+                    rules,
+                    getTodayIso()
+                  );
+                  return info.price > 0 ? (
+                    <span className="px-3 py-1 rounded-full bg-[#FFF5F5] border border-[#7A121D]/25 text-xs font-extrabold text-[#7A121D] shrink-0">
+                      {formatINR(info.price)} / night
+                    </span>
+                  ) : null;
+                })()}
+              </div>
               <p className="text-sm text-[#5C4B45]">{detailRoom.description}</p>
               <div className="flex flex-wrap gap-1.5">
                 {detailRoom.highlights.map((h) => (

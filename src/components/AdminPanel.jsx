@@ -190,6 +190,21 @@ export default function AdminPanel({
     }
   };
 
+  const handleResetCategory = async () => {
+    setStatusMsg('');
+    setErrorMsg('');
+    const { error: ruleErr } = await supabase
+      .from('room_price_rules')
+      .delete()
+      .eq('room_id', currentRoom.id);
+    if (ruleErr) {
+      setErrorMsg(ruleErr.message);
+      return;
+    }
+    setStatusMsg(`Cleared all custom calendar rules for ${currentRoom.name}.`);
+    onDataUpdated();
+  };
+
   const handleFileUpload = async (e) => {
     const files = Array.from(e.target.files || []);
     if (!files.length) return;
@@ -577,9 +592,18 @@ export default function AdminPanel({
                 {/* Active Date Rules List */}
                 {currentRules.length > 0 && (
                   <div className="bg-white rounded-2xl border border-[#DFCBB9] p-4 shadow-sm space-y-2">
-                    <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#7A121D]">
-                      Active Date Rules ({currentRules.length})
-                    </h4>
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#7A121D]">
+                        Active Date Rules ({currentRules.length})
+                      </h4>
+                      <button
+                        type="button"
+                        onClick={handleResetCategory}
+                        className="text-[11px] font-bold text-red-700 hover:underline cursor-pointer"
+                      >
+                        Reset All Rules
+                      </button>
+                    </div>
                     {currentRules.map((rule) => (
                       <div
                         key={rule.id}

@@ -150,6 +150,7 @@ export default function App() {
             onBackHome={() => handleNavigatePage('home')}
             selectedRoomName={selectedRoomName}
             setSelectedRoomName={setSelectedRoomName}
+            liveData={liveRoomData}
           />
         )}
       </main>
