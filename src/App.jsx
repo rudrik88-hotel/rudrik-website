@@ -36,6 +36,7 @@ export default function App() {
     categoriesById: {},
     rulesByRoom: {},
     imagesByRoom: {},
+    galleryImages: [],
   });
 
   const refreshLiveRoomData = async () => {
@@ -147,7 +148,10 @@ export default function App() {
             <AmenitiesDining />
 
             {/* 5. Property Tour & Spaces */}
-            <MomentsGallery onBookFromGallery={handleCheckAvailability} />
+            <MomentsGallery
+              onBookFromGallery={handleCheckAvailability}
+              liveGalleryImages={liveRoomData.galleryImages}
+            />
 
             {/* 6. Direct WhatsApp Booking Form */}
             <Reveal variant="scale">

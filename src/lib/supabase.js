@@ -54,10 +54,15 @@ export function getEffectivePriceForDate(
 
 export async function fetchLiveRoomData() {
   if (!supabase) {
-    return { categoriesById: {}, rulesByRoom: {}, imagesByRoom: {} };
+    return {
+      categoriesById: {},
+      rulesByRoom: {},
+      imagesByRoom: {},
+      galleryImages: [],
+    };
   }
 
-  const [catRes, ruleRes, imgRes] = await Promise.all([
+  const [catRes, ruleRes, imgRes, galRes] = await Promise.all([
     supabase.from('room_categories').select('*'),
     supabase
       .from('room_price_rules')
@@ -67,6 +72,10 @@ export async function fetchLiveRoomData() {
       .from('room_images')
       .select('*')
       .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: true }),
+    supabase
+      .from('gallery_images')
+      .select('*')
       .order('created_at', { ascending: true }),
   ]);
 
@@ -91,5 +100,18 @@ export async function fetchLiveRoomData() {
     });
   });
 
-  return { categoriesById, rulesByRoom, imagesByRoom };
+  const galleryImages = (galRes.data || []).map((row) => ({
+    id: row.id,
+    src: row.image_url,
+    title: row.title || 'Property Photo',
+    location: row.property_id === 'purulia' ? 'Purulia' : 'Tarapith',
+    propertyId: row.property_id,
+    categoryLabel: row.category_label || 'Property Tour',
+    roomName:
+      row.property_id === 'purulia'
+        ? 'Decorated Nature Cottage'
+        : 'Deluxe Room',
+  }));
+
+  return { categoriesById, rulesByRoom, imagesByRoom, galleryImages };
 }

@@ -19,11 +19,13 @@ import { getRoomGallery } from '../lib/roomGallery';
 import AdminLogin from './admin/AdminLogin';
 import AdminPricing from './admin/AdminPricing';
 import AdminPhotos from './admin/AdminPhotos';
+import AdminGallery from './admin/AdminGallery';
 import { Badge, Spinner, ToastViewport, cn } from './admin/AdminUI';
 
 const TABS = [
   { id: 'pricing', label: 'Prices & dates', icon: IndianRupee },
   { id: 'photos', label: 'Room photos', icon: Images },
+  { id: 'gallery', label: 'Tour gallery', icon: Camera },
 ];
 
 function friendlyLoginError(message) {
@@ -471,14 +473,22 @@ export default function AdminPanel({ liveData, onDataUpdated, onExitAdmin }) {
         {/* Sticky tabs */}
         <div className="sticky top-0 z-30 -mx-4 mt-4 border-y border-border-warm/60 bg-[#F7F1EA]/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
           <div
-            className="grid grid-cols-2 gap-1 rounded-2xl border border-border-warm/80 bg-white p-1 shadow-sm"
+            className="grid grid-cols-3 gap-1 rounded-2xl border border-border-warm/80 bg-white p-1 shadow-sm"
             role="tablist"
             aria-label="Admin sections"
           >
             {TABS.map((item) => {
               const Icon = item.icon;
               const active = tab === item.id;
-              const count = item.id === 'pricing' ? rules.length : visiblePhotoCount;
+              const propertyGalleryCount = (liveData.galleryImages || []).filter(
+                (g) => g.propertyId === propertyId
+              ).length;
+              const count =
+                item.id === 'pricing'
+                  ? rules.length
+                  : item.id === 'photos'
+                  ? visiblePhotoCount
+                  : propertyGalleryCount;
               return (
                 <button
                   key={item.id}
@@ -540,11 +550,18 @@ export default function AdminPanel({ liveData, onDataUpdated, onExitAdmin }) {
                 notify={notify}
                 onRefresh={handleRefresh}
               />
-            ) : (
+            ) : tab === 'photos' ? (
               <AdminPhotos
                 room={currentRoom}
                 category={category}
                 images={images}
+                notify={notify}
+                onRefresh={handleRefresh}
+              />
+            ) : (
+              <AdminGallery
+                propertyId={propertyId}
+                galleryImages={liveData.galleryImages || []}
                 notify={notify}
                 onRefresh={handleRefresh}
               />

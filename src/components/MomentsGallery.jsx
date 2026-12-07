@@ -105,19 +105,27 @@ const GALLERY_ITEMS = [
 ];
 
 const PROPERTY_FILTERS = [
-  { id: 'all', label: 'All Spaces (11)' },
-  { id: 'tarapith', label: 'Tarapith (6)' },
-  { id: 'purulia', label: 'Purulia (5)' },
+  { id: 'all', label: 'All Spaces' },
+  { id: 'tarapith', label: 'Tarapith' },
+  { id: 'purulia', label: 'Purulia' },
 ];
 
-export default function MomentsGallery({ onBookFromGallery }) {
+export default function MomentsGallery({
+  onBookFromGallery,
+  liveGalleryImages = [],
+}) {
   const [propertyFilter, setPropertyFilter] = useState('all');
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const thumbStripRef = useRef(null);
 
-  const visibleItems = GALLERY_ITEMS.filter(
+  const combinedGallery = [
+    ...(Array.isArray(liveGalleryImages) ? liveGalleryImages : []),
+    ...GALLERY_ITEMS,
+  ];
+
+  const visibleItems = combinedGallery.filter(
     (item) => propertyFilter === 'all' || item.propertyId === propertyFilter
   );
 
