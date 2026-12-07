@@ -34,7 +34,14 @@ export const PROPERTIES = {
         badge: 'Standard',
         description: 'Comfortable air-conditioned 2-bed room for couples and pilgrims, with lift access and room service.',
         highlights: ['2 Beds', 'Air-conditioned', 'Lift access', 'Room service'],
-        image: '/images/tarapith-deluxe.jpg',
+        isPortraitGallery: true,
+        image: '/images/tarapith-2bed-std-2.jpg?v=1',
+        gallery: [
+          { src: '/images/tarapith-2bed-std-2.jpg?v=1', label: 'Double Bed & Interior' },
+          { src: '/images/tarapith-2bed-std-1.jpg?v=1', label: 'AC, TV & Seating' },
+          { src: '/images/tarapith-2bed-std-3.jpg?v=1', label: 'Attached Washroom' },
+          { src: '/images/tarapith-hotel.jpg?v=3', label: 'Hotel Exterior' },
+        ],
         rateLabel: 'Rate on WhatsApp',
       },
       {
@@ -62,6 +69,7 @@ export const PROPERTIES = {
         badge: 'Family Value',
         description: 'Practical 4-bed standard room ideal for families and small pilgrim groups traveling together.',
         highlights: ['4 Beds', 'Air-conditioned', 'Lift access', 'Room service'],
+        isPortraitGallery: true,
         image: '/images/tarapith-4bed-std-1.jpg?v=1',
         gallery: [
           { src: '/images/tarapith-4bed-std-1.jpg?v=1', label: '4 Bed Room & AC' },
