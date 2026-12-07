@@ -120,17 +120,17 @@ export default function MomentsGallery({
   const [isHovered, setIsHovered] = useState(false);
   const thumbStripRef = useRef(null);
 
-  const combinedGallery = [
-    ...(Array.isArray(liveGalleryImages) ? liveGalleryImages : []),
-    ...GALLERY_ITEMS,
-  ];
+  const combinedGallery =
+    Array.isArray(liveGalleryImages) && liveGalleryImages.length > 0
+      ? liveGalleryImages
+      : GALLERY_ITEMS;
 
   const visibleItems = combinedGallery.filter(
     (item) => propertyFilter === 'all' || item.propertyId === propertyFilter
   );
 
-  const safeIndex = Math.min(activeIndex, visibleItems.length - 1);
-  const currentItem = visibleItems[safeIndex] || visibleItems[0];
+  const safeIndex = Math.min(activeIndex, Math.max(0, visibleItems.length - 1));
+  const currentItem = visibleItems[safeIndex] || visibleItems[0] || GALLERY_ITEMS[0];
   const isTarapith = currentItem.propertyId === 'tarapith';
 
   // Auto-advance every 2 seconds (pauses when lightbox is open or hovered)

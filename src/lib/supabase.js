@@ -76,6 +76,7 @@ export async function fetchLiveRoomData() {
     supabase
       .from('gallery_images')
       .select('*')
+      .order('sort_order', { ascending: true })
       .order('created_at', { ascending: true }),
   ]);
 
@@ -107,6 +108,7 @@ export async function fetchLiveRoomData() {
     location: row.property_id === 'purulia' ? 'Purulia' : 'Tarapith',
     propertyId: row.property_id,
     categoryLabel: row.category_label || 'Property Tour',
+    isPortrait: row.image_url?.includes('tarapith-hotel.jpg'),
     roomName:
       row.property_id === 'purulia'
         ? 'Decorated Nature Cottage'
