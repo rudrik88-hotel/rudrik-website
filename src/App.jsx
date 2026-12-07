@@ -47,6 +47,21 @@ export default function App() {
     refreshLiveRoomData();
   }, []);
 
+  useEffect(() => {
+    if (activePage === 'tarapith') {
+      document.title =
+        'Hotel Rudrik Tarapith | Best AC Hotel Near Maa Tara Temple with Lift';
+    } else if (activePage === 'purulia') {
+      document.title =
+        'Rudrik Nature Camp | Purulia Hill Top Cottage & Resort at Ajodhya Hills';
+    } else if (activePage === 'admin') {
+      document.title = 'Admin Portal | Rudrik Stays';
+    } else {
+      document.title =
+        'Tarapith Hotel Near Maa Tara Temple & Purulia Hill Top Resort | Rudrik Stays';
+    }
+  }, [activePage]);
+
   const scrollToSection = (id) => {
     const attemptScroll = () => {
       const el = document.getElementById(id);

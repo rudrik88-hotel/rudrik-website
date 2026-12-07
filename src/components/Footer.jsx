@@ -200,7 +200,13 @@ export default function Footer({ onChatWhatsAppClick, onOpenAdmin }) {
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/70">
+          <div className="pt-6 pb-4 border-b border-white/10 text-[11px] sm:text-xs text-white/75 leading-relaxed text-center">
+            <strong className="text-[#FDE68A]">Popular Stays &amp; Searches:</strong>{' '}
+            Hotel near Tarapith Maa Tara Temple &bull; Best Family Hotel in Tarapith with Lift &amp; AC Suites &bull;
+            Purulia Hill Top Resort &amp; Cottages at Ajodhya Hills &bull; Complimentary Breakfast &bull; QR Room Dining &bull; Direct WhatsApp Hotel Booking
+          </div>
+
+          <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/70">
             <p>&copy; {new Date().getFullYear()} Rudrik Stays. All rights reserved.</p>
             <div className="flex items-center gap-3">
               <span>Privacy Policy &nbsp;|&nbsp; Terms &amp; Conditions</span>
