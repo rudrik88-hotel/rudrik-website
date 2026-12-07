@@ -15,6 +15,8 @@ import {
   Sparkles,
   Camera,
   Calendar,
+  SlidersHorizontal,
+  RotateCcw,
 } from 'lucide-react';
 import { ALL_ROOMS, PROPERTIES } from '../data/properties';
 import { formatINR, getEffectivePriceForDate, getTodayIso } from '../lib/supabase';
@@ -106,109 +108,104 @@ export default function RoomsGrid({ onCheckAvailability, liveData = {} }) {
           </div>
         </Reveal>
 
-        {/* STEP 1: Visual 2-Card Destination Selector (Unmistakable on Mobile & Desktop) */}
-        <div
-          className="grid grid-cols-2 gap-2.5 sm:gap-4 mb-5 max-w-4xl mx-auto"
-          role="tablist"
-          aria-label="Select property rooms"
-        >
-          {PROPERTY_CARDS.map((card) => {
-            const isActive = activeProperty === card.id;
-            const isTarapith = card.id === 'tarapith';
-            return (
-              <button
-                key={card.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveProperty(card.id)}
-                className={`group relative text-left rounded-2xl p-2.5 sm:p-3.5 border-2 transition-all duration-300 flex items-center gap-2.5 sm:gap-3.5 cursor-pointer ${
-                  isActive
-                    ? isTarapith
-                      ? 'bg-white border-[#7A121D] shadow-lg ring-2 ring-[#7A121D]/15'
-                      : 'bg-white border-[#15803D] shadow-lg ring-2 ring-[#15803D]/15'
-                    : 'bg-[#FCF7F1]/85 border-[#DFCBB9] hover:bg-white hover:border-[#B45309]/50 opacity-85 hover:opacity-100'
-                }`}
-              >
-                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl overflow-hidden shrink-0 bg-stone-200 ring-1 ring-black/10">
-                  <img
-                    src={card.image}
-                    alt={card.title}
-                    className={`w-full h-full object-cover ${
-                      isTarapith ? 'object-[50%_62%]' : 'object-center'
-                    }`}
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-1">
-                    <span
-                      className={`inline-block px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold text-white ${
-                        isTarapith ? 'bg-[#7A121D]' : 'bg-[#15803D]'
-                      }`}
-                    >
-                      {card.countLabel}
-                    </span>
-                    <span
-                      className={`hidden sm:inline-flex items-center gap-0.5 text-[10px] font-bold ${
-                        isActive
-                          ? isTarapith
-                            ? 'text-[#7A121D]'
-                            : 'text-[#15803D]'
-                          : 'text-[#5C4B45]'
-                      }`}
-                    >
-                      {isActive ? 'Viewing Now' : 'Tap to Switch →'}
-                    </span>
-                  </div>
-                  <h3 className="font-serif-display text-xs sm:text-lg font-bold text-[#291D18] truncate mt-1">
-                    {card.title}
-                  </h3>
-                  <p className="text-[10px] sm:text-xs text-[#5C4B45] truncate">
-                    {card.perk}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* STEP 2: Clear Category Tabs + Property Info Strip */}
-        {activeProperty === 'tarapith' ? (
-          <div className="mb-5 space-y-3">
-            <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-[#5E0B14] to-[#7A121D] text-white flex flex-wrap items-center justify-between gap-2 shadow-sm text-xs">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#FDE68A]">
-                <Clock className="w-3.5 h-3.5" />
-                Check-in: <strong>{PROPERTIES.tarapith.checkInTime}</strong> &bull; Check-out:{' '}
-                <strong>{PROPERTIES.tarapith.checkOutTime}</strong>
+        {/* Unified Filter Control Bar (Property + Category) */}
+        <div className="bg-white rounded-2xl border-2 border-[#DFCBB9] p-3.5 sm:p-5 shadow-md mb-5 space-y-3.5">
+          {/* Filter Header + Live Result Count + Reset */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#E8D9CE]">
+            <div className="inline-flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg bg-[#FFF5F5] border border-[#7A121D]/20 text-[#7A121D] flex items-center justify-center">
+                <SlidersHorizontal className="w-3.5 h-3.5" />
               </span>
-              <span className="text-white/90 font-medium">
-                Lift Access &bull; Room Service &bull; ~550 m to Maa Tara Temple
+              <span className="text-xs sm:text-sm font-extrabold text-[#291D18] uppercase tracking-wider">
+                Filter Stays
               </span>
             </div>
 
-            {/* STEP 2: Prominent Tactile Room Category Selector */}
-            <div className="bg-white p-3.5 sm:p-4 rounded-2xl border-2 border-[#7A121D]/25 shadow-md space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#7A121D] animate-pulse" />
-                  <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#7A121D]">
-                    Step 2 &bull; Tap Any Room Type to Switch
-                  </span>
-                </div>
+            <div className="flex items-center gap-2">
+              <span className="px-2.5 py-1 rounded-full bg-[#FCF7F1] border border-[#DFCBB9] text-[11px] font-bold text-[#5C4B45]">
+                Showing {visibleRooms.length}{' '}
+                {visibleRooms.length === 1 ? 'Option' : 'Options'}
+              </span>
+              {(activeProperty !== 'tarapith' || tierFilter !== 'Standard') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveProperty('tarapith');
+                    setTierFilter('Standard');
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF5F5] hover:bg-[#7A121D] text-[#7A121D] hover:text-white border border-[#7A121D]/25 text-[11px] font-bold transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  <span>Reset</span>
+                </button>
+              )}
+            </div>
+          </div>
 
-                {tierFilter !== 'All' && (
-                  <button
-                    type="button"
-                    onClick={() => setTierFilter(activeTierMeta.next)}
-                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FFF5F5] border border-[#7A121D]/30 text-[11px] sm:text-xs font-bold text-[#7A121D] hover:bg-[#7A121D] hover:text-white transition-colors cursor-pointer"
+          {/* 1. Destination Segmented Filter */}
+          <div
+            className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#F2E6D8]"
+            role="tablist"
+            aria-label="Filter by destination"
+          >
+            {PROPERTY_CARDS.map((card) => {
+              const isActive = activeProperty === card.id;
+              const isTarapith = card.id === 'tarapith';
+              return (
+                <button
+                  key={card.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveProperty(card.id)}
+                  className={`px-3 py-2 sm:py-2.5 rounded-lg text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                    isActive
+                      ? isTarapith
+                        ? 'bg-[#7A121D] text-white shadow-sm'
+                        : 'bg-[#15803D] text-white shadow-sm'
+                      : 'text-[#291D18] hover:bg-white/70'
+                  }`}
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      className="w-7 h-7 sm:w-8 sm:h-8 rounded-md object-cover shrink-0 ring-1 ring-white/40"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-xs sm:text-sm font-bold leading-tight truncate">
+                        {card.title}
+                      </p>
+                      <p
+                        className={`text-[10px] truncate ${
+                          isActive ? 'text-white/85' : 'text-[#5C4B45]'
+                        }`}
+                      >
+                        {card.location} &bull; {card.countLabel}
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                      isActive
+                        ? 'bg-white border-white text-[#291D18]'
+                        : 'border-[#5C4B45]/40 bg-transparent'
+                    }`}
                   >
-                    <span>Next: {activeTierMeta.next}</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </div>
+                    {isActive && <Check className="w-2.5 h-2.5 stroke-[3]" />}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          {/* 2. Room Category Chips (Tarapith) OR Quick Summary (Purulia) */}
+          {activeProperty === 'tarapith' ? (
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#5C4B45] mr-1">
+                  Room Type:
+                </span>
                 {TARAPITH_TIERS.map((tier) => {
                   const active = tierFilter === tier.id;
                   return (
@@ -216,21 +213,20 @@ export default function RoomsGrid({ onCheckAvailability, liveData = {} }) {
                       key={tier.id}
                       type="button"
                       onClick={() => setTierFilter(tier.id)}
-                      className={`px-3 py-2.5 rounded-xl border-2 text-left transition-all cursor-pointer flex items-center justify-between gap-1.5 ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
                         active
-                          ? 'bg-gradient-to-r from-[#7A121D] to-[#B45309] text-white border-transparent shadow-md scale-[1.01]'
-                          : 'bg-[#FCF7F1] text-[#291D18] border-[#DFCBB9] hover:border-[#7A121D]/60 hover:bg-[#FFF5F5] shadow-2xs'
+                          ? 'bg-[#7A121D] text-white border-[#7A121D] shadow-xs'
+                          : 'bg-[#FCF7F1] text-[#291D18] border-[#DFCBB9] hover:border-[#7A121D]/60 hover:bg-[#FFF5F5]'
                       }`}
                     >
-                      <span className="text-xs font-bold truncate">{tier.label}</span>
+                      {active && <Check className="w-3 h-3 text-[#FDE68A]" />}
+                      <span>{tier.label}</span>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${
-                          active
-                            ? 'bg-white/20 text-[#FDE68A]'
-                            : 'bg-white text-[#7A121D] border border-[#DFCBB9]'
+                        className={`text-[10px] font-extrabold ${
+                          active ? 'text-[#FDE68A]' : 'text-[#7A121D]'
                         }`}
                       >
-                        {tier.count}
+                        ({tier.count})
                       </span>
                     </button>
                   );
@@ -238,44 +234,42 @@ export default function RoomsGrid({ onCheckAvailability, liveData = {} }) {
                 <button
                   type="button"
                   onClick={() => setTierFilter('All')}
-                  className={`col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl border-2 text-left transition-all cursor-pointer flex items-center justify-between gap-1.5 ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
                     tierFilter === 'All'
-                      ? 'bg-[#291D18] text-[#FDE68A] border-[#291D18] shadow-md scale-[1.01]'
-                      : 'bg-[#FCF7F1] text-[#291D18] border-[#DFCBB9] hover:border-[#291D18]/50 hover:bg-[#F2E6D8] shadow-2xs'
+                      ? 'bg-[#291D18] text-[#FDE68A] border-[#291D18] shadow-xs'
+                      : 'bg-[#FCF7F1] text-[#291D18] border-[#DFCBB9] hover:bg-[#F2E6D8]'
                   }`}
                 >
-                  <span className="text-xs font-bold">View All</span>
-                  <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
-                      tierFilter === 'All'
-                        ? 'bg-[#FDE68A] text-[#291D18]'
-                        : 'bg-white text-[#291D18] border border-[#DFCBB9]'
-                    }`}
-                  >
-                    9
-                  </span>
+                  {tierFilter === 'All' && <Check className="w-3 h-3" />}
+                  <span>All (9)</span>
                 </button>
               </div>
+
+              {tierFilter !== 'All' && (
+                <button
+                  type="button"
+                  onClick={() => setTierFilter(activeTierMeta.next)}
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#7A121D] hover:underline cursor-pointer ml-auto"
+                >
+                  <span>Next: {activeTierMeta.next}</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
-          </div>
-        ) : (
-          <div className="mb-5 p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-[#1B3B2B] to-[#132a1e] text-white flex flex-wrap items-center justify-between gap-2 shadow-sm text-xs">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          ) : (
+            <div className="p-2.5 sm:p-3 rounded-xl bg-gradient-to-r from-[#1B3B2B] to-[#15803D] text-white flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="inline-flex items-center gap-1.5 font-semibold text-[#FDE68A]">
                 <Coffee className="w-3.5 h-3.5" />
                 Complimentary Breakfast Included
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-emerald-300" />
-                Check-in: <strong>{PROPERTIES.purulia.checkInTime}</strong> &bull; Check-out:{' '}
+                <Clock className="w-3.5 h-3.5 text-emerald-200" />
+                In: <strong>{PROPERTIES.purulia.checkInTime}</strong> &bull; Out:{' '}
                 <strong>{PROPERTIES.purulia.checkOutTime}</strong>
               </span>
             </div>
-            <span className="text-emerald-100">
-              3 Cottages (500 sq. ft./room) &bull; 12 Building Rooms (4/floor)
-            </span>
-          </div>
-        )}
+          )}
+        </div>
 
         {/* Compact Room Cards Grid (Max 1 row on Desktop, compact list on Mobile) */}
         <div
