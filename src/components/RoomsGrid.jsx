@@ -338,33 +338,23 @@ export default function RoomsGrid({ onCheckAvailability }) {
               >
                 <div
                   onClick={() => openRoomDetails(room)}
-                  className="relative w-full h-52 sm:h-56 shrink-0 bg-[#291D18] overflow-hidden cursor-pointer group"
+                  className="relative w-full h-52 sm:h-56 shrink-0 bg-stone-200 overflow-hidden cursor-pointer group"
                 >
-                  {room.isPortraitGallery && (
-                    <img
-                      src={room.image}
-                      alt=""
-                      aria-hidden="true"
-                      className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-45"
-                    />
-                  )}
                   <img
                     src={room.image}
                     alt={`${room.name} at ${prop.fullName}`}
-                    className={`relative z-10 w-full h-full transition-transform duration-500 ${
-                      room.isPortraitGallery
-                        ? 'object-contain py-1'
-                        : 'object-cover group-hover:scale-105'
+                    className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${
+                      room.isPortraitGallery ? 'object-[50%_55%]' : 'object-center'
                     }`}
                   />
-                  <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/65 via-transparent to-black/15 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15 pointer-events-none" />
 
-                  <span className="inline-flex items-center gap-1 absolute top-2.5 left-2.5 z-30 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/95 text-[#291D18] shadow-sm">
+                  <span className="inline-flex items-center gap-1 absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/95 text-[#291D18] shadow-sm">
                     <BedDouble className="w-3 h-3 text-[#7A121D]" />
                     {room.capacityLabel}
                   </span>
 
-                  <span className="inline-flex items-center gap-1 absolute bottom-2.5 right-2.5 z-30 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xs text-[#FDE68A] text-[10px] font-bold shadow-sm">
+                  <span className="inline-flex items-center gap-1 absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xs text-[#FDE68A] text-[10px] font-bold shadow-sm">
                     <Camera className="w-3 h-3" />
                     <span>{roomPhotos.length} Photos &bull; Tap to View</span>
                   </span>
@@ -486,39 +476,29 @@ export default function RoomsGrid({ onCheckAvailability }) {
 
         return (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-xs"
             role="dialog"
             aria-modal="true"
             aria-labelledby="room-detail-title"
           >
-            <div className="bg-white rounded-3xl border border-[#E8D9CE] max-w-2xl w-full overflow-hidden shadow-2xl relative max-h-[92vh] flex flex-col">
+            <div className="bg-white rounded-3xl border border-[#E8D9CE] max-w-4xl w-full overflow-hidden shadow-2xl relative max-h-[92vh] grid grid-cols-1 md:grid-cols-12">
               <button
                 type="button"
                 onClick={() => setDetailRoom(null)}
                 aria-label="Close room details"
-                className="absolute right-3 top-3 z-20 p-2 rounded-full bg-white/95 text-[#291D18] hover:bg-white shadow-md cursor-pointer"
+                className="absolute right-3 top-3 z-30 p-2 rounded-full bg-white/95 text-[#291D18] hover:bg-white shadow-md cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              {/* Main Photo Slider */}
-              <div className="h-64 sm:h-80 w-full bg-[#291D18] shrink-0 relative overflow-hidden">
-                {detailRoom.isPortraitGallery && (
-                  <img
-                    src={activePhoto.src}
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-45"
-                  />
-                )}
+              {/* Left Portrait-Matched Photo Slider (Zero blank sides!) */}
+              <div className="md:col-span-5 h-72 sm:h-80 md:h-full md:min-h-[440px] w-full bg-stone-900 relative overflow-hidden">
                 <img
                   src={activePhoto.src}
                   alt={`${detailRoom.name} — ${activePhoto.label}`}
-                  className={`relative z-10 w-full h-full ${
-                    detailRoom.isPortraitGallery ? 'object-contain py-1' : 'object-cover'
-                  }`}
+                  className="w-full h-full object-cover object-center"
                 />
-                <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
 
                 <button
                   type="button"
@@ -528,7 +508,7 @@ export default function RoomsGrid({ onCheckAvailability }) {
                     )
                   }
                   aria-label="Previous room photo"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#291D18] flex items-center justify-center shadow-lg cursor-pointer"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#291D18] flex items-center justify-center shadow-lg cursor-pointer"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -540,52 +520,52 @@ export default function RoomsGrid({ onCheckAvailability }) {
                     )
                   }
                   aria-label="Next room photo"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#291D18] flex items-center justify-center shadow-lg cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#291D18] flex items-center justify-center shadow-lg cursor-pointer"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
 
-                <div className="absolute bottom-3 left-4 right-4 z-30 text-white flex items-end justify-between gap-2">
-                  <div>
-                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#15803D] text-[10px] font-bold mb-1">
-                      {detailRoom.capacityLabel} &bull; {activePhoto.label} ({safePhotoIdx + 1}/{gallery.length})
-                    </span>
-                    <h3
-                      id="room-detail-title"
-                      className="font-serif-display text-lg sm:text-2xl font-bold leading-tight"
-                    >
-                      {detailRoom.name} &mdash; {PROPERTIES[detailRoom.propertyId].fullName}
-                    </h3>
-                  </div>
+                <div className="absolute bottom-3 left-3.5 right-3.5 z-20 text-white">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#15803D] text-[10px] font-bold mb-1">
+                    {detailRoom.capacityLabel} &bull; {activePhoto.label} ({safePhotoIdx + 1}/{gallery.length})
+                  </span>
+                  <h3
+                    id="room-detail-title"
+                    className="font-serif-display text-lg sm:text-xl font-bold leading-tight"
+                  >
+                    {detailRoom.name} &mdash; {PROPERTIES[detailRoom.propertyId].fullName}
+                  </h3>
                 </div>
               </div>
 
-              {/* 4-Photo Clickable Thumbnail Strip */}
-              <div className="px-4 pt-3 pb-1 bg-[#FCF7F1] border-b border-[#E8D9CE] grid grid-cols-4 gap-2 shrink-0">
-                {gallery.map((photo, idx) => (
-                  <button
-                    key={`modal-thumb-${idx}`}
-                    type="button"
-                    onClick={() => setModalPhotoIdx(idx)}
-                    className={`relative h-14 sm:h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-                      idx === safePhotoIdx
-                        ? 'border-[#7A121D] ring-2 ring-[#7A121D]/25'
-                        : 'border-[#DFCBB9] opacity-75 hover:opacity-100'
-                    }`}
-                  >
-                    <img
-                      src={photo.src}
-                      alt={photo.label}
-                      className="w-full h-full object-cover"
-                    />
-                    <span className="absolute bottom-0 inset-x-0 bg-black/60 text-white text-[9px] font-semibold px-1 py-0.5 truncate">
-                      {photo.label}
-                    </span>
-                  </button>
-                ))}
-              </div>
+              {/* Right Column: Thumbnails + Details + Booking Actions */}
+              <div className="md:col-span-7 flex flex-col overflow-y-auto max-h-[60vh] md:max-h-[92vh]">
+                {/* 4-Photo Clickable Thumbnail Strip */}
+                <div className="px-4 pt-4 pb-2 bg-[#FCF7F1] border-b border-[#E8D9CE] grid grid-cols-4 gap-2 shrink-0 md:pr-14">
+                  {gallery.map((photo, idx) => (
+                    <button
+                      key={`modal-thumb-${idx}`}
+                      type="button"
+                      onClick={() => setModalPhotoIdx(idx)}
+                      className={`relative h-14 sm:h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                        idx === safePhotoIdx
+                          ? 'border-[#7A121D] ring-2 ring-[#7A121D]/25'
+                          : 'border-[#DFCBB9] opacity-75 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.label}
+                        className="w-full h-full object-cover object-center"
+                      />
+                      <span className="absolute bottom-0 inset-x-0 bg-black/65 text-white text-[9px] font-semibold px-1 py-0.5 truncate">
+                        {photo.label}
+                      </span>
+                    </button>
+                  ))}
+                </div>
 
-            <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
+                <div className="p-4 sm:p-6 space-y-4">
               <div className="flex items-start gap-2 text-xs sm:text-sm text-[#5C4B45]">
                 <MapPin className="w-4 h-4 text-[#7A121D] shrink-0 mt-0.5" />
                 <span>{PROPERTIES[detailRoom.propertyId].address}</span>
@@ -641,10 +621,10 @@ export default function RoomsGrid({ onCheckAvailability }) {
                   <Phone className="w-4 h-4 text-[#7A121D]" />
                   {PROPERTIES[detailRoom.propertyId].phoneDisplay}
                 </a>
+                </div>
               </div>
             </div>
           </div>
-        </div>
         );
       })()}
     </section>
