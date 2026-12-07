@@ -10,11 +10,50 @@ import {
   Coffee,
   Clock,
   ArrowRight,
+  ChevronLeft,
   ChevronRight,
   Sparkles,
+  Camera,
 } from 'lucide-react';
 import { ALL_ROOMS, PROPERTIES } from '../data/properties';
 import Reveal from './Reveal';
+
+function getRoomGallery(room) {
+  if (room.propertyId === 'tarapith') {
+    const candidates = [
+      { src: room.image, label: `${room.name} View` },
+      { src: '/images/tarapith-deluxe.jpg', label: 'AC Room Interior' },
+      { src: '/images/tarapith-executive.jpg', label: 'Suite & Seating' },
+      { src: '/images/tarapith-family.jpg', label: 'Family Layout' },
+      { src: '/images/tarapith-washroom.jpg', label: 'Attached Washroom' },
+      { src: '/images/tarapith-hotel.jpg?v=3', label: 'Hotel Exterior & Lift' },
+    ];
+    const seen = new Set();
+    return candidates
+      .filter((c) => {
+        if (seen.has(c.src)) return false;
+        seen.add(c.src);
+        return true;
+      })
+      .slice(0, 4);
+  }
+
+  const candidates = [
+    { src: room.image, label: `${room.name} View` },
+    { src: '/images/purulia-cottage.jpg', label: 'Cottage Exterior' },
+    { src: '/images/purulia-camp-2.jpg?v=3', label: 'Hilltop Lawn & Veranda' },
+    { src: '/images/purulia-washroom.jpg', label: 'Attached Washroom' },
+    { src: '/images/purulia-dining-bonfire.jpg', label: 'Dining & Bonfire' },
+  ];
+  const seen = new Set();
+  return candidates
+    .filter((c) => {
+      if (seen.has(c.src)) return false;
+      seen.add(c.src);
+      return true;
+    })
+    .slice(0, 4);
+}
 
 const PROPERTY_CARDS = [
   {
@@ -46,6 +85,12 @@ export default function RoomsGrid({ onCheckAvailability }) {
   const [activeProperty, setActiveProperty] = useState('tarapith');
   const [tierFilter, setTierFilter] = useState('Standard');
   const [detailRoom, setDetailRoom] = useState(null);
+  const [modalPhotoIdx, setModalPhotoIdx] = useState(0);
+
+  const openRoomDetails = (room) => {
+    setDetailRoom(room);
+    setModalPhotoIdx(0);
+  };
 
   const visibleRooms = ALL_ROOMS.filter((room) => {
     if (room.propertyId !== activeProperty) return false;
@@ -253,44 +298,67 @@ export default function RoomsGrid({ onCheckAvailability }) {
           {visibleRooms.map((room) => {
             const prop = PROPERTIES[room.propertyId];
             const isTarapith = room.propertyId === 'tarapith';
+            const roomPhotos = getRoomGallery(room);
 
             return (
               <article
                 key={room.id}
-                className={`bg-[#FCF7F1] rounded-2xl border border-[#DFCBB9] ring-1 ring-[#C59B27]/15 border-l-4 overflow-hidden luxury-shadow hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-row md:flex-col ${
+                className={`bg-[#FCF7F1] rounded-2xl border border-[#DFCBB9] ring-1 ring-[#C59B27]/15 border-l-4 overflow-hidden luxury-shadow hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col ${
                   isTarapith ? 'border-l-[#7A121D]' : 'border-l-[#15803D]'
                 }`}
               >
                 <div
-                  onClick={() => setDetailRoom(room)}
-                  className="relative w-28 sm:w-36 md:w-full min-h-[128px] md:min-h-0 md:h-44 shrink-0 bg-stone-200 overflow-hidden cursor-pointer group"
+                  onClick={() => openRoomDetails(room)}
+                  className="relative w-full h-44 sm:h-48 shrink-0 bg-stone-200 overflow-hidden cursor-pointer group"
                 >
                   <img
                     src={room.image}
                     alt={`${room.name} at ${prop.fullName}`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15" />
 
-                  <span className="hidden md:inline-flex items-center gap-1 absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-white/95 text-[#291D18] shadow-sm">
+                  <span className="inline-flex items-center gap-1 absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/95 text-[#291D18] shadow-sm">
                     <BedDouble className="w-3 h-3 text-[#7A121D]" />
                     {room.capacityLabel}
                   </span>
 
-                  <span className="hidden md:inline-flex items-center gap-1 absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/70 text-white text-[10px] font-medium">
-                    <Eye className="w-3 h-3" />
-                    Details
+                  <span className="inline-flex items-center gap-1 absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xs text-[#FDE68A] text-[10px] font-bold shadow-sm">
+                    <Camera className="w-3 h-3" />
+                    <span>{roomPhotos.length} Photos &bull; Tap to View</span>
                   </span>
                 </div>
 
-                <div className="flex-1 p-3 sm:p-4 flex flex-col justify-between gap-2 min-w-0">
+                {/* Mini 4-Photo Thumbnail Strip inside Card */}
+                <div className="px-3 pt-2.5 grid grid-cols-4 gap-1.5">
+                  {roomPhotos.map((photo, pIdx) => (
+                    <button
+                      key={`${room.id}-thumb-${pIdx}`}
+                      type="button"
+                      onClick={() => {
+                        setDetailRoom(room);
+                        setModalPhotoIdx(pIdx);
+                      }}
+                      title={photo.label}
+                      className="relative h-10 sm:h-11 rounded-lg overflow-hidden border border-[#DFCBB9] hover:border-[#7A121D] transition-all cursor-pointer group/thumb"
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.label}
+                        className="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform"
+                      />
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex-1 p-3 sm:p-4 flex flex-col justify-between gap-2.5 min-w-0">
                   <div>
                     <div className="flex items-center justify-between gap-1.5 mb-1">
                       <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#15803D] text-white text-[10px] font-bold">
                         {prop.googleRating} ★
                       </span>
                       <span className="text-[10px] font-bold uppercase tracking-wider text-[#B45309] truncate">
-                        {room.capacityLabel} &bull; {room.badge}
+                        {room.badge}
                       </span>
                     </div>
 
@@ -302,7 +370,7 @@ export default function RoomsGrid({ onCheckAvailability }) {
                       {room.description}
                     </p>
 
-                    <div className="mt-2.5 hidden sm:flex flex-wrap gap-1.5">
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {room.highlights.slice(0, 3).map((item) => (
                         <span
                           key={item}
@@ -315,28 +383,27 @@ export default function RoomsGrid({ onCheckAvailability }) {
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-[#DFCBB9]/70 flex items-center justify-between gap-2">
-                    <span className="text-[10px] sm:text-xs font-bold text-[#B45309] truncate">
-                      {room.rateLabel}
-                    </span>
-
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => setDetailRoom(room)}
-                        className="px-2.5 py-1.5 rounded-lg border border-[#DFCBB9] bg-white hover:bg-[#F2E6D8] text-[#291D18] text-[11px] font-semibold cursor-pointer"
-                      >
-                        Details
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onCheckAvailability(room.propertyId, room.name)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-[11px] font-bold cursor-pointer"
-                      >
-                        <MessageCircle className="w-3 h-3" />
-                        <span>Book</span>
-                      </button>
-                    </div>
+                  <div className="pt-2.5 border-t border-[#DFCBB9]/70 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => openRoomDetails(room)}
+                      className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border-2 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                        isTarapith
+                          ? 'border-[#7A121D]/30 bg-white hover:bg-[#FFF5F5] text-[#7A121D]'
+                          : 'border-[#15803D]/30 bg-white hover:bg-[#ECFDF5] text-[#15803D]'
+                      }`}
+                    >
+                      <Eye className="w-3.5 h-3.5" />
+                      <span>Photos &amp; Details ({roomPhotos.length})</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onCheckAvailability(room.propertyId, room.name)}
+                      className="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#15803D] to-[#16A34A] hover:from-[#166534] hover:to-[#15803D] text-white text-xs font-bold shadow-xs cursor-pointer whitespace-nowrap"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>Book</span>
+                    </button>
                   </div>
                 </div>
               </article>
@@ -370,43 +437,102 @@ export default function RoomsGrid({ onCheckAvailability }) {
         </div>
       </div>
 
-      {/* Room Detail Modal */}
-      {detailRoom && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="room-detail-title"
-        >
-          <div className="bg-white rounded-2xl border border-[#E8D9CE] max-w-2xl w-full overflow-hidden shadow-2xl relative max-h-[90vh] flex flex-col">
-            <button
-              type="button"
-              onClick={() => setDetailRoom(null)}
-              aria-label="Close room details"
-              className="absolute right-3 top-3 z-10 p-2 rounded-full bg-white/90 text-[#291D18] hover:bg-white shadow-md cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
+      {/* Room Detail & Multi-Photo Gallery Modal */}
+      {detailRoom && (() => {
+        const gallery = getRoomGallery(detailRoom);
+        const safePhotoIdx = Math.min(modalPhotoIdx, gallery.length - 1);
+        const activePhoto = gallery[safePhotoIdx] || gallery[0];
 
-            <div className="h-44 sm:h-60 w-full bg-stone-200 shrink-0 relative">
-              <img
-                src={detailRoom.image}
-                alt={detailRoom.name}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-4 right-4 text-white">
-                <span className="inline-block px-2 py-0.5 rounded-md bg-[#15803D] text-[11px] font-bold mb-1">
-                  {detailRoom.capacityLabel} &bull; {PROPERTIES[detailRoom.propertyId].googleRating} ★
-                </span>
-                <h3
-                  id="room-detail-title"
-                  className="font-serif-display text-xl sm:text-2xl font-bold"
+        return (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-xs"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="room-detail-title"
+          >
+            <div className="bg-white rounded-3xl border border-[#E8D9CE] max-w-2xl w-full overflow-hidden shadow-2xl relative max-h-[92vh] flex flex-col">
+              <button
+                type="button"
+                onClick={() => setDetailRoom(null)}
+                aria-label="Close room details"
+                className="absolute right-3 top-3 z-20 p-2 rounded-full bg-white/95 text-[#291D18] hover:bg-white shadow-md cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              {/* Main Photo Slider */}
+              <div className="h-52 sm:h-68 w-full bg-[#291D18] shrink-0 relative overflow-hidden">
+                <img
+                  src={activePhoto.src}
+                  alt={`${detailRoom.name} — ${activePhoto.label}`}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setModalPhotoIdx((prev) =>
+                      prev <= 0 ? gallery.length - 1 : prev - 1
+                    )
+                  }
+                  aria-label="Previous room photo"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#291D18] flex items-center justify-center shadow-lg cursor-pointer"
                 >
-                  {detailRoom.name} &mdash; {PROPERTIES[detailRoom.propertyId].fullName}
-                </h3>
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setModalPhotoIdx((prev) =>
+                      prev >= gallery.length - 1 ? 0 : prev + 1
+                    )
+                  }
+                  aria-label="Next room photo"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#291D18] flex items-center justify-center shadow-lg cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+
+                <div className="absolute bottom-3 left-4 right-4 text-white flex items-end justify-between gap-2">
+                  <div>
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#15803D] text-[10px] font-bold mb-1">
+                      {detailRoom.capacityLabel} &bull; {activePhoto.label} ({safePhotoIdx + 1}/{gallery.length})
+                    </span>
+                    <h3
+                      id="room-detail-title"
+                      className="font-serif-display text-lg sm:text-2xl font-bold leading-tight"
+                    >
+                      {detailRoom.name} &mdash; {PROPERTIES[detailRoom.propertyId].fullName}
+                    </h3>
+                  </div>
+                </div>
               </div>
-            </div>
+
+              {/* 4-Photo Clickable Thumbnail Strip */}
+              <div className="px-4 pt-3 pb-1 bg-[#FCF7F1] border-b border-[#E8D9CE] grid grid-cols-4 gap-2 shrink-0">
+                {gallery.map((photo, idx) => (
+                  <button
+                    key={`modal-thumb-${idx}`}
+                    type="button"
+                    onClick={() => setModalPhotoIdx(idx)}
+                    className={`relative h-14 sm:h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                      idx === safePhotoIdx
+                        ? 'border-[#7A121D] ring-2 ring-[#7A121D]/25'
+                        : 'border-[#DFCBB9] opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.label}
+                      className="w-full h-full object-cover"
+                    />
+                    <span className="absolute bottom-0 inset-x-0 bg-black/60 text-white text-[9px] font-semibold px-1 py-0.5 truncate">
+                      {photo.label}
+                    </span>
+                  </button>
+                ))}
+              </div>
 
             <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
               <div className="flex items-start gap-2 text-xs sm:text-sm text-[#5C4B45]">
@@ -467,8 +593,8 @@ export default function RoomsGrid({ onCheckAvailability }) {
               </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </section>
   );
 }
