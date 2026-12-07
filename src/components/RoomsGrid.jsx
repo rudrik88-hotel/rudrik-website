@@ -18,62 +18,8 @@ import {
 } from 'lucide-react';
 import { ALL_ROOMS, PROPERTIES } from '../data/properties';
 import { formatINR, getEffectivePriceForDate, getTodayIso } from '../lib/supabase';
+import { getRoomGallery } from '../lib/roomGallery';
 import Reveal from './Reveal';
-
-function getRoomGallery(room, uploadedImages = []) {
-  if (Array.isArray(uploadedImages) && uploadedImages.length > 0) {
-    const base =
-      Array.isArray(room.gallery) && room.gallery.length > 0
-        ? room.gallery
-        : [{ src: room.image, label: `${room.name} View` }];
-    const merged = [...uploadedImages, ...base];
-    const seen = new Set();
-    return merged.filter((item) => {
-      if (seen.has(item.src)) return false;
-      seen.add(item.src);
-      return true;
-    });
-  }
-
-  if (Array.isArray(room.gallery) && room.gallery.length > 0) {
-    return room.gallery;
-  }
-
-  if (room.propertyId === 'tarapith') {
-    const candidates = [
-      { src: room.image, label: `${room.name} View` },
-      { src: '/images/tarapith-deluxe.jpg', label: 'AC Room Interior' },
-      { src: '/images/tarapith-executive.jpg', label: 'Suite & Seating' },
-      { src: '/images/tarapith-family.jpg', label: 'Family Layout' },
-      { src: '/images/tarapith-washroom.jpg', label: 'Attached Washroom' },
-      { src: '/images/tarapith-hotel.jpg?v=3', label: 'Hotel Exterior & Lift' },
-    ];
-    const seen = new Set();
-    return candidates
-      .filter((c) => {
-        if (seen.has(c.src)) return false;
-        seen.add(c.src);
-        return true;
-      })
-      .slice(0, 4);
-  }
-
-  const candidates = [
-    { src: room.image, label: `${room.name} View` },
-    { src: '/images/purulia-cottage.jpg', label: 'Cottage Exterior' },
-    { src: '/images/purulia-camp-2.jpg?v=3', label: 'Hilltop Lawn & Veranda' },
-    { src: '/images/purulia-washroom.jpg', label: 'Attached Washroom' },
-    { src: '/images/purulia-dining-bonfire.jpg', label: 'Dining & Bonfire' },
-  ];
-  const seen = new Set();
-  return candidates
-    .filter((c) => {
-      if (seen.has(c.src)) return false;
-      seen.add(c.src);
-      return true;
-    })
-    .slice(0, 4);
-}
 
 const PROPERTY_CARDS = [
   {
@@ -345,7 +291,8 @@ export default function RoomsGrid({ onCheckAvailability, liveData = {} }) {
             const prop = PROPERTIES[room.propertyId];
             const isTarapith = room.propertyId === 'tarapith';
             const uploadedImgs = liveData.imagesByRoom?.[room.id] || [];
-            const roomPhotos = getRoomGallery(room, uploadedImgs);
+            const hiddenImgs = liveData.categoriesById?.[room.id]?.hidden_images || [];
+            const roomPhotos = getRoomGallery(room, uploadedImgs, hiddenImgs);
             const primaryImg = roomPhotos[0]?.src || room.image;
             const dbCat = liveData.categoriesById?.[room.id];
             const rules = liveData.rulesByRoom?.[room.id] || [];
@@ -483,7 +430,8 @@ export default function RoomsGrid({ onCheckAvailability, liveData = {} }) {
       {/* Room Detail & Multi-Photo Gallery Modal */}
       {detailRoom && (() => {
         const uploadedImgs = liveData.imagesByRoom?.[detailRoom.id] || [];
-        const gallery = getRoomGallery(detailRoom, uploadedImgs);
+        const hiddenImgs = liveData.categoriesById?.[detailRoom.id]?.hidden_images || [];
+        const gallery = getRoomGallery(detailRoom, uploadedImgs, hiddenImgs);
         const safePhotoIdx = Math.min(modalPhotoIdx, gallery.length - 1);
         const activePhoto = gallery[safePhotoIdx] || gallery[0];
         const dbCat = liveData.categoriesById?.[detailRoom.id];

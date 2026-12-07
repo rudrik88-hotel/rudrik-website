@@ -1,104 +1,118 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowLeft,
-  Calendar,
-  ChevronLeft,
-  ChevronRight,
-  ImagePlus,
+  BedDouble,
+  Building2,
+  CalendarDays,
+  Camera,
+  Check,
+  ExternalLink,
+  Images,
   IndianRupee,
-  Lock,
   LogOut,
-  Plus,
-  Save,
-  Trash2,
-  Upload,
+  MapPin,
+  Search,
+  Trees,
 } from 'lucide-react';
 import { ALL_ROOMS, PROPERTIES } from '../data/properties';
-import { formatINR, getEffectivePriceForDate, getTodayIso, supabase } from '../lib/supabase';
+import { formatINR, getTodayIso, supabase } from '../lib/supabase';
+import { getRoomGallery } from '../lib/roomGallery';
+import AdminLogin from './admin/AdminLogin';
+import AdminPricing from './admin/AdminPricing';
+import AdminPhotos from './admin/AdminPhotos';
+import { Badge, Spinner, ToastViewport, cn } from './admin/AdminUI';
 
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const TABS = [
+  { id: 'pricing', label: 'Prices & dates', icon: IndianRupee },
+  { id: 'photos', label: 'Room photos', icon: Images },
+];
 
-export default function AdminPanel({
-  liveData,
-  onDataUpdated,
-  onExitAdmin,
-}) {
+function friendlyLoginError(message) {
+  if (!message) return 'Something went wrong. Please try again.';
+  if (/invalid login credentials/i.test(message)) {
+    return 'That email or password is incorrect. Please check and try again.';
+  }
+  if (/email not confirmed/i.test(message)) {
+    return 'This account still needs email confirmation. Ask the developer to verify it.';
+  }
+  if (/failed to fetch|network/i.test(message)) {
+    return 'Could not reach the server. Check your internet connection and try again.';
+  }
+  return message;
+}
+
+function shortDate(iso) {
+  if (!iso) return '—';
+  const date = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return iso;
+  return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+}
+
+export default function AdminPanel({ liveData, onDataUpdated, onExitAdmin }) {
+  const [checking, setChecking] = useState(true);
   const [session, setSession] = useState(null);
-  const [email, setEmail] = useState('admin@rudrik.in');
-  const [password, setPassword] = useState('');
-  const [authError, setAuthError] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
+  const [authError, setAuthError] = useState('');
 
-  const [selectedProperty, setSelectedProperty] = useState('tarapith');
-  const [selectedRoomId, setSelectedRoomId] = useState(ALL_ROOMS[0].id);
-  const [activeTab, setActiveTab] = useState('pricing');
+  const [tab, setTab] = useState('pricing');
+  const [propertyId, setPropertyId] = useState('tarapith');
+  const [roomId, setRoomId] = useState(ALL_ROOMS[0].id);
+  const [search, setSearch] = useState('');
 
-  // Base price state
-  const [basePriceInput, setBasePriceInput] = useState('');
-  const [statusMsg, setStatusMsg] = useState('');
-  const [errorMsg, setErrorMsg] = useState('');
-  const [savingBase, setSavingBase] = useState(false);
+  const [toasts, setToasts] = useState([]);
+  const toastTimers = useRef([]);
 
-  // Calendar rule form state
-  const [startDate, setStartDate] = useState(getTodayIso());
-  const [endDate, setEndDate] = useState(getTodayIso());
-  const [rulePrice, setRulePrice] = useState('');
-  const [ruleLabel, setRuleLabel] = useState('');
-  const [savingRule, setSavingRule] = useState(false);
+  const notify = useCallback((type, message) => {
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    setToasts((previous) => [...previous.slice(-2), { id, type, message }]);
+    const timer = window.setTimeout(() => {
+      setToasts((previous) => previous.filter((toast) => toast.id !== id));
+    }, 5200);
+    toastTimers.current.push(timer);
+  }, []);
 
-  // Calendar view month
-  const [viewMonth, setViewMonth] = useState(() => {
-    const now = new Date();
-    return new Date(now.getFullYear(), now.getMonth(), 1);
-  });
-
-  // Image upload state
-  const [photoLabel, setPhotoLabel] = useState('Room Photo');
-  const [uploading, setUploading] = useState(false);
+  const dismissToast = useCallback((id) => {
+    setToasts((previous) => previous.filter((toast) => toast.id !== id));
+  }, []);
 
   useEffect(() => {
-    if (!supabase) return undefined;
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    const timers = toastTimers.current;
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!supabase) {
+      setChecking(false);
+      return undefined;
+    }
+
+    let active = true;
+    supabase.auth.getSession().then(({ data }) => {
+      if (!active) return;
+      setSession(data.session);
+      setChecking(false);
+    });
+
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
     });
-    return () => subscription.unsubscribe();
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
-  const propertyRooms = ALL_ROOMS.filter((r) => r.propertyId === selectedProperty);
-  const currentRoom =
-    ALL_ROOMS.find((r) => r.id === selectedRoomId) || propertyRooms[0];
-
-  const dbCategory = liveData.categoriesById?.[currentRoom.id];
-  const currentBasePrice = dbCategory?.base_price ?? 0;
-  const currentRules = liveData.rulesByRoom?.[currentRoom.id] || [];
-  const currentDbImages = liveData.imagesByRoom?.[currentRoom.id] || [];
-
-  useEffect(() => {
-    setBasePriceInput(currentBasePrice ? String(currentBasePrice) : '');
-  }, [currentRoom.id, currentBasePrice]);
-
-  const handlePropertySwitch = (propId) => {
-    setSelectedProperty(propId);
-    const first = ALL_ROOMS.find((r) => r.propertyId === propId);
-    if (first) setSelectedRoomId(first.id);
-    setStatusMsg('');
-    setErrorMsg('');
-  };
-
-  const handleLogin = async (e) => {
-    e.preventDefault();
+  const handleLogin = async ({ email, password }) => {
     if (!supabase) return;
     setAuthError('');
     setAuthLoading(true);
-    const { error } = await supabase.auth.signInWithPassword({
-      email: email.trim(),
-      password,
-    });
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
     setAuthLoading(false);
-    if (error) setAuthError(error.message);
+    if (error) setAuthError(friendlyLoginError(error.message));
   };
 
   const handleLogout = async () => {
@@ -106,673 +120,445 @@ export default function AdminPanel({
     await supabase.auth.signOut();
   };
 
-  const handleSaveBasePrice = async (e) => {
-    e.preventDefault();
-    setStatusMsg('');
-    setErrorMsg('');
-    const parsed = parseInt(basePriceInput, 10);
-    if (!Number.isFinite(parsed) || parsed < 0) {
-      setErrorMsg('Please enter a valid base price in ₹.');
-      return;
-    }
+  const handlePropertyChange = (nextPropertyId) => {
+    setPropertyId(nextPropertyId);
+    const firstRoom = ALL_ROOMS.find((room) => room.propertyId === nextPropertyId);
+    if (firstRoom) setRoomId(firstRoom.id);
+    setSearch('');
+  };
 
-    setSavingBase(true);
-    const { error } = await supabase.from('room_categories').upsert(
-      {
-        room_id: currentRoom.id,
-        property_id: currentRoom.propertyId,
-        room_name: currentRoom.name,
-        tier: currentRoom.tier,
-        base_price: parsed,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: 'room_id' }
+  const propertyRooms = useMemo(
+    () => ALL_ROOMS.filter((room) => room.propertyId === propertyId),
+    [propertyId]
+  );
+
+  const visibleRooms = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return propertyRooms;
+    return propertyRooms.filter(
+      (room) =>
+        room.name.toLowerCase().includes(query) ||
+        room.tier.toLowerCase().includes(query)
     );
-    setSavingBase(false);
+  }, [propertyRooms, search]);
 
-    if (error) {
-      setErrorMsg(error.message);
-    } else {
-      setStatusMsg(`Saved base rate ${formatINR(parsed)}/night for ${currentRoom.name}.`);
-      onDataUpdated();
+  const currentRoom =
+    ALL_ROOMS.find((room) => room.id === roomId) || propertyRooms[0] || ALL_ROOMS[0];
+
+  const category = liveData.categoriesById?.[currentRoom.id];
+  const rules = liveData.rulesByRoom?.[currentRoom.id] || [];
+  const images = liveData.imagesByRoom?.[currentRoom.id] || [];
+  const hiddenImages = Array.isArray(category?.hidden_images)
+    ? category.hidden_images
+    : [];
+  const visiblePhotoCount = getRoomGallery(
+    currentRoom,
+    images,
+    hiddenImages
+  ).length;
+
+  const roomCards = useMemo(
+    () =>
+      visibleRooms.map((room) => {
+        const roomCategory = liveData.categoriesById?.[room.id];
+        const uploaded = liveData.imagesByRoom?.[room.id] || [];
+        const hidden = Array.isArray(roomCategory?.hidden_images)
+          ? roomCategory.hidden_images
+          : [];
+        const gallery = getRoomGallery(room, uploaded, hidden);
+        return {
+          room,
+          price: Number(roomCategory?.base_price) || 0,
+          ruleCount: (liveData.rulesByRoom?.[room.id] || []).length,
+          photoCount: gallery.length,
+          cover: gallery[0]?.src || room.image,
+        };
+      }),
+    [visibleRooms, liveData]
+  );
+
+  const allRules = useMemo(
+    () => Object.values(liveData.rulesByRoom || {}).flat(),
+    [liveData.rulesByRoom]
+  );
+  const allImages = useMemo(
+    () => Object.values(liveData.imagesByRoom || {}).flat(),
+    [liveData.imagesByRoom]
+  );
+
+  const today = getTodayIso();
+  const upcomingRules = useMemo(
+    () =>
+      allRules
+        .filter((rule) => rule.end_date >= today)
+        .sort((a, b) => a.start_date.localeCompare(b.start_date)),
+    [allRules, today]
+  );
+  const nextRule = upcomingRules[0];
+
+  const handleRefresh = async () => {
+    if (typeof onDataUpdated === 'function') {
+      await onDataUpdated();
     }
   };
 
-  const handleAddPriceRule = async (e) => {
-    e.preventDefault();
-    setStatusMsg('');
-    setErrorMsg('');
-
-    const parsed = parseInt(rulePrice, 10);
-    if (!startDate || !endDate || endDate < startDate) {
-      setErrorMsg('End date must be on or after start date.');
-      return;
-    }
-    if (!Number.isFinite(parsed) || parsed <= 0) {
-      setErrorMsg('Please enter a valid rate in ₹.');
-      return;
-    }
-
-    setSavingRule(true);
-    const { error } = await supabase.from('room_price_rules').insert({
-      room_id: currentRoom.id,
-      start_date: startDate,
-      end_date: endDate,
-      price: parsed,
-      label: ruleLabel.trim() || 'Special Rate',
-    });
-    setSavingRule(false);
-
-    if (error) {
-      setErrorMsg(error.message);
-    } else {
-      setRulePrice('');
-      setRuleLabel('');
-      setStatusMsg(
-        `Added calendar rate ${formatINR(parsed)}/night (${startDate} to ${endDate}).`
-      );
-      onDataUpdated();
-    }
-  };
-
-  const handleDeleteRule = async (ruleId) => {
-    setStatusMsg('');
-    setErrorMsg('');
-    const { error } = await supabase
-      .from('room_price_rules')
-      .delete()
-      .eq('id', ruleId);
-    if (error) {
-      setErrorMsg(error.message);
-    } else {
-      setStatusMsg('Removed calendar price rule.');
-      onDataUpdated();
-    }
-  };
-
-  const handleResetCategory = async () => {
-    setStatusMsg('');
-    setErrorMsg('');
-    const { error: ruleErr } = await supabase
-      .from('room_price_rules')
-      .delete()
-      .eq('room_id', currentRoom.id);
-    if (ruleErr) {
-      setErrorMsg(ruleErr.message);
-      return;
-    }
-    setStatusMsg(`Cleared all custom calendar rules for ${currentRoom.name}.`);
-    onDataUpdated();
-  };
-
-  const handleFileUpload = async (e) => {
-    const files = Array.from(e.target.files || []);
-    if (!files.length) return;
-    setStatusMsg('');
-    setErrorMsg('');
-    setUploading(true);
-
-    try {
-      for (const file of files) {
-        const ext = file.name.split('.').pop() || 'jpg';
-        const filePath = `${currentRoom.propertyId}/${currentRoom.id}/${Date.now()}-${Math.random()
-          .toString(36)
-          .slice(2, 7)}.${ext}`;
-
-        const { error: upErr } = await supabase.storage
-          .from('room-images')
-          .upload(filePath, file, { upsert: true });
-        if (upErr) throw upErr;
-
-        const {
-          data: { publicUrl },
-        } = supabase.storage.from('room-images').getPublicUrl(filePath);
-
-        const { error: dbErr } = await supabase.from('room_images').insert({
-          room_id: currentRoom.id,
-          property_id: currentRoom.propertyId,
-          image_url: publicUrl,
-          label: photoLabel.trim() || 'Room Photo',
-          sort_order: currentDbImages.length,
-        });
-        if (dbErr) throw dbErr;
-      }
-      setStatusMsg(
-        `Uploaded ${files.length} image(s) for ${currentRoom.name}. Live on website!`
-      );
-      onDataUpdated();
-    } catch (err) {
-      setErrorMsg(err.message || 'Image upload failed.');
-    } finally {
-      setUploading(false);
-      e.target.value = '';
-    }
-  };
-
-  const handleDeleteImage = async (imgRow) => {
-    setStatusMsg('');
-    setErrorMsg('');
-    const { error } = await supabase
-      .from('room_images')
-      .delete()
-      .eq('id', imgRow.id);
-    if (error) {
-      setErrorMsg(error.message);
-    } else {
-      setStatusMsg('Removed uploaded image.');
-      onDataUpdated();
-    }
-  };
-
-  // Calendar grid days for viewMonth
-  const year = viewMonth.getFullYear();
-  const month = viewMonth.getMonth();
-  const firstDayOffset = new Date(year, month, 1).getDay();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const monthLabel = viewMonth.toLocaleString('en-IN', {
-    month: 'long',
-    year: 'numeric',
-  });
-
-  if (!supabase) {
+  if (checking) {
     return (
-      <div className="max-w-xl mx-auto my-12 p-6 rounded-2xl bg-white border border-red-200 text-center">
-        <p className="font-bold text-[#7A121D]">Supabase environment variables not configured.</p>
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-cream">
+        <span className="flex h-14 w-14 items-center justify-center rounded-3xl bg-gradient-to-br from-[#7A121D] to-[#B45309] text-white shadow-lg">
+          <BedDouble className="h-6 w-6" />
+        </span>
+        <div className="flex items-center gap-2 text-xs font-bold text-mocha">
+          <Spinner className="h-4 w-4 text-crimson" />
+          Opening the control room…
+        </div>
       </div>
     );
   }
 
+  if (!session) {
+    return (
+      <>
+        <AdminLogin
+          onLogin={handleLogin}
+          loading={authLoading}
+          error={authError}
+          onExit={onExitAdmin}
+          configured={Boolean(supabase)}
+        />
+        <ToastViewport toasts={toasts} onDismiss={dismissToast} />
+      </>
+    );
+  }
+
+  const currentPrice = Number(category?.base_price) || 0;
+  const property = PROPERTIES[propertyId];
+
   return (
-    <section className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[#DFCBB9]">
-        <div>
-          <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#7A121D] text-[#FDE68A] text-[10px] font-bold uppercase tracking-wider mb-1">
-            Rudrik Stays CMS
-          </span>
-          <h1 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#291D18]">
-            Admin Portal &mdash; Images &amp; Dynamic Pricing
-          </h1>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onExitAdmin}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#DFCBB9] bg-white hover:bg-[#FCF7F1] text-xs font-bold text-[#291D18] cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4 text-[#7A121D]" />
-            <span>Back to Website</span>
-          </button>
-
-          {session && (
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#291D18] text-white text-xs font-bold cursor-pointer"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>Sign Out</span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      {!session ? (
-        <form
-          onSubmit={handleLogin}
-          className="max-w-md mx-auto bg-white rounded-3xl border border-[#DFCBB9] p-6 sm:p-8 shadow-xl space-y-4"
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#7A121D] to-[#B45309] text-white flex items-center justify-center">
-              <Lock className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="font-serif-display text-xl font-bold text-[#291D18]">
-                Admin Sign In
-              </h2>
-              <p className="text-xs text-[#5C4B45]">
-                Manage Tarapith &amp; Purulia room photos and calendar rates
+    <div className="min-h-screen bg-[#F7F1EA] text-espresso">
+      <header className="border-b border-border-warm/60 bg-[#F7F1EA]">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#5B0F18] via-[#7A121D] to-[#B45309] text-white shadow-md">
+              <BedDouble className="h-5 w-5" />
+            </span>
+            <div className="min-w-0">
+              <p className="truncate font-serif-display text-base font-bold leading-none text-espresso">
+                Rudrik
+              </p>
+              <p className="mt-1 text-[9px] font-extrabold uppercase tracking-[0.2em] text-crimson/70">
+                Room control
               </p>
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-bold text-[#5C4B45] mb-1">
-              Admin Email
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="w-full rounded-xl border border-[#DFCBB9] px-3.5 py-2.5 text-sm font-semibold text-[#291D18]"
-            />
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onExitAdmin}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-border-warm bg-white px-2.5 py-2 text-[11px] font-bold text-espresso transition hover:border-crimson/40 hover:text-crimson cursor-pointer sm:px-3"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">View website</span>
+              <span className="sm:hidden">Site</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              title="Sign out"
+              aria-label="Sign out"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border-warm bg-white text-espresso transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
           </div>
+        </div>
+      </header>
 
-          <div>
-            <label className="block text-xs font-bold text-[#5C4B45] mb-1">
-              Password
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter admin password"
-              required
-              className="w-full rounded-xl border border-[#DFCBB9] px-3.5 py-2.5 text-sm font-semibold text-[#291D18]"
-            />
-          </div>
-
-          {authError && (
-            <p className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5">
-              {authError}
+      <main className="mx-auto max-w-5xl px-4 pb-24 pt-3 sm:px-6 sm:pt-5">
+        {/* Hero */}
+        <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#2C090E] via-[#5B0F18] to-[#8A3B12] p-5 text-white shadow-lg sm:p-6">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-12 -top-14 h-44 w-44 rounded-full bg-[#F3C98B]/20 blur-2xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-[#B45309]/25 blur-2xl"
+          />
+          <div className="relative">
+            <p className="text-[9px] font-extrabold uppercase tracking-[0.24em] text-[#F3C98B]/80">
+              Live website control
             </p>
-          )}
+            <h1 className="mt-1 font-serif-display text-[26px] font-bold leading-tight sm:text-3xl">
+              Manage your rooms
+            </h1>
+            <p className="mt-1 max-w-md text-[11px] leading-relaxed text-white/70 sm:text-xs">
+              Change prices, add date ranges and update photos. Everything saves
+              instantly to the live site.
+            </p>
 
-          <button
-            type="submit"
-            disabled={authLoading}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-[#7A121D] to-[#B45309] text-white text-sm font-bold shadow-md cursor-pointer disabled:opacity-60"
-          >
-            {authLoading ? 'Signing In...' : 'Sign In to Admin Portal'}
-          </button>
-        </form>
-      ) : (
-        <div className="space-y-6">
-          {/* Property & Room Category Selector */}
-          <div className="bg-white rounded-3xl border border-[#DFCBB9] p-4 sm:p-6 shadow-md space-y-4">
-            <div className="grid grid-cols-2 gap-3">
-              {['tarapith', 'purulia'].map((propId) => {
-                const active = selectedProperty === propId;
-                const prop = PROPERTIES[propId];
+            <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] font-bold">
+              <span className="rounded-full bg-white/10 px-2.5 py-1 ring-1 ring-white/15">
+                {ALL_ROOMS.length} rooms
+              </span>
+              <span className="rounded-full bg-white/10 px-2.5 py-1 ring-1 ring-white/15">
+                {upcomingRules.length} special rate{upcomingRules.length === 1 ? '' : 's'}
+              </span>
+              <span className="rounded-full bg-white/10 px-2.5 py-1 ring-1 ring-white/15">
+                {allImages.length} uploaded photo{allImages.length === 1 ? '' : 's'}
+              </span>
+              {nextRule && (
+                <span className="rounded-full bg-[#F3C98B]/15 px-2.5 py-1 text-[#FCE3B8] ring-1 ring-[#F3C98B]/30">
+                  Next · {shortDate(nextRule.start_date)} · {formatINR(nextRule.price)}
+                </span>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* Property picker */}
+        <section className="mt-4">
+          <div className="flex items-center justify-between px-0.5">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-mocha">
+              Choose property
+            </p>
+            <p className="text-[10px] font-semibold text-mocha/60">
+              {propertyRooms.length} rooms
+            </p>
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            {Object.values(PROPERTIES).map((propertyItem) => {
+              const active = propertyId === propertyItem.id;
+              const Icon = propertyItem.id === 'tarapith' ? Building2 : Trees;
+              const accent =
+                propertyItem.id === 'tarapith' ? 'text-crimson' : 'text-emerald-700';
+              return (
+                <button
+                  key={propertyItem.id}
+                  type="button"
+                  onClick={() => handlePropertyChange(propertyItem.id)}
+                  aria-pressed={active}
+                  className={cn(
+                    'relative flex items-center gap-2.5 rounded-2xl border p-2.5 text-left transition cursor-pointer sm:p-3',
+                    active
+                      ? 'border-crimson/50 bg-white shadow-md ring-1 ring-crimson/10'
+                      : 'border-border-warm/70 bg-white/60 hover:border-crimson/30 hover:bg-white'
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-10 sm:w-10',
+                      active
+                        ? propertyItem.id === 'tarapith'
+                          ? 'bg-crimson text-white'
+                          : 'bg-emerald-600 text-white'
+                        : 'bg-cream text-mocha ring-1 ring-border-warm'
+                    )}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-xs font-extrabold leading-tight text-espresso sm:text-[13px]">
+                      {propertyItem.name}
+                    </span>
+                    <span className="mt-0.5 flex items-center gap-0.5 truncate text-[9px] font-semibold text-mocha">
+                      <MapPin className="h-2.5 w-2.5 shrink-0" />
+                      {propertyItem.location}
+                    </span>
+                  </span>
+                  {active && (
+                    <span className={cn('shrink-0', accent)}>
+                      <Check className="h-4 w-4" />
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Room picker */}
+        <section className="mt-4">
+          <div className="flex items-center justify-between gap-2 px-0.5">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-mocha">
+              Choose a room
+            </p>
+            <div className="relative w-36 sm:w-52">
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-mocha/60" />
+              <input
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search rooms"
+                aria-label="Search rooms"
+                className="w-full rounded-xl border border-border-warm bg-white py-1.5 pl-7 pr-2.5 text-[11px] font-semibold text-espresso outline-none transition placeholder:font-normal placeholder:text-mocha/55 focus:border-crimson focus:ring-2 focus:ring-crimson/15"
+              />
+            </div>
+          </div>
+
+          {roomCards.length === 0 ? (
+            <p className="mt-2 rounded-2xl border border-dashed border-border-warm bg-white/60 px-3 py-5 text-center text-[11px] font-semibold text-mocha">
+              No rooms match “{search}”.
+            </p>
+          ) : (
+            <div className="mt-2 -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:-mx-6 sm:px-6 [&::-webkit-scrollbar]:hidden">
+              {roomCards.map(({ room, price, ruleCount, photoCount, cover }) => {
+                const active = room.id === currentRoom.id;
                 return (
                   <button
-                    key={propId}
+                    key={room.id}
                     type="button"
-                    onClick={() => handlePropertySwitch(propId)}
-                    className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition-all cursor-pointer ${
+                    onClick={() => setRoomId(room.id)}
+                    aria-pressed={active}
+                    className={cn(
+                      'group w-[210px] shrink-0 snap-start overflow-hidden rounded-2xl border bg-white text-left shadow-sm transition cursor-pointer sm:w-[232px]',
                       active
-                        ? propId === 'tarapith'
-                          ? 'bg-[#FFF5F5] border-[#7A121D] shadow-sm'
-                          : 'bg-[#ECFDF5] border-[#15803D] shadow-sm'
-                        : 'bg-[#FCF7F1] border-[#DFCBB9] opacity-80 hover:opacity-100'
-                    }`}
+                        ? 'border-crimson ring-2 ring-crimson/20'
+                        : 'border-border-warm/80 hover:-translate-y-0.5 hover:border-crimson/30 hover:shadow-md'
+                    )}
                   >
-                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#B45309]">
-                      {prop.location}
-                    </p>
-                    <p className="font-serif-display text-sm sm:text-lg font-bold text-[#291D18]">
-                      {prop.fullName}
-                    </p>
+                    <div className="relative h-20 w-full overflow-hidden bg-cream sm:h-24">
+                      <img
+                        src={cover}
+                        alt={room.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent" />
+                      <p className="absolute inset-x-2 bottom-1.5 truncate text-[11px] font-extrabold text-white">
+                        {room.name}
+                      </p>
+                      {active && (
+                        <span className="absolute right-1.5 top-1.5 rounded-full bg-white/95 px-1.5 py-0.5 text-[8px] font-extrabold uppercase tracking-wide text-crimson">
+                          Editing
+                        </span>
+                      )}
+                    </div>
+                    <div className="px-2.5 pb-2.5 pt-2">
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="truncate text-[9px] font-bold uppercase tracking-wide text-mocha">
+                          {room.tier}
+                        </span>
+                        <span
+                          className={cn(
+                            'shrink-0 text-[11px] font-extrabold',
+                            price > 0 ? 'text-espresso' : 'text-amber-700'
+                          )}
+                        >
+                          {price > 0 ? formatINR(price) : 'No rate'}
+                        </span>
+                      </div>
+                      <div className="mt-1 flex items-center gap-1.5 text-[9px] font-semibold text-mocha/70">
+                        {ruleCount > 0 && (
+                          <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-emerald-700">
+                            {ruleCount} special
+                          </span>
+                        )}
+                        <span className="inline-flex items-center gap-0.5">
+                          <Camera className="h-2.5 w-2.5" />
+                          {photoCount}
+                        </span>
+                      </div>
+                    </div>
                   </button>
                 );
               })}
             </div>
-
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#5C4B45] mb-2">
-                Select Room / Cottage Category:
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {propertyRooms.map((room) => {
-                  const active = room.id === currentRoom.id;
-                  return (
-                    <button
-                      key={room.id}
-                      type="button"
-                      onClick={() => setSelectedRoomId(room.id)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                        active
-                          ? 'bg-[#7A121D] text-white border-[#7A121D] shadow-xs'
-                          : 'bg-[#FCF7F1] text-[#291D18] border-[#DFCBB9] hover:border-[#7A121D]/50'
-                      }`}
-                    >
-                      {room.name}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Mode Tabs */}
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => setActiveTab('pricing')}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer ${
-                activeTab === 'pricing'
-                  ? 'bg-[#7A121D] text-white shadow-md'
-                  : 'bg-white border border-[#DFCBB9] text-[#291D18]'
-              }`}
-            >
-              <IndianRupee className="w-4 h-4" />
-              <span>Prices &amp; Date Calendar</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('images')}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer ${
-                activeTab === 'images'
-                  ? 'bg-[#15803D] text-white shadow-md'
-                  : 'bg-white border border-[#DFCBB9] text-[#291D18]'
-              }`}
-            >
-              <ImagePlus className="w-4 h-4" />
-              <span>Upload Category Photos ({currentDbImages.length})</span>
-            </button>
-          </div>
-
-          {statusMsg && (
-            <div className="p-3 rounded-xl bg-[#ECFDF5] border border-[#15803D]/30 text-xs sm:text-sm font-semibold text-[#15803D]">
-              {statusMsg}
-            </div>
           )}
-          {errorMsg && (
-            <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm font-semibold text-red-700">
-              {errorMsg}
-            </div>
-          )}
+        </section>
 
-          {activeTab === 'pricing' ? (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              {/* Left: Base Price + Add Calendar Range Form */}
-              <div className="lg:col-span-5 space-y-5">
-                <form
-                  onSubmit={handleSaveBasePrice}
-                  className="bg-white rounded-2xl border border-[#DFCBB9] p-5 shadow-sm space-y-3"
+        {/* Sticky tabs */}
+        <div className="sticky top-0 z-30 -mx-4 mt-4 border-y border-border-warm/60 bg-[#F7F1EA]/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
+          <div
+            className="grid grid-cols-2 gap-1 rounded-2xl border border-border-warm/80 bg-white p-1 shadow-sm"
+            role="tablist"
+            aria-label="Admin sections"
+          >
+            {TABS.map((item) => {
+              const Icon = item.icon;
+              const active = tab === item.id;
+              const count = item.id === 'pricing' ? rules.length : visiblePhotoCount;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setTab(item.id)}
+                  className={cn(
+                    'flex items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-[11px] font-extrabold transition cursor-pointer sm:text-xs',
+                    active
+                      ? 'bg-gradient-to-r from-[#7A121D] to-[#B45309] text-white shadow-sm'
+                      : 'text-mocha hover:bg-cream hover:text-espresso'
+                  )}
                 >
-                  <h3 className="font-serif-display text-lg font-bold text-[#291D18]">
-                    Default Nightly Rate &mdash; {currentRoom.name}
-                  </h3>
-                  <div className="flex gap-2">
-                    <input
-                      type="number"
-                      min="0"
-                      value={basePriceInput}
-                      onChange={(e) => setBasePriceInput(e.target.value)}
-                      placeholder="e.g. 1500"
-                      className="flex-1 rounded-xl border border-[#DFCBB9] px-3.5 py-2.5 text-sm font-bold text-[#291D18]"
-                      required
-                    />
-                    <button
-                      type="submit"
-                      disabled={savingBase}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#7A121D] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
-                    >
-                      <Save className="w-4 h-4" />
-                      <span>{savingBase ? 'Saving...' : 'Save'}</span>
-                    </button>
-                  </div>
-                </form>
-
-                <form
-                  onSubmit={handleAddPriceRule}
-                  className="bg-white rounded-2xl border border-[#DFCBB9] p-5 shadow-sm space-y-3"
-                >
-                  <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-[#B45309]" />
-                    <h3 className="font-serif-display text-lg font-bold text-[#291D18]">
-                      Set Upcoming Date Range Price
-                    </h3>
-                  </div>
-                  <p className="text-xs text-[#5C4B45]">
-                    Example: 10th to 20th = ₹5,000, 20th to 30th = ₹10,000.
-                  </p>
-
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <div>
-                      <label className="block text-[11px] font-bold text-[#5C4B45] mb-1">
-                        From Date
-                      </label>
-                      <input
-                        type="date"
-                        value={startDate}
-                        onChange={(e) => setStartDate(e.target.value)}
-                        className="w-full rounded-xl border border-[#DFCBB9] px-2.5 py-2 text-xs font-semibold"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-bold text-[#5C4B45] mb-1">
-                        To Date
-                      </label>
-                      <input
-                        type="date"
-                        value={endDate}
-                        min={startDate}
-                        onChange={(e) => setEndDate(e.target.value)}
-                        className="w-full rounded-xl border border-[#DFCBB9] px-2.5 py-2 text-xs font-semibold"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <div>
-                      <label className="block text-[11px] font-bold text-[#5C4B45] mb-1">
-                        Price (₹ / night)
-                      </label>
-                      <input
-                        type="number"
-                        min="1"
-                        value={rulePrice}
-                        onChange={(e) => setRulePrice(e.target.value)}
-                        placeholder="e.g. 5000"
-                        className="w-full rounded-xl border border-[#DFCBB9] px-3 py-2 text-xs font-bold"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-bold text-[#5C4B45] mb-1">
-                        Label (Optional)
-                      </label>
-                      <input
-                        type="text"
-                        value={ruleLabel}
-                        onChange={(e) => setRuleLabel(e.target.value)}
-                        placeholder="e.g. Festive Rate"
-                        className="w-full rounded-xl border border-[#DFCBB9] px-3 py-2 text-xs font-semibold"
-                      />
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={savingRule}
-                    className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-r from-[#15803D] to-[#16A34A] text-white text-xs font-bold shadow-sm cursor-pointer disabled:opacity-60"
+                  <Icon className="h-3.5 w-3.5" />
+                  {item.label}
+                  <span
+                    className={cn(
+                      'rounded-full px-1.5 py-0.5 text-[9px] font-extrabold',
+                      active ? 'bg-white/20 text-white' : 'bg-cream text-mocha'
+                    )}
                   >
-                    <Plus className="w-4 h-4" />
-                    <span>{savingRule ? 'Adding...' : 'Apply Calendar Price Rule'}</span>
-                  </button>
-                </form>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-                {/* Active Date Rules List */}
-                {currentRules.length > 0 && (
-                  <div className="bg-white rounded-2xl border border-[#DFCBB9] p-4 shadow-sm space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#7A121D]">
-                        Active Date Rules ({currentRules.length})
-                      </h4>
-                      <button
-                        type="button"
-                        onClick={handleResetCategory}
-                        className="text-[11px] font-bold text-red-700 hover:underline cursor-pointer"
-                      >
-                        Reset All Rules
-                      </button>
-                    </div>
-                    {currentRules.map((rule) => (
-                      <div
-                        key={rule.id}
-                        className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#FCF7F1] border border-[#DFCBB9] text-xs"
-                      >
-                        <div>
-                          <p className="font-bold text-[#291D18]">
-                            {rule.start_date} &rarr; {rule.end_date}
-                          </p>
-                          <p className="text-[#15803D] font-bold">
-                            {formatINR(rule.price)}/night &bull; {rule.label}
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteRule(rule.id)}
-                          aria-label="Delete price rule"
-                          className="p-1.5 rounded-lg text-red-600 hover:bg-red-50 cursor-pointer"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Right: Visual Pricing Calendar */}
-              <div className="lg:col-span-7 bg-white rounded-2xl border border-[#DFCBB9] p-5 shadow-sm">
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <h3 className="font-serif-display text-lg font-bold text-[#291D18]">
-                    Rate Calendar &mdash; {monthLabel}
-                  </h3>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setViewMonth(new Date(year, month - 1, 1))
-                      }
-                      className="p-1.5 rounded-lg border border-[#DFCBB9] hover:bg-[#FCF7F1] cursor-pointer"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setViewMonth(new Date(year, month + 1, 1))
-                      }
-                      className="p-1.5 rounded-lg border border-[#DFCBB9] hover:bg-[#FCF7F1] cursor-pointer"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-7 gap-1.5 text-center text-[10px] font-bold text-[#5C4B45] mb-1.5">
-                  {WEEKDAYS.map((wd) => (
-                    <div key={wd}>{wd}</div>
-                  ))}
-                </div>
-
-                <div className="grid grid-cols-7 gap-1.5">
-                  {Array.from({ length: firstDayOffset }).map((_, idx) => (
-                    <div key={`empty-${idx}`} />
-                  ))}
-                  {Array.from({ length: daysInMonth }).map((_, idx) => {
-                    const dayNum = idx + 1;
-                    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(
-                      dayNum
-                    ).padStart(2, '0')}`;
-                    const info = getEffectivePriceForDate(
-                      currentRoom.id,
-                      currentBasePrice,
-                      currentRules,
-                      dateStr
-                    );
-                    return (
-                      <div
-                        key={dateStr}
-                        className={`rounded-xl p-1.5 sm:p-2 border text-center ${
-                          info.isCustomDateRate
-                            ? 'bg-[#FFF5F5] border-[#7A121D]/45'
-                            : 'bg-[#FCF7F1] border-[#DFCBB9]/80'
-                        }`}
-                      >
-                        <p className="text-[10px] font-bold text-[#5C4B45]">
-                          {dayNum}
-                        </p>
-                        <p
-                          className={`text-[10px] sm:text-xs font-extrabold mt-0.5 truncate ${
-                            info.isCustomDateRate
-                              ? 'text-[#7A121D]'
-                              : 'text-[#15803D]'
-                          }`}
-                        >
-                          {info.price > 0 ? `₹${info.price.toLocaleString('en-IN')}` : '—'}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+        {/* Workspace */}
+        <section id="room-workspace" className="mt-4">
+          <div className="mb-3 flex items-end justify-between gap-2 px-0.5">
+            <div className="min-w-0">
+              <p className="flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-[0.16em] text-crimson/70">
+                <MapPin className="h-2.5 w-2.5" />
+                {property.name}
+              </p>
+              <h2 className="mt-0.5 truncate font-serif-display text-xl font-bold leading-tight text-espresso sm:text-2xl">
+                {currentRoom.name}
+              </h2>
             </div>
-          ) : (
-            <div className="bg-white rounded-2xl border border-[#DFCBB9] p-5 sm:p-6 shadow-sm space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#DFCBB9]">
-                <div className="flex-1">
-                  <label className="block text-xs font-bold text-[#5C4B45] mb-1">
-                    Photo Label (e.g. Double Bed, Washroom, Balcony)
-                  </label>
-                  <input
-                    type="text"
-                    value={photoLabel}
-                    onChange={(e) => setPhotoLabel(e.target.value)}
-                    className="w-full sm:max-w-xs rounded-xl border border-[#DFCBB9] px-3.5 py-2 text-xs font-semibold"
-                  />
-                </div>
-
-                <label className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#15803D] to-[#16A34A] text-white text-xs font-bold shadow-md cursor-pointer">
-                  <Upload className="w-4 h-4" />
-                  <span>{uploading ? 'Uploading...' : `Upload Images for ${currentRoom.name}`}</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    disabled={uploading}
-                    onChange={handleFileUpload}
-                    className="hidden"
-                  />
-                </label>
-              </div>
-
-              {currentDbImages.length === 0 ? (
-                <p className="text-xs sm:text-sm text-[#5C4B45] py-6 text-center">
-                  No custom Supabase photos uploaded yet for <strong>{currentRoom.name}</strong>. Upload photos above to add them live to this category!
-                </p>
+            <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
+              <Badge tone="crimson">{currentRoom.tier}</Badge>
+              {currentPrice > 0 ? (
+                <Badge tone="green">{formatINR(currentPrice)} / night</Badge>
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  {currentDbImages.map((imgRow) => (
-                    <div
-                      key={imgRow.id}
-                      className="relative rounded-2xl overflow-hidden border border-[#DFCBB9] bg-[#FCF7F1]"
-                    >
-                      <img
-                        src={imgRow.src}
-                        alt={imgRow.label}
-                        className="w-full h-36 object-cover"
-                      />
-                      <div className="p-2 flex items-center justify-between gap-1">
-                        <span className="text-[11px] font-bold text-[#291D18] truncate">
-                          {imgRow.label}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteImage(imgRow)}
-                          aria-label="Delete uploaded image"
-                          className="p-1 rounded-lg text-red-600 hover:bg-red-50 cursor-pointer shrink-0"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <Badge tone="amber">No base rate</Badge>
               )}
             </div>
-          )}
-        </div>
-      )}
-    </section>
+          </div>
+
+          <div className="min-w-0">
+            {tab === 'pricing' ? (
+              <AdminPricing
+                room={currentRoom}
+                category={category}
+                rules={rules}
+                notify={notify}
+                onRefresh={handleRefresh}
+              />
+            ) : (
+              <AdminPhotos
+                room={currentRoom}
+                category={category}
+                images={images}
+                notify={notify}
+                onRefresh={handleRefresh}
+              />
+            )}
+          </div>
+        </section>
+
+        <p className="mt-6 flex items-center justify-center gap-1.5 text-[10px] font-semibold text-mocha/50">
+          <CalendarDays className="h-3 w-3" />
+          Changes are live the moment you save.
+        </p>
+      </main>
+
+      <ToastViewport toasts={toasts} onDismiss={dismissToast} />
+    </div>
   );
 }

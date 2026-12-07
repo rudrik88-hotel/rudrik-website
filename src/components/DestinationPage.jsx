@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { PROPERTIES, LOCAL_GUIDES, GUEST_REVIEWS } from '../data/properties';
 import { formatINR, getEffectivePriceForDate, getTodayIso } from '../lib/supabase';
+import { getRoomGallery } from '../lib/roomGallery';
 import BookingBar from './BookingBar';
 
 const DESTINATION_PHOTOS = {
@@ -230,7 +231,9 @@ export default function DestinationPage({
             const dbCat = liveData.categoriesById?.[room.id];
             const rules = liveData.rulesByRoom?.[room.id] || [];
             const uploadedImgs = liveData.imagesByRoom?.[room.id] || [];
-            const cardImg = uploadedImgs[0]?.src || room.image;
+            const hiddenImgs = dbCat?.hidden_images || [];
+            const cardImg =
+              getRoomGallery(room, uploadedImgs, hiddenImgs)[0]?.src || room.image;
             const priceInfo = getEffectivePriceForDate(
               room.id,
               dbCat?.base_price,
@@ -544,7 +547,13 @@ export default function DestinationPage({
               <X className="w-5 h-5" />
             </button>
             <img
-              src={detailRoom.image}
+              src={
+                getRoomGallery(
+                  detailRoom,
+                  liveData.imagesByRoom?.[detailRoom.id] || [],
+                  liveData.categoriesById?.[detailRoom.id]?.hidden_images || []
+                )[0]?.src || detailRoom.image
+              }
               alt={detailRoom.name}
               className="w-full h-48 object-cover"
             />

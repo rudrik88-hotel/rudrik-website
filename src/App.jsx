@@ -69,6 +69,14 @@ export default function App() {
       setSelectedPropertyId(page);
       setSelectedRoomName(PROPERTIES[page].rooms[0].name);
     }
+    if (typeof window !== 'undefined' && window.history?.replaceState) {
+      const basePath = window.location.pathname;
+      if (page === 'admin') {
+        window.history.replaceState({}, '', `${basePath}?admin=1`);
+      } else if (new URLSearchParams(window.location.search).get('admin') === '1') {
+        window.history.replaceState({}, '', basePath);
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -84,16 +92,20 @@ export default function App() {
     scrollToSection('booking-bar');
   };
 
+  const isAdmin = activePage === 'admin';
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F2E6D8] text-[#291D18] overflow-x-clip">
-      <ScrollProgress />
-      <AnnouncementBanner />
-      <Header
-        activePage={activePage}
-        onNavigatePage={handleNavigatePage}
-        onNavigateSection={scrollToSection}
-        onBookDirectClick={() => scrollToSection('booking-bar')}
-      />
+      {!isAdmin && <ScrollProgress />}
+      {!isAdmin && <AnnouncementBanner />}
+      {!isAdmin && (
+        <Header
+          activePage={activePage}
+          onNavigatePage={handleNavigatePage}
+          onNavigateSection={scrollToSection}
+          onBookDirectClick={() => scrollToSection('booking-bar')}
+        />
+      )}
 
       <main className="flex-1">
         {activePage === 'home' ? (
@@ -155,13 +167,17 @@ export default function App() {
         )}
       </main>
 
-      <Footer
-        onChatWhatsAppClick={() => scrollToSection('booking-bar')}
-        onOpenAdmin={() => handleNavigatePage('admin')}
-      />
+      {!isAdmin && (
+        <Footer
+          onChatWhatsAppClick={() => scrollToSection('booking-bar')}
+          onOpenAdmin={() => handleNavigatePage('admin')}
+        />
+      )}
 
       {/* Unified Official WhatsApp Floating Button & Booking Toggle */}
-      <FloatingWhatsApp onBookDirectClick={() => scrollToSection('booking-bar')} />
+      {!isAdmin && (
+        <FloatingWhatsApp onBookDirectClick={() => scrollToSection('booking-bar')} />
+      )}
     </div>
   );
 }

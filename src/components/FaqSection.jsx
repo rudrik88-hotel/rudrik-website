@@ -16,7 +16,7 @@ const FAQS = [
     propertyId: 'tarapith',
     question: 'What are the check-in and check-out times at Hotel Rudrik (Tarapith)?',
     answer:
-      'Standard check-in at Hotel Rudrik, Tarapith is 12:00 PM and check-out is 11:00 AM. You can request early check-in or flexible timing directly on WhatsApp (+91 70448 33302).',
+      'Standard check-in at Hotel Rudrik, Tarapith is 12:00 PM and check-out is 11:00 AM. You can request early check-in or flexible timing directly on WhatsApp (+91 62913 20733).',
   },
   {
     category: 'Tarapith',
