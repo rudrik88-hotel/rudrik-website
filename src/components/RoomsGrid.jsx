@@ -219,11 +219,29 @@ export default function RoomsGrid({ onCheckAvailability }) {
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-[#FCF7F1] p-2.5 sm:p-3 rounded-2xl border border-[#DFCBB9]">
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-[#7A121D] mr-1">
-                  Room Type:
-                </span>
+            {/* STEP 2: Prominent Tactile Room Category Selector */}
+            <div className="bg-white p-3.5 sm:p-4 rounded-2xl border-2 border-[#7A121D]/25 shadow-md space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#7A121D] animate-pulse" />
+                  <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#7A121D]">
+                    Step 2 &bull; Tap Any Room Type to Switch
+                  </span>
+                </div>
+
+                {tierFilter !== 'All' && (
+                  <button
+                    type="button"
+                    onClick={() => setTierFilter(activeTierMeta.next)}
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FFF5F5] border border-[#7A121D]/30 text-[11px] sm:text-xs font-bold text-[#7A121D] hover:bg-[#7A121D] hover:text-white transition-colors cursor-pointer"
+                  >
+                    <span>Next: {activeTierMeta.next}</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                 {TARAPITH_TIERS.map((tier) => {
                   const active = tierFilter === tier.id;
                   return (
@@ -231,39 +249,46 @@ export default function RoomsGrid({ onCheckAvailability }) {
                       key={tier.id}
                       type="button"
                       onClick={() => setTierFilter(tier.id)}
-                      className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                      className={`px-3 py-2.5 rounded-xl border-2 text-left transition-all cursor-pointer flex items-center justify-between gap-1.5 ${
                         active
-                          ? 'bg-[#7A121D] text-white border-[#7A121D] shadow-xs'
-                          : 'bg-white text-[#291D18] border-[#DFCBB9] hover:border-[#7A121D]/50'
+                          ? 'bg-gradient-to-r from-[#7A121D] to-[#B45309] text-white border-transparent shadow-md scale-[1.01]'
+                          : 'bg-[#FCF7F1] text-[#291D18] border-[#DFCBB9] hover:border-[#7A121D]/60 hover:bg-[#FFF5F5] shadow-2xs'
                       }`}
                     >
-                      {tier.label} ({tier.count})
+                      <span className="text-xs font-bold truncate">{tier.label}</span>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${
+                          active
+                            ? 'bg-white/20 text-[#FDE68A]'
+                            : 'bg-white text-[#7A121D] border border-[#DFCBB9]'
+                        }`}
+                      >
+                        {tier.count}
+                      </span>
                     </button>
                   );
                 })}
                 <button
                   type="button"
                   onClick={() => setTierFilter('All')}
-                  className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                  className={`col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl border-2 text-left transition-all cursor-pointer flex items-center justify-between gap-1.5 ${
                     tierFilter === 'All'
-                      ? 'bg-[#291D18] text-[#FDE68A] border-[#291D18] shadow-xs'
-                      : 'bg-white text-[#5C4B45] border-[#DFCBB9] hover:text-[#291D18]'
+                      ? 'bg-[#291D18] text-[#FDE68A] border-[#291D18] shadow-md scale-[1.01]'
+                      : 'bg-[#FCF7F1] text-[#291D18] border-[#DFCBB9] hover:border-[#291D18]/50 hover:bg-[#F2E6D8] shadow-2xs'
                   }`}
                 >
-                  All 9
+                  <span className="text-xs font-bold">View All</span>
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                      tierFilter === 'All'
+                        ? 'bg-[#FDE68A] text-[#291D18]'
+                        : 'bg-white text-[#291D18] border border-[#DFCBB9]'
+                    }`}
+                  >
+                    9
+                  </span>
                 </button>
               </div>
-
-              {tierFilter !== 'All' && (
-                <button
-                  type="button"
-                  onClick={() => setTierFilter(activeTierMeta.next)}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#7A121D] hover:underline cursor-pointer ml-auto"
-                >
-                  <span>Next: {activeTierMeta.next}</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              )}
             </div>
           </div>
         ) : (
