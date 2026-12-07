@@ -625,6 +625,7 @@ export default function RoomsGrid({ onCheckAvailability }) {
               </div>
             </div>
           </div>
+        </div>
         );
       })()}
     </section>
