@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ScrollProgress from './components/ScrollProgress';
 import AnnouncementBanner from './components/AnnouncementBanner';
 import Header from './components/Header';
@@ -7,24 +7,45 @@ import StatsStrip from './components/StatsStrip';
 import RoomsGrid from './components/RoomsGrid';
 import MomentsGallery from './components/MomentsGallery';
 import ExperienceJourney from './components/ExperienceJourney';
-import OrnamentalDivider from './components/OrnamentalDivider';
 import BookingBar from './components/BookingBar';
 import AmenitiesDining from './components/AmenitiesDining';
 import GuidesAndReviews from './components/GuidesAndReviews';
 import LocationsSection from './components/LocationsSection';
 import FaqSection from './components/FaqSection';
 import DestinationPage from './components/DestinationPage';
+import AdminPanel from './components/AdminPanel';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Reveal from './components/Reveal';
 import { PROPERTIES } from './data/properties';
+import { fetchLiveRoomData } from './lib/supabase';
 
 export default function App() {
-  const [activePage, setActivePage] = useState('home'); // 'home' | 'tarapith' | 'purulia'
+  const [activePage, setActivePage] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('admin') === '1' || window.location.hash === '#admin') {
+      return 'admin';
+    }
+    return 'home';
+  }); // 'home' | 'tarapith' | 'purulia' | 'admin'
   const [selectedPropertyId, setSelectedPropertyId] = useState('tarapith');
   const [selectedRoomName, setSelectedRoomName] = useState(
     PROPERTIES.tarapith.rooms[0].name
   );
+  const [liveRoomData, setLiveRoomData] = useState({
+    categoriesById: {},
+    rulesByRoom: {},
+    imagesByRoom: {},
+  });
+
+  const refreshLiveRoomData = async () => {
+    const data = await fetchLiveRoomData();
+    setLiveRoomData(data);
+  };
+
+  useEffect(() => {
+    refreshLiveRoomData();
+  }, []);
 
   const scrollToSection = (id) => {
     const attemptScroll = () => {
@@ -90,7 +111,10 @@ export default function App() {
             </div>
 
             {/* 3. Rooms & Cottages */}
-            <RoomsGrid onCheckAvailability={handleCheckAvailability} />
+            <RoomsGrid
+              onCheckAvailability={handleCheckAvailability}
+              liveData={liveRoomData}
+            />
 
             {/* 4. Smart Amenities, QR Dining & Housekeeping (Separates Rooms from Gallery) */}
             <AmenitiesDining />
@@ -113,6 +137,12 @@ export default function App() {
             <LocationsSection />
             <FaqSection />
           </>
+        ) : activePage === 'admin' ? (
+          <AdminPanel
+            liveData={liveRoomData}
+            onDataUpdated={refreshLiveRoomData}
+            onExitAdmin={() => handleNavigatePage('home')}
+          />
         ) : (
           <DestinationPage
             propertyId={activePage}
@@ -124,7 +154,10 @@ export default function App() {
         )}
       </main>
 
-      <Footer onChatWhatsAppClick={() => scrollToSection('booking-bar')} />
+      <Footer
+        onChatWhatsAppClick={() => scrollToSection('booking-bar')}
+        onOpenAdmin={() => handleNavigatePage('admin')}
+      />
 
       {/* Unified Official WhatsApp Floating Button & Booking Toggle */}
       <FloatingWhatsApp onBookDirectClick={() => scrollToSection('booking-bar')} />

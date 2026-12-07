@@ -11,7 +11,7 @@ import {
 import { PROPERTIES } from '../data/properties';
 import { RudrikLogo } from './Header';
 
-export default function Footer({ onChatWhatsAppClick }) {
+export default function Footer({ onChatWhatsAppClick, onOpenAdmin }) {
   return (
     <div className="mt-8">
       {/* Pre-Footer Maroon CTA Banner */}
@@ -202,7 +202,18 @@ export default function Footer({ onChatWhatsAppClick }) {
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/70">
             <p>&copy; {new Date().getFullYear()} Rudrik Stays. All rights reserved.</p>
-            <p>Privacy Policy &nbsp;|&nbsp; Terms &amp; Conditions</p>
+            <div className="flex items-center gap-3">
+              <span>Privacy Policy &nbsp;|&nbsp; Terms &amp; Conditions</span>
+              {onOpenAdmin && (
+                <button
+                  type="button"
+                  onClick={onOpenAdmin}
+                  className="text-white/60 hover:text-[#FDE68A] underline cursor-pointer"
+                >
+                  Admin Portal
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </footer>

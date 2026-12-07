@@ -14,11 +14,27 @@ import {
   ChevronRight,
   Sparkles,
   Camera,
+  Calendar,
 } from 'lucide-react';
 import { ALL_ROOMS, PROPERTIES } from '../data/properties';
+import { formatINR, getEffectivePriceForDate, getTodayIso } from '../lib/supabase';
 import Reveal from './Reveal';
 
-function getRoomGallery(room) {
+function getRoomGallery(room, uploadedImages = []) {
+  if (Array.isArray(uploadedImages) && uploadedImages.length > 0) {
+    const base =
+      Array.isArray(room.gallery) && room.gallery.length > 0
+        ? room.gallery
+        : [{ src: room.image, label: `${room.name} View` }];
+    const merged = [...uploadedImages, ...base];
+    const seen = new Set();
+    return merged.filter((item) => {
+      if (seen.has(item.src)) return false;
+      seen.add(item.src);
+      return true;
+    });
+  }
+
   if (Array.isArray(room.gallery) && room.gallery.length > 0) {
     return room.gallery;
   }
@@ -85,11 +101,12 @@ const TARAPITH_TIERS = [
   { id: 'Suite', label: 'Family Suite', count: 1, next: 'Standard' },
 ];
 
-export default function RoomsGrid({ onCheckAvailability }) {
+export default function RoomsGrid({ onCheckAvailability, liveData = {} }) {
   const [activeProperty, setActiveProperty] = useState('tarapith');
   const [tierFilter, setTierFilter] = useState('Standard');
   const [detailRoom, setDetailRoom] = useState(null);
   const [modalPhotoIdx, setModalPhotoIdx] = useState(0);
+  const [checkDate, setCheckDate] = useState(getTodayIso());
 
   const openRoomDetails = (room) => {
     setDetailRoom(room);
@@ -327,7 +344,17 @@ export default function RoomsGrid({ onCheckAvailability }) {
           {visibleRooms.map((room) => {
             const prop = PROPERTIES[room.propertyId];
             const isTarapith = room.propertyId === 'tarapith';
-            const roomPhotos = getRoomGallery(room);
+            const uploadedImgs = liveData.imagesByRoom?.[room.id] || [];
+            const roomPhotos = getRoomGallery(room, uploadedImgs);
+            const primaryImg = roomPhotos[0]?.src || room.image;
+            const dbCat = liveData.categoriesById?.[room.id];
+            const rules = liveData.rulesByRoom?.[room.id] || [];
+            const priceInfo = getEffectivePriceForDate(
+              room.id,
+              dbCat?.base_price,
+              rules,
+              getTodayIso()
+            );
 
             return (
               <article
@@ -342,7 +369,7 @@ export default function RoomsGrid({ onCheckAvailability }) {
                   className="relative w-32 sm:w-36 md:w-full h-40 sm:h-44 md:h-48 shrink-0 bg-stone-200 overflow-hidden cursor-pointer group"
                 >
                   <img
-                    src={room.image}
+                    src={primaryImg}
                     alt={`${room.name} at ${prop.fullName}`}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
@@ -365,9 +392,16 @@ export default function RoomsGrid({ onCheckAvailability }) {
                       <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#15803D] text-white text-[10px] font-bold">
                         {prop.googleRating} ★
                       </span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#B45309] truncate">
-                        {room.badge}
-                      </span>
+                      {priceInfo.price > 0 ? (
+                        <span className="px-2 py-0.5 rounded-full bg-[#FFF5F5] border border-[#7A121D]/25 text-[10px] sm:text-xs font-extrabold text-[#7A121D] truncate">
+                          {formatINR(priceInfo.price)}
+                          <span className="font-semibold text-[#5C4B45]">/night</span>
+                        </span>
+                      ) : (
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#B45309] truncate">
+                          {room.badge}
+                        </span>
+                      )}
                     </div>
 
                     <h3 className="font-serif-display text-base sm:text-lg font-bold text-[#291D18] leading-snug truncate">
@@ -448,9 +482,18 @@ export default function RoomsGrid({ onCheckAvailability }) {
 
       {/* Room Detail & Multi-Photo Gallery Modal */}
       {detailRoom && (() => {
-        const gallery = getRoomGallery(detailRoom);
+        const uploadedImgs = liveData.imagesByRoom?.[detailRoom.id] || [];
+        const gallery = getRoomGallery(detailRoom, uploadedImgs);
         const safePhotoIdx = Math.min(modalPhotoIdx, gallery.length - 1);
         const activePhoto = gallery[safePhotoIdx] || gallery[0];
+        const dbCat = liveData.categoriesById?.[detailRoom.id];
+        const rules = liveData.rulesByRoom?.[detailRoom.id] || [];
+        const datePriceInfo = getEffectivePriceForDate(
+          detailRoom.id,
+          dbCat?.base_price,
+          rules,
+          checkDate
+        );
 
         return (
           <div
@@ -552,6 +595,31 @@ export default function RoomsGrid({ onCheckAvailability }) {
               <p className="text-sm text-[#291D18] leading-relaxed">
                 {detailRoom.description}
               </p>
+
+              {/* Live Date-Range Pricing Lookup */}
+              <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#FFF5F5] to-[#FEF3C7]/60 border border-[#7A121D]/20 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#7A121D]">
+                    {datePriceInfo.label}
+                  </p>
+                  <p className="font-serif-display text-lg sm:text-xl font-bold text-[#291D18]">
+                    {datePriceInfo.price > 0
+                      ? `${formatINR(datePriceInfo.price)} / night`
+                      : 'Rate on WhatsApp'}
+                  </p>
+                </div>
+                <label className="flex items-center gap-1.5 text-xs font-bold text-[#5C4B45]">
+                  <Calendar className="w-3.5 h-3.5 text-[#7A121D]" />
+                  <span>Check Date:</span>
+                  <input
+                    type="date"
+                    min={getTodayIso()}
+                    value={checkDate}
+                    onChange={(e) => setCheckDate(e.target.value)}
+                    className="rounded-lg border border-[#DFCBB9] bg-white px-2 py-1 text-xs font-bold text-[#291D18]"
+                  />
+                </label>
+              </div>
 
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#5C4B45] mb-2">

@@ -90,7 +90,14 @@ export const PROPERTIES = {
         badge: 'Deluxe',
         description: 'Upgraded air-conditioned 2-bed Deluxe room with refined interiors, room service, and lift access.',
         highlights: ['2 Beds', 'Deluxe interiors', 'Air-conditioned', 'Room service'],
-        image: '/images/tarapith-executive.jpg',
+        isPortraitGallery: true,
+        image: '/images/tarapith-2bed-dlx-1.jpg?v=1',
+        gallery: [
+          { src: '/images/tarapith-2bed-dlx-1.jpg?v=1', label: 'Deluxe Double Bed' },
+          { src: '/images/tarapith-2bed-dlx-2.jpg?v=1', label: 'Attached Washroom & Geyser' },
+          { src: '/images/tarapith-executive.jpg', label: 'Room & Seating View' },
+          { src: '/images/tarapith-hotel.jpg?v=3', label: 'Hotel Exterior & Lift' },
+        ],
         rateLabel: 'Rate on WhatsApp',
       },
       {
