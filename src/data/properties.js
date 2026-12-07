@@ -62,7 +62,13 @@ export const PROPERTIES = {
         badge: 'Family Value',
         description: 'Practical 4-bed standard room ideal for families and small pilgrim groups traveling together.',
         highlights: ['4 Beds', 'Air-conditioned', 'Lift access', 'Room service'],
-        image: '/images/tarapith-family.jpg',
+        image: '/images/tarapith-4bed-std-1.jpg?v=1',
+        gallery: [
+          { src: '/images/tarapith-4bed-std-1.jpg?v=1', label: '4 Bed Room & AC' },
+          { src: '/images/tarapith-4bed-std-2.png?v=1', label: 'Dual Double Beds' },
+          { src: '/images/tarapith-4bed-std-3.png?v=1', label: 'TV & Dressing Area' },
+          { src: '/images/tarapith-4bed-std-4.jpg?v=1', label: 'Attached Washroom' },
+        ],
         rateLabel: 'Rate on WhatsApp',
       },
       {

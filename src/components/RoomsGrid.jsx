@@ -19,6 +19,10 @@ import { ALL_ROOMS, PROPERTIES } from '../data/properties';
 import Reveal from './Reveal';
 
 function getRoomGallery(room) {
+  if (Array.isArray(room.gallery) && room.gallery.length > 0) {
+    return room.gallery;
+  }
+
   if (room.propertyId === 'tarapith') {
     const candidates = [
       { src: room.image, label: `${room.name} View` },
