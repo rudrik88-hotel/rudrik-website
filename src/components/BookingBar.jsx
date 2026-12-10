@@ -161,8 +161,9 @@ export default function BookingBar({
       setModalOpen(true);
     } catch (err) {
       console.error('EmailJS booking error:', err);
+      const detail = err?.text || err?.message || '';
       setErrorMsg(
-        'Unable to send booking email right now. Please try again or call/WhatsApp our desk directly.'
+        `Unable to send booking email right now${detail ? ` (${detail})` : ''}. Please try again or call/WhatsApp our desk directly.`
       );
     } finally {
       setIsSending(false);
