@@ -1,23 +1,32 @@
 import { useState, useMemo } from 'react';
+import emailjs from '@emailjs/browser';
 import {
   MessageCircle,
   Copy,
   Check,
+  CheckCircle2,
   X,
   AlertCircle,
   Calendar,
-  CalendarCheck,
   BadgePercent,
   Clock,
   BedDouble,
   Users,
   User,
+  Mail,
+  Loader2,
   Sparkles,
   Phone,
   MapPin,
   Coffee,
 } from 'lucide-react';
 import { PROPERTIES } from '../data/properties';
+
+function generateBookingRef(propertyId) {
+  const prefix = propertyId === 'purulia' ? 'PUR' : 'TAR';
+  const rand = Math.floor(1000 + Math.random() * 9000);
+  return `RUD-${prefix}-${rand}`;
+}
 
 function formatDate(d) {
   const year = d.getFullYear();
@@ -52,7 +61,11 @@ export default function BookingBar({
   const [checkOut, setCheckOut] = useState(dayAfterStr);
   const [guests, setGuests] = useState('2 Guests');
   const [guestName, setGuestName] = useState('');
+  const [guestEmail, setGuestEmail] = useState('');
+  const [guestPhone, setGuestPhone] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const [isSending, setIsSending] = useState(false);
+  const [bookingRef, setBookingRef] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -85,32 +98,109 @@ export default function BookingBar({
     setErrorMsg('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!checkIn || !checkOut || nightCount <= 0) {
       setErrorMsg('Check-out date must be at least 1 night after Check-in date.');
       return;
     }
+    if (!guestName.trim()) {
+      setErrorMsg('Please enter your full name.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail.trim())) {
+      setErrorMsg('Please enter a valid email address to receive your booking details.');
+      return;
+    }
+    if (guestPhone.replace(/\D/g, '').length < 7) {
+      setErrorMsg('Please enter a valid phone or WhatsApp number.');
+      return;
+    }
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const customerTemplateId = import.meta.env.VITE_EMAILJS_CUSTOMER_TEMPLATE_ID;
+    const ownerTemplateId = import.meta.env.VITE_EMAILJS_OWNER_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !customerTemplateId || !ownerTemplateId || !publicKey) {
+      setErrorMsg(
+        'Email service is not configured yet. Please add your EmailJS keys to the .env file.'
+      );
+      return;
+    }
+
     setErrorMsg('');
-    setCopied(false);
-    setModalOpen(true);
+    setIsSending(true);
+
+    const refCode = generateBookingRef(selectedPropertyId);
+    setBookingRef(refCode);
+
+    const templateParams = {
+      booking_ref: refCode,
+      property_name: currentProperty.fullName,
+      property_address: currentProperty.address,
+      property_phone: currentProperty.phoneDisplay,
+      room_type: selectedRoomName,
+      check_in: checkIn,
+      check_out: checkOut,
+      nights: nightCount === 1 ? '1 Night' : `${nightCount} Nights`,
+      guests,
+      checkin_time: currentProperty.checkInTime,
+      checkout_time: currentProperty.checkOutTime,
+      guest_name: guestName.trim(),
+      guest_email: guestEmail.trim(),
+      guest_phone: guestPhone.trim(),
+    };
+
+    try {
+      await Promise.all([
+        emailjs.send(serviceId, customerTemplateId, templateParams, { publicKey }),
+        emailjs.send(serviceId, ownerTemplateId, templateParams, { publicKey }),
+      ]);
+      setCopied(false);
+      setModalOpen(true);
+    } catch (err) {
+      console.error('EmailJS booking error:', err);
+      setErrorMsg(
+        'Unable to send booking email right now. Please try again or call/WhatsApp our desk directly.'
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const inquiryMessage = useMemo(() => {
     const nightsText = nightCount === 1 ? '1 Night' : `${nightCount} Nights`;
+    const refLine = bookingRef ? `Booking Ref: ${bookingRef}\n` : '';
     const nameLine = guestName.trim() ? `Guest Name: ${guestName.trim()}\n` : '';
+    const emailLine = guestEmail.trim() ? `Email: ${guestEmail.trim()}\n` : '';
+    const phoneLine = guestPhone.trim() ? `Phone: ${guestPhone.trim()}\n` : '';
     return (
       `Namaste Rudrik Stays Desk,\n` +
       `I would like to check room availability & direct booking tariff:\n\n` +
+      refLine +
       `Property: ${currentProperty.fullName}\n` +
       `Stay Type: ${selectedRoomName}\n` +
       `Check-in: ${checkIn}\n` +
       `Check-out: ${checkOut} (${nightsText})\n` +
       `Guests: ${guests}\n` +
       nameLine +
+      emailLine +
+      phoneLine +
       `\nPlease share availability and best direct rate. Thank you!`
     );
-  }, [currentProperty.fullName, selectedRoomName, checkIn, checkOut, nightCount, guests, guestName]);
+  }, [
+    bookingRef,
+    currentProperty.fullName,
+    selectedRoomName,
+    checkIn,
+    checkOut,
+    nightCount,
+    guests,
+    guestName,
+    guestEmail,
+    guestPhone,
+  ]);
 
   const whatsappUrl = `https://wa.me/${currentProperty.phoneRaw}?text=${encodeURIComponent(
     inquiryMessage
@@ -170,7 +260,7 @@ export default function BookingBar({
             Reserve Your Stay Directly
           </h2>
           <p className="hidden sm:block text-sm text-white/80 mt-1.5">
-            Zero OTA commission &bull; Instant WhatsApp inquiry to our on-site reception
+            Zero OTA commission &bull; Instant email confirmation &amp; direct desk inquiry
           </p>
         </div>
 
@@ -232,7 +322,7 @@ export default function BookingBar({
 
               <div className="flex items-center gap-2 text-white/90">
                 <BadgePercent className="w-3.5 h-3.5 text-[#FDE68A] shrink-0" />
-                <span>Direct WhatsApp Desk &bull; Best Rate Guarantee</span>
+                <span>Direct Desk &bull; Email &amp; WhatsApp Support</span>
               </div>
             </div>
           </div>
@@ -446,15 +536,65 @@ export default function BookingBar({
                   className="flex items-center gap-1.5 text-[11px] font-bold text-[#5C4B45] mb-1.5"
                 >
                   <User className="w-3.5 h-3.5 text-[#7A121D]" />
-                  Your Name (Optional)
+                  Your Name *
                 </label>
                 <input
                   id="booking-name"
                   type="text"
                   placeholder="Enter full name"
                   value={guestName}
-                  onChange={(e) => setGuestName(e.target.value)}
+                  onChange={(e) => {
+                    setGuestName(e.target.value);
+                    setErrorMsg('');
+                  }}
                   className="w-full min-h-[44px] rounded-xl border border-[#DFCBB9] bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-[#291D18] placeholder:text-[#5C4B45]/50 focus:outline-none focus:ring-2 focus:ring-[#7A121D]"
+                  required
+                />
+              </div>
+
+              {/* Guest Email */}
+              <div>
+                <label
+                  htmlFor="booking-email"
+                  className="flex items-center gap-1.5 text-[11px] font-bold text-[#5C4B45] mb-1.5"
+                >
+                  <Mail className="w-3.5 h-3.5 text-[#7A121D]" />
+                  Email Address *
+                </label>
+                <input
+                  id="booking-email"
+                  type="email"
+                  placeholder="you@example.com"
+                  value={guestEmail}
+                  onChange={(e) => {
+                    setGuestEmail(e.target.value);
+                    setErrorMsg('');
+                  }}
+                  className="w-full min-h-[44px] rounded-xl border border-[#DFCBB9] bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-[#291D18] placeholder:text-[#5C4B45]/50 focus:outline-none focus:ring-2 focus:ring-[#7A121D]"
+                  required
+                />
+              </div>
+
+              {/* Guest Phone */}
+              <div>
+                <label
+                  htmlFor="booking-phone"
+                  className="flex items-center gap-1.5 text-[11px] font-bold text-[#5C4B45] mb-1.5"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#7A121D]" />
+                  Phone / WhatsApp *
+                </label>
+                <input
+                  id="booking-phone"
+                  type="tel"
+                  placeholder="+91 98765 43210"
+                  value={guestPhone}
+                  onChange={(e) => {
+                    setGuestPhone(e.target.value);
+                    setErrorMsg('');
+                  }}
+                  className="w-full min-h-[44px] rounded-xl border border-[#DFCBB9] bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-[#291D18] placeholder:text-[#5C4B45]/50 focus:outline-none focus:ring-2 focus:ring-[#7A121D]"
+                  required
                 />
               </div>
             </div>
@@ -473,11 +613,21 @@ export default function BookingBar({
             <div className="pt-1 flex flex-row gap-2 sm:gap-3">
               <button
                 type="submit"
-                className="btn-sheen flex-1 min-h-[44px] sm:min-h-[48px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#15803D] to-[#25D366] hover:from-[#166534] hover:to-[#1EBE5D] text-white text-xs sm:text-sm font-bold transition-all shadow-lg cursor-pointer whitespace-nowrap"
+                disabled={isSending}
+                className="btn-sheen flex-1 min-h-[44px] sm:min-h-[48px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#7A121D] to-[#9F1D2B] hover:from-[#5E0B14] hover:to-[#7A121D] disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold transition-all shadow-lg cursor-pointer whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4 shrink-0" />
-                <span className="sm:hidden">Book on WhatsApp</span>
-                <span className="hidden sm:inline">Preview &amp; Book on WhatsApp</span>
+                {isSending ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                    <span>Sending Booking...</span>
+                  </>
+                ) : (
+                  <>
+                    <Mail className="w-4 h-4 shrink-0" />
+                    <span className="sm:hidden">Reserve &amp; Email</span>
+                    <span className="hidden sm:inline">Confirm &amp; Send Booking Email</span>
+                  </>
+                )}
               </button>
 
               <a
@@ -512,15 +662,17 @@ export default function BookingBar({
             </button>
 
             <div className="mb-4 pr-8">
-              <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#15803D] mb-2">
-                Direct Desk Inquiry
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#15803D] mb-2">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                Booking Request Sent &bull; {bookingRef}
               </span>
               <h3 id="modal-title" className="font-serif-display text-xl font-bold text-[#291D18]">
-                Confirm Your WhatsApp Message
+                Reservation Details Emailed!
               </h3>
               <p className="text-sm text-[#5C4B45] mt-1">
-                Sending to <span className="font-semibold text-[#291D18]">{currentProperty.fullName}</span>{' '}
-                (<span className="font-semibold text-[#7A121D]">{currentProperty.phoneDisplay}</span>)
+                We&apos;ve sent your booking summary to{' '}
+                <span className="font-semibold text-[#291D18]">{guestEmail}</span> and notified{' '}
+                <span className="font-semibold text-[#7A121D]">{currentProperty.fullName}</span>.
               </p>
             </div>
 
@@ -536,7 +688,7 @@ export default function BookingBar({
                 className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-bold transition-colors shadow-sm"
               >
                 <MessageCircle className="w-4 h-4" />
-                Open WhatsApp
+                Also Chat on WhatsApp
               </a>
 
               <button
