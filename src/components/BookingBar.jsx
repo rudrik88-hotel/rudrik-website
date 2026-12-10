@@ -1,9 +1,6 @@
 import { useState, useMemo } from 'react';
 import emailjs from '@emailjs/browser';
 import {
-  MessageCircle,
-  Copy,
-  Check,
   CheckCircle2,
   X,
   AlertCircle,
@@ -67,7 +64,6 @@ export default function BookingBar({
   const [isSending, setIsSending] = useState(false);
   const [bookingRef, setBookingRef] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   const currentProperty = PROPERTIES[selectedPropertyId] || PROPERTIES.tarapith;
   const availableRooms = currentProperty.rooms;
@@ -157,7 +153,6 @@ export default function BookingBar({
         emailjs.send(serviceId, customerTemplateId, templateParams, { publicKey }),
         emailjs.send(serviceId, ownerTemplateId, templateParams, { publicKey }),
       ]);
-      setCopied(false);
       setModalOpen(true);
     } catch (err) {
       console.error('EmailJS booking error:', err);
@@ -167,65 +162,6 @@ export default function BookingBar({
       );
     } finally {
       setIsSending(false);
-    }
-  };
-
-  const inquiryMessage = useMemo(() => {
-    const nightsText = nightCount === 1 ? '1 Night' : `${nightCount} Nights`;
-    const refLine = bookingRef ? `Booking Ref: ${bookingRef}\n` : '';
-    const nameLine = guestName.trim() ? `Guest Name: ${guestName.trim()}\n` : '';
-    const emailLine = guestEmail.trim() ? `Email: ${guestEmail.trim()}\n` : '';
-    const phoneLine = guestPhone.trim() ? `Phone: ${guestPhone.trim()}\n` : '';
-    return (
-      `Namaste Rudrik Stays Desk,\n` +
-      `I would like to check room availability & direct booking tariff:\n\n` +
-      refLine +
-      `Property: ${currentProperty.fullName}\n` +
-      `Stay Type: ${selectedRoomName}\n` +
-      `Check-in: ${checkIn}\n` +
-      `Check-out: ${checkOut} (${nightsText})\n` +
-      `Guests: ${guests}\n` +
-      nameLine +
-      emailLine +
-      phoneLine +
-      `\nPlease share availability and best direct rate. Thank you!`
-    );
-  }, [
-    bookingRef,
-    currentProperty.fullName,
-    selectedRoomName,
-    checkIn,
-    checkOut,
-    nightCount,
-    guests,
-    guestName,
-    guestEmail,
-    guestPhone,
-  ]);
-
-  const whatsappUrl = `https://wa.me/${currentProperty.phoneRaw}?text=${encodeURIComponent(
-    inquiryMessage
-  )}`;
-
-  const handleCopyText = async () => {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(inquiryMessage);
-      } else {
-        const textarea = document.createElement('textarea');
-        textarea.value = inquiryMessage;
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.focus();
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-      }
-      setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
-    } catch {
-      setCopied(false);
     }
   };
 
@@ -644,71 +580,124 @@ export default function BookingBar({
         </div>
       </div>
 
-      {/* Inquiry Preview Modal */}
+      {/* Booking Confirmation Modal */}
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
         >
-          <div className="bg-white rounded-2xl border border-[#E8D9CE] max-w-lg w-full p-6 shadow-2xl relative">
-            <button
-              type="button"
-              onClick={() => setModalOpen(false)}
-              aria-label="Close inquiry preview"
-              className="absolute right-4 top-4 p-1.5 rounded-full text-[#5C4B45] hover:text-[#291D18] hover:bg-[#F6ECE2] transition-colors cursor-pointer"
+          <div className="bg-[#FCF7F1] rounded-3xl border-2 border-[#E5BD76] max-w-lg w-full overflow-hidden shadow-2xl relative">
+            {/* Top Brand Gradient Header */}
+            <div
+              className={`px-6 pt-6 pb-5 text-white relative ${
+                isTarapith
+                  ? 'bg-gradient-to-br from-[#7A121D] via-[#5E0B14] to-[#3D080E]'
+                  : 'bg-gradient-to-br from-[#1B3B2B] via-[#143022] to-[#0D2117]'
+              }`}
             >
-              <X className="w-5 h-5" />
-            </button>
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                aria-label="Close booking confirmation"
+                className="absolute right-4 top-4 p-1.5 rounded-full text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
 
-            <div className="mb-4 pr-8">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#15803D] mb-2">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                Booking Request Sent &bull; {bookingRef}
-              </span>
-              <h3 id="modal-title" className="font-serif-display text-xl font-bold text-[#291D18]">
-                Reservation Details Emailed!
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#FDE68A] text-[#291D18] mb-3 shadow-xs">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D]" />
+                <span>Booking Request Confirmed</span>
+              </div>
+
+              <h3 id="modal-title" className="font-serif-display text-2xl font-bold leading-snug">
+                Thank You, {guestName.trim()}!
               </h3>
-              <p className="text-sm text-[#5C4B45] mt-1">
-                We&apos;ve sent your booking summary to{' '}
-                <span className="font-semibold text-[#291D18]">{guestEmail}</span> and notified{' '}
-                <span className="font-semibold text-[#7A121D]">{currentProperty.fullName}</span>.
+              <p className="text-xs sm:text-sm text-white/85 mt-1.5 leading-relaxed">
+                We&apos;ve emailed your reservation summary to{' '}
+                <span className="font-semibold text-[#FDE68A]">{guestEmail}</span> and notified{' '}
+                <span className="font-semibold text-white">{currentProperty.fullName}</span>.
               </p>
             </div>
 
-            <pre className="bg-[#FDF8F3] border border-[#E8D9CE] rounded-xl p-4 text-xs sm:text-sm text-[#291D18] whitespace-pre-wrap font-sans leading-relaxed mb-5">
-              {inquiryMessage}
-            </pre>
+            {/* Body */}
+            <div className="p-5 sm:p-6 space-y-4">
+              {/* Reference Pill */}
+              <div className="flex items-center justify-between bg-[#FEF3C7] border border-[#F59E0B]/50 rounded-xl px-4 py-2.5">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#92400E]">
+                  Booking Reference
+                </span>
+                <span className="font-mono text-sm font-bold text-[#7A121D]">
+                  {bookingRef}
+                </span>
+              </div>
 
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-bold transition-colors shadow-sm"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Also Chat on WhatsApp
-              </a>
+              {/* Check-in / Check-out Cards */}
+              <div className="grid grid-cols-2 gap-3">
+                <div className="bg-[#FFF5F5] border border-[#FECDD3] rounded-xl p-3 text-center">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#7A121D]">
+                    Check-in
+                  </p>
+                  <p className="text-sm font-bold text-[#291D18] mt-0.5">{checkIn}</p>
+                  <p className="text-[11px] text-[#9F1239] font-medium">
+                    {currentProperty.checkInTime}
+                  </p>
+                </div>
 
-              <button
-                type="button"
-                onClick={handleCopyText}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#E8D9CE] bg-[#FDF8F3] hover:bg-[#F6ECE2] text-sm font-semibold text-[#291D18] transition-colors cursor-pointer"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-4 h-4 text-emerald-700" />
-                    Copied!
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-[#5C4B45]" />
-                    Copy Text
-                  </>
-                )}
-              </button>
+                <div className="bg-[#ECFDF5] border border-[#A7F3D0] rounded-xl p-3 text-center">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#15803D]">
+                    Check-out
+                  </p>
+                  <p className="text-sm font-bold text-[#291D18] mt-0.5">{checkOut}</p>
+                  <p className="text-[11px] text-[#166534] font-medium">
+                    {currentProperty.checkOutTime}
+                  </p>
+                </div>
+              </div>
+
+              {/* Summary Rows */}
+              <div className="bg-white border border-[#DFCBB9] rounded-xl divide-y divide-[#F2E6D8] text-xs sm:text-sm">
+                <div className="flex items-center justify-between px-4 py-2.5 gap-2">
+                  <span className="text-[#5C4B45]">Stay Type</span>
+                  <span className="font-bold text-[#291D18] text-right">{selectedRoomName}</span>
+                </div>
+                <div className="flex items-center justify-between px-4 py-2.5 gap-2">
+                  <span className="text-[#5C4B45]">Duration &amp; Guests</span>
+                  <span className="font-bold text-[#15803D]">
+                    {nightCount === 1 ? '1 Night' : `${nightCount} Nights`} &bull; {guests}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between px-4 py-2.5 gap-2">
+                  <span className="text-[#5C4B45]">Contact Number</span>
+                  <span className="font-bold text-[#291D18]">{guestPhone}</span>
+                </div>
+              </div>
+
+              {/* Next Steps Note */}
+              <div className="bg-[#ECFDF5] border-l-4 border-[#15803D] rounded-r-xl px-4 py-3 text-xs text-[#14532D] leading-relaxed">
+                <strong>What happens next?</strong> Our reception desk will reach out shortly on{' '}
+                <strong>{guestPhone}</strong> or <strong>{guestEmail}</strong> with room
+                availability and your direct tariff.
+              </div>
+
+              {/* Clean Actions (No WhatsApp) */}
+              <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <a
+                  href={currentProperty.telHref}
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#7A121D] to-[#9F1D2B] hover:from-[#5E0B14] hover:to-[#7A121D] text-white text-sm font-bold transition-all shadow-sm"
+                >
+                  <Phone className="w-4 h-4" />
+                  Call Reception
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(false)}
+                  className="px-6 py-3 rounded-xl border border-[#DFCBB9] bg-white hover:bg-[#F2E6D8] text-sm font-bold text-[#291D18] transition-colors cursor-pointer"
+                >
+                  Done
+                </button>
+              </div>
             </div>
           </div>
         </div>
