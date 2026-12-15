@@ -104,14 +104,6 @@ export default function FaqSection() {
               </div>
 
               <div className="space-y-3 pt-2 border-t border-white/15 text-xs">
-                <div className="p-3 rounded-xl bg-white/10 border border-white/10 space-y-1">
-                  <p className="font-bold text-[#FDE68A]">Hotel Rudrik &bull; Tarapith</p>
-                  <p className="flex items-center gap-1.5 text-white/90">
-                    <Clock className="w-3.5 h-3.5 text-[#FDE68A]" />
-                    Check-in: 12:00 PM &bull; Check-out: 11:00 AM
-                  </p>
-                </div>
-
                 <div className="p-3 rounded-xl bg-[#1B3B2B]/60 border border-emerald-200/20 space-y-1">
                   <p className="font-bold text-emerald-200">Rudrik Nature Camp &bull; Purulia</p>
                   <p className="flex items-center gap-1.5 text-white/90">
@@ -123,18 +115,17 @@ export default function FaqSection() {
                     Complimentary Breakfast Included
                   </p>
                 </div>
+
+                <div className="p-3 rounded-xl bg-white/10 border border-white/10 space-y-1">
+                  <p className="font-bold text-[#FDE68A]">Hotel Rudrik &bull; Tarapith</p>
+                  <p className="flex items-center gap-1.5 text-white/90">
+                    <Clock className="w-3.5 h-3.5 text-[#FDE68A]" />
+                    Check-in: 12:00 PM &bull; Check-out: 11:00 AM
+                  </p>
+                </div>
               </div>
 
               <div className="space-y-2 pt-1">
-                <a
-                  href={tarapithWa}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FDE68A] hover:bg-[#fcd34d] text-[#2B0509] text-xs font-bold transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Ask Tarapith Desk on WhatsApp</span>
-                </a>
                 <a
                   href={puruliaWa}
                   target="_blank"
@@ -143,6 +134,15 @@ export default function FaqSection() {
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Ask Purulia Desk on WhatsApp</span>
+                </a>
+                <a
+                  href={tarapithWa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FDE68A] hover:bg-[#fcd34d] text-[#2B0509] text-xs font-bold transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Ask Tarapith Desk on WhatsApp</span>
                 </a>
               </div>
             </div>

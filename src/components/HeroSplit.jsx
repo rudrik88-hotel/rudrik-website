@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { PROPERTIES } from '../data/properties';
 
-const PROPERTY_ORDER = ['tarapith', 'purulia'];
+const PROPERTY_ORDER = ['purulia', 'tarapith'];
 
 const TRUST_CHIPS = [
   { icon: MessageCircle, text: 'Instant WhatsApp', color: 'text-[#15803D]' },
@@ -24,7 +24,7 @@ const TRUST_CHIPS = [
 ];
 
 export default function HeroSplit({ onSelectProperty, onOpenDestination }) {
-  const [activeId, setActiveId] = useState('tarapith');
+  const [activeId, setActiveId] = useState('purulia');
   const [isCardHovered, setIsCardHovered] = useState(false);
 
   // Auto-cycle between Tarapith & Purulia every 3.5s (pauses only while hovering the Spotlight Card)

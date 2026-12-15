@@ -3,7 +3,7 @@ import { MapPin, Compass, Train } from 'lucide-react';
 import { LOCAL_GUIDES } from '../data/properties';
 
 export default function LocalGuides() {
-  const [activeTab, setActiveTab] = useState('tarapith');
+  const [activeTab, setActiveTab] = useState('purulia');
   const activeGuide = LOCAL_GUIDES[activeTab];
 
   return (

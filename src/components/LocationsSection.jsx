@@ -14,18 +14,6 @@ import Reveal from './Reveal';
 
 const LOCATION_CARDS = [
   {
-    property: PROPERTIES.tarapith,
-    embedUrl:
-      'https://maps.google.com/maps?q=Hotel+Rudrik,+Mundamali+Tala+Rd,+Chandipur,+Tarapith,+West+Bengal+731233&t=&z=16&ie=UTF8&iwloc=&output=embed',
-    thumb: '/images/tarapith-hotel.jpg?v=3',
-    thumbPos: 'object-[50%_62%]',
-    reachPoints: [
-      'Mundamali Tala Temple: ~210 m (2–3 min walk)',
-      'Maa Tara Temple: ~550 m (5–6 min walk)',
-      'Tarapith Mandir Toran: ~1.45 km (5 min e-rickshaw)',
-    ],
-  },
-  {
     property: PROPERTIES.purulia,
     embedUrl:
       'https://maps.google.com/maps?q=Rudrik+Nature+Camp,+Ajodhya+Hill+Rd,+Kalha,+Purulia,+West+Bengal+723152&t=&z=14&ie=UTF8&iwloc=&output=embed',
@@ -35,6 +23,18 @@ const LOCATION_CARDS = [
       'Chalchalia Waterfall: ~2.33 km • Mayur Pahar: ~5.56 km',
       'Marvel Lake (Ajodhya Hill): ~6.19 km',
       'Purulia Railway Station: ~29.07 km (~1 hr uphill drive)',
+    ],
+  },
+  {
+    property: PROPERTIES.tarapith,
+    embedUrl:
+      'https://maps.google.com/maps?q=Hotel+Rudrik,+Mundamali+Tala+Rd,+Chandipur,+Tarapith,+West+Bengal+731233&t=&z=16&ie=UTF8&iwloc=&output=embed',
+    thumb: '/images/tarapith-hotel.jpg?v=3',
+    thumbPos: 'object-[50%_62%]',
+    reachPoints: [
+      'Mundamali Tala Temple: ~210 m (2–3 min walk)',
+      'Maa Tara Temple: ~550 m (5–6 min walk)',
+      'Tarapith Mandir Toran: ~1.45 km (5 min e-rickshaw)',
     ],
   },
 ];

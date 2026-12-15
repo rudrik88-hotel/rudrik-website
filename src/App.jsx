@@ -28,9 +28,9 @@ export default function App() {
     }
     return 'home';
   }); // 'home' | 'tarapith' | 'purulia' | 'admin'
-  const [selectedPropertyId, setSelectedPropertyId] = useState('tarapith');
+  const [selectedPropertyId, setSelectedPropertyId] = useState('purulia');
   const [selectedRoomName, setSelectedRoomName] = useState(
-    PROPERTIES.tarapith.rooms[0].name
+    PROPERTIES.purulia.rooms[0].name
   );
   const [liveRoomData, setLiveRoomData] = useState({
     categoriesById: {},

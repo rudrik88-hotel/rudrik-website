@@ -106,8 +106,8 @@ const GALLERY_ITEMS = [
 
 const PROPERTY_FILTERS = [
   { id: 'all', label: 'All Spaces' },
-  { id: 'tarapith', label: 'Tarapith' },
   { id: 'purulia', label: 'Purulia' },
+  { id: 'tarapith', label: 'Tarapith' },
 ];
 
 export default function MomentsGallery({

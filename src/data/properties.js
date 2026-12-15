@@ -244,8 +244,8 @@ export const PROPERTIES = {
 };
 
 export const ALL_ROOMS = [
-  ...PROPERTIES.tarapith.rooms,
   ...PROPERTIES.purulia.rooms,
+  ...PROPERTIES.tarapith.rooms,
 ];
 
 export const RUDRIK_STANDARD_ITEMS = [

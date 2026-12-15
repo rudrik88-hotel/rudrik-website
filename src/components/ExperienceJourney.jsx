@@ -62,7 +62,7 @@ const EXPERIENCES = {
 };
 
 export default function ExperienceJourney({ onOpenDestination }) {
-  const [activeMood, setActiveMood] = useState('tarapith');
+  const [activeMood, setActiveMood] = useState('purulia');
   const current = EXPERIENCES[activeMood];
 
   return (
@@ -104,17 +104,6 @@ export default function ExperienceJourney({ onOpenDestination }) {
             <div className="inline-flex p-1 rounded-full bg-white border border-[#E8D9CE] shadow-xs self-start">
               <button
                 type="button"
-                onClick={() => setActiveMood('tarapith')}
-                className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                  activeMood === 'tarapith'
-                    ? 'bg-[#7A121D] text-white shadow-xs'
-                    : 'text-[#5C4B45] hover:text-[#291D18]'
-                }`}
-              >
-                Tarapith Pilgrimage
-              </button>
-              <button
-                type="button"
                 onClick={() => setActiveMood('purulia')}
                 className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                   activeMood === 'purulia'
@@ -123,6 +112,17 @@ export default function ExperienceJourney({ onOpenDestination }) {
                 }`}
               >
                 Purulia Retreat
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveMood('tarapith')}
+                className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                  activeMood === 'tarapith'
+                    ? 'bg-[#7A121D] text-white shadow-xs'
+                    : 'text-[#5C4B45] hover:text-[#291D18]'
+                }`}
+              >
+                Tarapith Pilgrimage
               </button>
             </div>
           </div>

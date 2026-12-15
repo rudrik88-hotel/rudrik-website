@@ -77,38 +77,7 @@ export default function Footer({ onChatWhatsAppClick, onOpenAdmin }) {
               <RudrikLogo light />
             </div>
 
-            {/* Column 2: Tarapith */}
-            <div className="lg:col-span-3 space-y-2.5">
-              <h3 className="font-serif-display text-base font-bold text-white">
-                Hotel Rudrik &ndash; Tarapith
-              </h3>
-              <p className="flex items-start gap-2 text-xs sm:text-sm text-white/80 leading-relaxed">
-                <MapPin className="w-4 h-4 text-[#FDE68A] shrink-0 mt-0.5" />
-                <span>{PROPERTIES.tarapith.address}</span>
-              </p>
-              <p>
-                <a
-                  href={PROPERTIES.tarapith.telHref}
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white hover:text-[#FDE68A] transition-colors"
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#FDE68A]" />
-                  {PROPERTIES.tarapith.phoneDisplay}
-                </a>
-              </p>
-              <p>
-                <a
-                  href={PROPERTIES.tarapith.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-white/85 hover:text-white transition-colors"
-                >
-                  View on Google Maps
-                  <ArrowRight className="w-3 h-3" />
-                </a>
-              </p>
-            </div>
-
-            {/* Column 3: Purulia */}
+            {/* Column 2: Purulia */}
             <div className="lg:col-span-3 space-y-2.5">
               <h3 className="font-serif-display text-base font-bold text-white">
                 Rudrik Nature Camp &ndash; Purulia
@@ -129,6 +98,37 @@ export default function Footer({ onChatWhatsAppClick, onOpenAdmin }) {
               <p>
                 <a
                   href={PROPERTIES.purulia.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-white/85 hover:text-white transition-colors"
+                >
+                  View on Google Maps
+                  <ArrowRight className="w-3 h-3" />
+                </a>
+              </p>
+            </div>
+
+            {/* Column 3: Tarapith */}
+            <div className="lg:col-span-3 space-y-2.5">
+              <h3 className="font-serif-display text-base font-bold text-white">
+                Hotel Rudrik &ndash; Tarapith
+              </h3>
+              <p className="flex items-start gap-2 text-xs sm:text-sm text-white/80 leading-relaxed">
+                <MapPin className="w-4 h-4 text-[#FDE68A] shrink-0 mt-0.5" />
+                <span>{PROPERTIES.tarapith.address}</span>
+              </p>
+              <p>
+                <a
+                  href={PROPERTIES.tarapith.telHref}
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white hover:text-[#FDE68A] transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#FDE68A]" />
+                  {PROPERTIES.tarapith.phoneDisplay}
+                </a>
+              </p>
+              <p>
+                <a
+                  href={PROPERTIES.tarapith.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-xs font-medium text-white/85 hover:text-white transition-colors"

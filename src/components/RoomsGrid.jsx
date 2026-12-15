@@ -25,20 +25,20 @@ import Reveal from './Reveal';
 
 const PROPERTY_CARDS = [
   {
-    id: 'tarapith',
-    title: 'Hotel Rudrik',
-    location: 'Tarapith, Birbhum',
-    countLabel: '9 Room Categories',
-    perk: 'Lift, AC & 400m to Temple',
-    image: '/images/tarapith-hotel.jpg?v=3',
-  },
-  {
     id: 'purulia',
     title: 'Rudrik Nature Camp',
     location: 'Ajodhya Hills, Purulia',
     countLabel: '3 Cottage & Room Types',
     perk: 'Free Breakfast & Bonfire',
     image: '/images/purulia-camp.jpg?v=3',
+  },
+  {
+    id: 'tarapith',
+    title: 'Hotel Rudrik',
+    location: 'Tarapith, Birbhum',
+    countLabel: '9 Room Categories',
+    perk: 'Lift, AC & 400m to Temple',
+    image: '/images/tarapith-hotel.jpg?v=3',
   },
 ];
 
@@ -50,7 +50,7 @@ const TARAPITH_TIERS = [
 ];
 
 export default function RoomsGrid({ onCheckAvailability, liveData = {} }) {
-  const [activeProperty, setActiveProperty] = useState('tarapith');
+  const [activeProperty, setActiveProperty] = useState('purulia');
   const [tierFilter, setTierFilter] = useState('Standard');
   const [detailRoom, setDetailRoom] = useState(null);
   const [modalPhotoIdx, setModalPhotoIdx] = useState(0);

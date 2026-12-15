@@ -55,28 +55,6 @@ export default function FloatingWhatsApp({ onBookDirectClick }) {
 
           <div className="space-y-2">
             <a
-              href={tarapithWa}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between gap-2.5 p-3 rounded-xl bg-gradient-to-r from-[#FFF6F5] to-[#F7EAE0] border border-[#7A121D]/20 hover:border-[#7A121D] transition-all group"
-            >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="w-9 h-9 rounded-full bg-[#7A121D] text-white flex items-center justify-center shrink-0">
-                  <MapPin className="w-4 h-4 text-[#FDE68A]" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#291D18] truncate">
-                    Hotel Rudrik &bull; Tarapith
-                  </p>
-                  <p className="text-[11px] font-medium text-[#7A121D]">
-                    {PROPERTIES.tarapith.phoneDisplay}
-                  </p>
-                </div>
-              </div>
-              <ArrowUpRight className="w-4 h-4 text-[#7A121D] shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
-
-            <a
               href={puruliaWa}
               target="_blank"
               rel="noopener noreferrer"
@@ -96,6 +74,28 @@ export default function FloatingWhatsApp({ onBookDirectClick }) {
                 </div>
               </div>
               <ArrowUpRight className="w-4 h-4 text-[#1B3B2B] shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+
+            <a
+              href={tarapithWa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-2.5 p-3 rounded-xl bg-gradient-to-r from-[#FFF6F5] to-[#F7EAE0] border border-[#7A121D]/20 hover:border-[#7A121D] transition-all group"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="w-9 h-9 rounded-full bg-[#7A121D] text-white flex items-center justify-center shrink-0">
+                  <MapPin className="w-4 h-4 text-[#FDE68A]" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-[#291D18] truncate">
+                    Hotel Rudrik &bull; Tarapith
+                  </p>
+                  <p className="text-[11px] font-medium text-[#7A121D]">
+                    {PROPERTIES.tarapith.phoneDisplay}
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-[#7A121D] shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
 
             {onBookDirectClick && (

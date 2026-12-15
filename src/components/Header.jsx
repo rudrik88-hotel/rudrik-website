@@ -79,8 +79,8 @@ export default function Header({
 
   const desktopNavItems = [
     { label: 'Home', type: 'page', target: 'home' },
-    { label: 'Tarapith', type: 'page', target: 'tarapith' },
     { label: 'Purulia', type: 'page', target: 'purulia' },
+    { label: 'Tarapith', type: 'page', target: 'tarapith' },
     { label: 'Rooms', type: 'section', target: 'rooms' },
     { label: 'Experiences', type: 'section', target: 'experiences' },
     { label: 'Locations', type: 'section', target: 'locations' },
@@ -194,36 +194,6 @@ export default function Header({
           <div className="grid grid-cols-2 gap-2.5">
             <button
               type="button"
-              onClick={() => handleItemClick('page', 'tarapith')}
-              className={`group relative overflow-hidden text-left rounded-2xl border-2 transition-all cursor-pointer ${
-                activePage === 'tarapith'
-                  ? 'border-[#7A121D] shadow-lg ring-2 ring-[#7A121D]/20'
-                  : 'border-[#DFCBB9] hover:border-[#7A121D]/60 shadow-sm'
-              }`}
-            >
-              <div className="relative h-20 w-full overflow-hidden bg-[#EFE9E1]">
-                <img
-                  src="/images/tarapith-hotel.jpg?v=3"
-                  alt="Hotel Rudrik, Tarapith"
-                  className="w-full h-full object-cover object-[50%_62%] group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#7A121D] text-white text-[9px] font-bold shadow-xs">
-                  4.4★ &bull; 9 Rooms
-                </span>
-                <div className="absolute bottom-1.5 left-2 right-2 text-white">
-                  <p className="font-serif-display text-sm font-bold leading-tight truncate">
-                    Tarapith
-                  </p>
-                  <p className="text-[10px] text-[#FDE68A] font-medium truncate">
-                    Hotel Rudrik
-                  </p>
-                </div>
-              </div>
-            </button>
-
-            <button
-              type="button"
               onClick={() => handleItemClick('page', 'purulia')}
               className={`group relative overflow-hidden text-left rounded-2xl border-2 transition-all cursor-pointer ${
                 activePage === 'purulia'
@@ -247,6 +217,36 @@ export default function Header({
                   </p>
                   <p className="text-[10px] text-[#BBF7D0] font-medium truncate">
                     Nature Camp
+                  </p>
+                </div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleItemClick('page', 'tarapith')}
+              className={`group relative overflow-hidden text-left rounded-2xl border-2 transition-all cursor-pointer ${
+                activePage === 'tarapith'
+                  ? 'border-[#7A121D] shadow-lg ring-2 ring-[#7A121D]/20'
+                  : 'border-[#DFCBB9] hover:border-[#7A121D]/60 shadow-sm'
+              }`}
+            >
+              <div className="relative h-20 w-full overflow-hidden bg-[#EFE9E1]">
+                <img
+                  src="/images/tarapith-hotel.jpg?v=3"
+                  alt="Hotel Rudrik, Tarapith"
+                  className="w-full h-full object-cover object-[50%_62%] group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#7A121D] text-white text-[9px] font-bold shadow-xs">
+                  4.4★ &bull; 9 Rooms
+                </span>
+                <div className="absolute bottom-1.5 left-2 right-2 text-white">
+                  <p className="font-serif-display text-sm font-bold leading-tight truncate">
+                    Tarapith
+                  </p>
+                  <p className="text-[10px] text-[#FDE68A] font-medium truncate">
+                    Hotel Rudrik
                   </p>
                 </div>
               </div>
